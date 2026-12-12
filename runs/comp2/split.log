@@ -1,0 +1,19 @@
+[split] backgrounds found for 520/520 labelled wafers
+[split] wafer 0
+[split] wafer 50
+[split] wafer 100
+[split] wafer 150
+[split] wafer 200
+[split] wafer 250
+[split] wafer 300
+[split] wafer 350
+[split] wafer 400
+[split] wafer 450
+[split] wafer 500
+[split] exact decompositions 424, fallback 46
+[split] 1-type: exact 193 of 215
+[split] 2-type: exact 199 of 215
+[split] 3-type: exact 32 of 40
+[rules] on 424 decomposed wafers: Q3 1.0000  Q4 1.0000
+[rules] unambiguous multi-type combinations: {'Center+Scratch': 24, 'Center+Loc': 24, 'Center+Donut': 24, 'Edge-Loc+Loc': 23, 'Loc+Scratch': 23, 'Donut+Scratch': 23, 'Edge-Loc+Scratch': 21, 'Center+Edge-Ring': 19, 'Donut+Edge-Ring': 18, 'Center+Donut+Scratch': 9, 'Edge-Loc+Loc+Scratch': 8, 'Center+Edge-Ring+Scratch': 8, 'Donut+Edge-Ring+Scratch': 7}
+[split] class: (train pool, held out) {'none': (142133, 5298), 'Center': (4020, 274), 'Donut': (447, 108), 'Edge-Loc': (4952, 237), 'Edge-Ring': (9219, 461), 'Loc': (3379, 214), 'Near-full': (117, 32), 'Random': (826, 40), 'Scratch': (1008, 185)}

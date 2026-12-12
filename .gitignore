@@ -1,0 +1,37 @@
+# Competition data and WM-811K are NOT redistributed: download them (see readme.md)
+/data/
+/external/
+
+# Run outputs: keep only the small split files, the fine-tune choice, the final checkpoint and the training evidence
+runs/**
+!runs/
+!runs/comp/
+!runs/comp/reverse/
+!runs/comp/reverse/bg_stats.json
+!runs/comp2/
+!runs/comp2/split.npz
+!runs/comp2/split.json
+!runs/comp2/split.log
+!runs/comp2/split_all.npz
+!runs/comp2/sp_s0/
+!runs/comp2/sp_s0/ft_choice.json
+!runs/comp2/fx_s40/
+!runs/comp2/fx_s40/val_log.csv
+!runs/comp2/fx_s40/train_info.json
+!runs/comp2/fx_s40/history.json
+!runs/comp2/fx_s40_ft/
+!runs/comp2/fx_s40_ft/best.pt
+!runs/comp2/fx_s40_ft/finetuned.json
+!runs/comp2/compare6.log
+!runs/comp2/compare6/
+!runs/comp2/compare6/compare.json
+# test predictions (submission.csv) are deliberately NOT committed: keep them off public GitHub at least until the
+# competition closes
+
+__pycache__/
+*.pyc
+*.pt
+!runs/comp2/fx_s40_ft/best.pt
+*.log
+!runs/comp2/split.log
+!runs/comp2/compare6.log
