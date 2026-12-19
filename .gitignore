@@ -1,8 +1,8 @@
-data/
-external/
-dist/
+/data/
+/external/
+/dist/
 __pycache__/
 *.pyc
-runs/comp2/out_*/
-runs/comp2/re_*
-.venv/
+/runs/comp2/out_*/
+/runs/comp2/re_*
+/.venv/
