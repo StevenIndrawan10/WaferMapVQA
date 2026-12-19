@@ -1,0 +1,52 @@
+# Fast end-to-end check on the toy data (python scripts/make_toy_dataset.py first).
+work_dir: runs/smoke
+seed: 0
+data:
+  root: data_toy
+  dataset: auto
+  field_map: {}
+splits:
+  val_frac: 0.2
+  seed: 0
+  heldout_combos: [Edge-Ring+Loc]
+calibration:
+  max_items: 300
+  learned_heads: true
+  seed: 0
+perception:
+  seed: 0
+  width: 16
+  dropout: 0.1
+  epochs: 3
+  oof_epochs: 1
+  patience: 5
+  batch_size: 32
+  lr: 0.002
+  weight_decay: 0.05
+  ema: 0.9
+  amp: true
+  num_workers: 0
+  size_wm811: 64
+  equivariant_aug: true
+  tta: true
+  synth_prob: 0.4
+  synth_allow_heldout: true
+  rare_classes: [Near-full, Donut, Random, Scratch, Loc]
+  presence_loss: asl
+  la_tau: 1.0
+  balanced_sampler: sqrt
+  label_smoothing: 0.0
+  mask_loss: 1.0
+  pseudo_masks: true
+  loc_head: true
+  fact_head: true
+  loss_weights: {mil: 0.5, loc: 1.0, facts: 0.5}
+  infer_batch: 64
+vlm:
+  model: Qwen/Qwen3-VL-4B-Instruct
+  load_in_4bit: true
+  with_card: true
+  views_per_record: 1
+  test_views: 2
+submission:
+  question_key_format: "Q{n}"

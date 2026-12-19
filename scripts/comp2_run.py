@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--set", nargs="*", default=[])
     ap.add_argument("--gen1", default=None, help="first-generation best.pt to add to the ensemble")
     ap.add_argument("--steps", type=int, default=None, help="finetune: skip CV and use this many steps")
+    ap.add_argument("--retrieval", default=None, help="predict: npz from scripts/retrieve.py; verified wafers use it")
     a = ap.parse_args()
     with open(a.config) as f:
         cfg = yaml.safe_load(f)
@@ -84,6 +85,20 @@ def main():
     if a.cmd == "predict":
         test = load_split(root, "test")
         P = E.posterior(models, [w.grid for w in test])
+        if a.retrieval:
+            from retrieve import onehot
+            z = np.load(a.retrieval)
+            R = {str(i): {"count": int(z["count"][n]), "edge": int(z["edge"][n]), "share_bin": int(z["share_bin"][n]),
+                          "set": int(z["set"][n]), "largest": int(z["largest"][n]), "present": z["present"][n]}
+                 for n, i in enumerate(z["ids"])}
+            hit = 0
+            for i, w in enumerate(test):
+                if w.image_id in R:
+                    hit += 1
+                    for k, v in onehot(R[w.image_id]).items():
+                        if k in P:
+                            P[k][i] = v
+            print(f"[predict] verified retrieval answers {hit}/{len(test)} wafers; the network answers the rest")
         out = []
         for i, w in enumerate(test):
             d = E.decide(w.qs, {k: v[i] for k, v in P.items()}, priors)

@@ -8,7 +8,7 @@ import sys
 
 ok = True
 print(f"python {sys.version.split()[0]}")
-for mod, need in (("numpy", None), ("scipy", None), ("PIL", None), ("yaml", None), ("torch", "2.7")):
+for mod, need in (("numpy", None), ("scipy", None), ("PIL", None), ("yaml", None), ("torch", None)):
     try:
         m = importlib.import_module(mod)
         v = getattr(m, "__version__", "?")
@@ -28,7 +28,7 @@ try:
         p = torch.cuda.get_device_properties(0)
         print(f"  gpu: {p.name}  {p.total_memory / 2**30:.1f} GB  capability {p.major}.{p.minor}")
         x = torch.randn(256, 256, device="cuda")
-        (x @ x).sum().item()  # fails here if the wheel has no kernels for this GPU
+        (x @ x).sum().item()  # fails here if the wheel has no kernels for this GPU (RTX 50xx needs torch>=2.7, cu128)
         print("  cuda matmul: OK")
     else:
         ok = False

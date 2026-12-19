@@ -1,6 +1,8 @@
-numpy
-scipy
-pillow
-pyyaml
-pandas          # only for converting the WM-811K pickle (scripts/convert_wm811k.py)
-torch>=2.7      # RTX 50xx (Blackwell) needs a CUDA 12.8 build; older GPUs work with older CUDA builds
+# Python 3.10-3.12. Install PyTorch for your CUDA first if pip picks a CPU build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121   (RTX 50xx: torch>=2.7, .../whl/cu128)
+numpy>=1.24
+scipy>=1.10
+pillow>=9.0
+pyyaml>=6.0
+pandas>=2.0
+torch>=2.5

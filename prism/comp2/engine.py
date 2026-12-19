@@ -180,6 +180,10 @@ def train(cfg, real, sheet, out):
     seen = SimVal(cfg, 2048, 778, "train")
     priors = {**sv.priors, "sheet": sheet}
     model = build(cfg).to(dev)
+    if cfg.get("init") and not os.path.exists(os.path.join(out, "resume.pt")):
+        # continue from an earlier network's weights (its EMA weights = the saved best.pt)
+        model.load_state_dict(torch.load(cfg["init"], map_location=dev, weights_only=False)["state_dict"])
+        print(f"[train] initialised from {cfg['init']}", flush=True)
     ema = EMA(model, cfg.get("ema", 0.999))
     steps = cfg["steps"]
     opt = torch.optim.AdamW(model.parameters(), lr=cfg.get("lr", 1.5e-3), weight_decay=cfg.get("weight_decay", 0.02))
@@ -202,8 +206,9 @@ def train(cfg, real, sheet, out):
     npar = sum(p.numel() for p in model.parameters())
     print(f"[model] fields {cfg.get('fields')}, group {cfg.get('group', 8)}, program {cfg.get('program', True)}: "
           f"{npar / 1e6:.2f} M parameters | seed {seed} | {steps} steps", flush=True)
-    print("[note] 'sim' selects the checkpoint (held-out simulated wafers, test-like mix); 'real' is monitoring only",
-          flush=True)
+    print("[note] " + ("'seen' (wafers built from training-pool sources, like the test)" if cfg.get("select", "sim") == "seen"
+                       else "'sim' (held-out simulated wafers, test-like mix)")
+          + " selects the checkpoint; 'real' is monitoring only", flush=True)
     bar = Progress(steps, desc="train", log_every=cfg.get("log_every", 200))
     csv = os.path.join(out, "val_log.csv")
     if start == 0:
@@ -242,9 +247,12 @@ def train(cfg, real, sheet, out):
             sn = seen.score([ema.m])
             hist.append({"step": step, **{k: v / max(n, 1) for k, v in agg.items()}, **{"sim_" + k: v for k, v in s.items()},
                          "real": r, "seen": sn["sim"], **per})
-            better = s["sim"] > best
-            best = max(best, s["sim"])
-            bar.message(f"[val] step {step:6d} | sim {s['sim']:.4f} (best {best:.4f}{' *' if better else ''}) count={s['count']:.3f} "
+            # select: "sim" = held-out sources (default); "seen" = sources from the training pool, i.e. drawn like the
+            # test, which the host built from WM-811K wafers
+            crit = sn["sim"] if cfg.get("select", "sim") == "seen" else s["sim"]
+            better = crit > best
+            best = max(best, crit)
+            bar.message(f"[val] step {step:6d} | sim {s['sim']:.4f} (best {'seen ' if cfg.get('select', 'sim') == 'seen' else ''}{best:.4f}{' *' if better else ''}) count={s['count']:.3f} "
                         f"edge={s['edge']:.3f} share={s['share']:.3f} q2={s['q2']:.3f} | seen-src {sn['sim']:.4f} | real {r:.4f} "
                         + " ".join(f"{q}={v:.3f}" for q, v in per.items())
                         + " | " + " ".join(f"{k}={v / max(n, 1):.3f}" for k, v in agg.items()))

@@ -1,0 +1,14 @@
+[lib] 150880 pattern views, 1161624 background views (79173 wafer outlines) in 35s
+[retrieve] 100/1000 solved 69 (74s)
+[retrieve] 200/1000 solved 133 (147s)
+[retrieve] 300/1000 solved 199 (211s)
+[retrieve] 400/1000 solved 264 (291s)
+[retrieve] 500/1000 solved 326 (365s)
+[retrieve] 600/1000 solved 398 (433s)
+[retrieve] 700/1000 solved 462 (506s)
+[retrieve] 800/1000 solved 531 (582s)
+[retrieve] 900/1000 solved 596 (661s)
+[retrieve] 1000/1000 solved 663 (739s)
+[retrieve] after wide retry: solved 965/1000 (982s)
+[retrieve] solved 965/1000; no exact explanation 34; conflicting explanations 1
+[retrieve] -> runs/comp2/retrieval_test.npz

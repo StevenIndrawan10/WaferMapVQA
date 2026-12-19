@@ -1,0 +1,31 @@
+# Clean run: sources from split.npz train only, fields 40, 150k steps
+data_root: data
+work_dir: runs/comp2
+wm811k: external/wm811k/wm811k.npz
+split: runs/comp2/split.npz
+bg_stats: runs/comp/reverse/bg_stats.json
+seed: 0
+count_probs: [0.08, 0.22, 0.22, 0.48]
+max_normals: 60000
+fields: 40
+group: 8
+d: 256
+program: true
+aug: 0.5
+qlayers: 2
+batch_size: 256
+num_workers: 6       # each builds its wafers on one CPU core (~700 MB RAM)
+steps: 150000
+eval_every: 2000
+log_every: 200
+lr: 0.0015
+weight_decay: 0.02
+ema: 0.9995
+# answer fine-tuning (learning from the multiple-choice answers; step count chosen by 4-fold CV, skipped if no gain)
+ft_folds: 4
+ft_checkpoints: [500, 1000, 2000, 4000]
+ft_lr: 0.0003
+ft_real_batch: 64
+ft_lambda: 1.0
+ft_min_gain: 0.002
+ft_sim_tol: 0.003

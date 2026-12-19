@@ -39,7 +39,8 @@ def _label(v):
     try:
         while isinstance(v, (list, np.ndarray)) and len(v):
             v = v[0]
-        return str(v) if not isinstance(v, (list, np.ndarray)) else ""
+        v = str(v) if not isinstance(v, (list, np.ndarray)) else ""
+        return "" if v == "0" else v       # the MIR-Lab copy (WM811K.pkl) writes '0' for unlabelled wafers
     except Exception:
         return ""
 

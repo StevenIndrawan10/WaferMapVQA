@@ -1,0 +1,14054 @@
+{
+"summary": {
+"wafers": 999,
+"with_pattern_sources": 899,
+"all_sources_held_out": 12,
+"some_source_held_out": 70,
+"all_sources_in_clean_train": 829,
+"distinct_sources": 1643,
+"distinct_in_held_out": 60,
+"distinct_in_clean_train": 1583,
+"held_out_set_size": 6849,
+"background_sources": 861,
+"background_sources_in_clean_train": 829
+},
+"rows": [
+{
+"id": "adad49057c",
+"agree": true,
+"src": [
+20488,
+25902,
+37908
+],
+"bg": [
+157135
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f9b9e5f9b8",
+"agree": true,
+"src": [
+20057
+],
+"bg": [
+70012
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f6c7a6c202",
+"agree": true,
+"src": [
+27072,
+53872
+],
+"bg": [
+96684
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2bac086023",
+"agree": true,
+"src": [
+107658
+],
+"bg": [
+55299
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4ef7082740",
+"agree": true,
+"src": [
+95130
+],
+"bg": [
+149751
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8ccbc2875d",
+"agree": true,
+"src": [
+38165,
+165841
+],
+"bg": [
+98002
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a5162dd2a9",
+"agree": true,
+"src": [
+50546,
+119203
+],
+"bg": [
+145593
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7437bfaf2f",
+"agree": true,
+"src": [
+9277,
+45684,
+172274
+],
+"bg": [
+78285
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6bc4b71974",
+"agree": true,
+"src": [
+26124,
+26277,
+96543
+],
+"bg": [
+110703
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ac2f857137",
+"agree": true,
+"src": [
+9766,
+21517,
+95652
+],
+"bg": [
+77206
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "342612bff9",
+"agree": true,
+"src": [
+52258
+],
+"bg": [
+81477
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8d0becc57e",
+"agree": true,
+"src": [
+6959,
+44599,
+51648
+],
+"bg": [
+90336
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6922496cf1",
+"agree": true,
+"src": [],
+"bg": [
+121224
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "229c4943d0",
+"agree": true,
+"src": [
+26695
+],
+"bg": [
+172159
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d0ba0a14ef",
+"agree": true,
+"src": [
+13916,
+20557,
+152090
+],
+"bg": [
+129409
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4c1c54321b",
+"agree": true,
+"src": [
+25566,
+61032,
+128007
+],
+"bg": [
+96166
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cdeab7b905",
+"agree": true,
+"src": [
+3465,
+79711,
+150518
+],
+"bg": [
+93303
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3fd5545bc5",
+"agree": true,
+"src": [],
+"bg": [
+66492
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "c6e57b4ff1",
+"agree": true,
+"src": [
+127769
+],
+"bg": [
+48774
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bb0eea8ab4",
+"agree": true,
+"src": [
+107832,
+120099
+],
+"bg": [
+62251
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c57014f8f4",
+"agree": true,
+"src": [
+49460,
+154865
+],
+"bg": [
+112024
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d045907c05",
+"agree": true,
+"src": [
+29026,
+89385,
+126758
+],
+"bg": [
+65621
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8967bc2d90",
+"agree": true,
+"src": [
+24249,
+53868,
+122554
+],
+"bg": [
+81512
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "26b9b111f9",
+"agree": true,
+"src": [
+20264,
+172261
+],
+"bg": [
+17638
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9b002d6ca3",
+"agree": true,
+"src": [
+12818,
+32838
+],
+"bg": [
+94588
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "f419bbebe7",
+"agree": true,
+"src": [
+12726,
+50546
+],
+"bg": [
+164598
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ebb49d3d07",
+"agree": true,
+"src": [
+40384,
+92754,
+125475
+],
+"bg": [
+111090
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e32b382252",
+"agree": true,
+"src": [
+9357,
+15006,
+34504
+],
+"bg": [
+17846
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "551245ddf0",
+"agree": true,
+"src": [
+125946,
+171881,
+172750
+],
+"bg": [
+53179
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "48fce774e2",
+"agree": true,
+"src": [
+7443,
+171552
+],
+"bg": [
+302
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "03a73590e4",
+"agree": true,
+"src": [
+14949
+],
+"bg": [
+119359
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7e3d3a6620",
+"agree": true,
+"src": [
+9921,
+10589,
+45689
+],
+"bg": [
+37168
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "98c59707c0",
+"agree": true,
+"src": [
+14299,
+172015
+],
+"bg": [
+2023
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6ad788f172",
+"agree": true,
+"src": [
+16353,
+50546
+],
+"bg": [
+102292
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "af180af82e",
+"agree": true,
+"src": [
+27791,
+34463,
+48342
+],
+"bg": [
+161805
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "63176eb015",
+"agree": true,
+"src": [
+11534,
+21591,
+159950
+],
+"bg": [
+152468
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "03bff7d540",
+"agree": true,
+"src": [
+28039,
+43970,
+130936
+],
+"bg": [
+94588
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cca5ed82d1",
+"agree": true,
+"src": [
+12624,
+129336
+],
+"bg": [
+158509
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d323c10e9c",
+"agree": true,
+"src": [
+10216,
+31417
+],
+"bg": [
+2719
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "95746cf421",
+"agree": true,
+"src": [
+8427,
+21541,
+107837
+],
+"bg": [
+111356
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4010a9411e",
+"agree": true,
+"src": [
+9176,
+28039
+],
+"bg": [
+83322
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b1a7337fed",
+"agree": true,
+"src": [
+9534,
+10996,
+172751
+],
+"bg": [
+84391
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "06fecaead7",
+"agree": true,
+"src": [],
+"bg": [
+43592
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "9096e29bb2",
+"agree": true,
+"src": [
+11565,
+127883,
+170285
+],
+"bg": [
+87463
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8acc4c182d",
+"agree": true,
+"src": [
+23978,
+24787
+],
+"bg": [
+149002
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "b3399b9819",
+"agree": true,
+"src": [
+16348,
+20558
+],
+"bg": [
+4199,
+33166
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2d4c6b9bd9",
+"agree": true,
+"src": [
+19881,
+54439
+],
+"bg": [
+110879
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5f91f2e4fb",
+"agree": true,
+"src": [
+13016,
+127509,
+129938
+],
+"bg": [
+39084
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cefaeb656c",
+"agree": true,
+"src": [
+20488,
+89240
+],
+"bg": [
+101891
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "46c4a256e8",
+"agree": true,
+"src": [
+12510,
+24419,
+81209
+],
+"bg": [
+127001
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f032fd4a15",
+"agree": true,
+"src": [
+24459,
+26265,
+45689
+],
+"bg": [
+76087
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "71526de421",
+"agree": true,
+"src": [
+38759,
+91882
+],
+"bg": [
+80358
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "29ef1e72c4",
+"agree": true,
+"src": [
+24302,
+26886,
+50052
+],
+"bg": [
+115605
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8530fce321",
+"agree": true,
+"src": [
+79659,
+123651,
+130901
+],
+"bg": [
+85092
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f3a1cdc419",
+"agree": true,
+"src": [
+95753,
+125972,
+151740
+],
+"bg": [
+55772
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "43f7b5865c",
+"agree": true,
+"src": [
+9393,
+12629,
+45693
+],
+"bg": [
+16573
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "62dfa1eb2c",
+"agree": true,
+"src": [
+159891
+],
+"bg": [
+25062
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d8276fbee1",
+"agree": true,
+"src": [
+10546,
+80979
+],
+"bg": [
+48192
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d549798956",
+"agree": true,
+"src": [
+25000,
+25649,
+25650,
+50122
+],
+"bg": [
+135502
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "430496b36c",
+"agree": true,
+"src": [
+103119
+],
+"bg": [
+28939
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "01c02b4500",
+"agree": true,
+"src": [
+21591,
+33699,
+138165
+],
+"bg": [
+89404
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bbe63ce9fc",
+"agree": true,
+"src": [
+21474,
+26729,
+126556
+],
+"bg": [
+60672
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d603ce7bf0",
+"agree": true,
+"src": [
+7554,
+9398,
+25526
+],
+"bg": [
+116819
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "212200b386",
+"agree": true,
+"src": [
+8143,
+20488,
+127013
+],
+"bg": [
+161721
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ef03e84d6a",
+"agree": true,
+"src": [
+33179,
+86785,
+128050
+],
+"bg": [
+126607
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "be4bea51a3",
+"agree": true,
+"src": [
+26422,
+43973,
+51636
+],
+"bg": [
+133057
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cc4a63a8ab",
+"agree": true,
+"src": [
+24788,
+162781
+],
+"bg": [
+84072
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6bc9910392",
+"agree": true,
+"src": [
+8631,
+20257
+],
+"bg": [
+41779
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "78c7ac7386",
+"agree": true,
+"src": [
+13005,
+24787,
+51846
+],
+"bg": [
+144364
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0ac1127246",
+"agree": true,
+"src": [
+51445,
+51926,
+129431
+],
+"bg": [
+101193
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5d8f53d4a3",
+"agree": true,
+"src": [
+20255,
+21448,
+128013
+],
+"bg": [
+155839
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8b6daf1cdb",
+"agree": true,
+"src": [
+95756
+],
+"bg": [
+150649
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "322d6bc92f",
+"agree": true,
+"src": [
+10555,
+51880,
+60217
+],
+"bg": [
+99613
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e507801e93",
+"agree": true,
+"src": [
+27385,
+48138,
+50696
+],
+"bg": [
+103814
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "32eb4e2f6b",
+"agree": true,
+"src": [],
+"bg": [
+81196
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "4d3321086e",
+"agree": true,
+"src": [
+20481,
+90043,
+93564
+],
+"bg": [
+5551,
+31622
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "965fa9e849",
+"agree": true,
+"src": [
+9213,
+39471,
+56887
+],
+"bg": [
+44964
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3d0e4f396e",
+"agree": true,
+"src": [
+79735
+],
+"bg": [
+48202
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b936b42b4f",
+"agree": true,
+"src": [
+25910,
+91208
+],
+"bg": [
+125447
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "615e7ee27d",
+"agree": true,
+"src": [],
+"bg": [
+121204
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "d34182cb39",
+"agree": true,
+"src": [],
+"bg": [
+159592
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "64daa611c9",
+"agree": true,
+"src": [
+107162,
+127489
+],
+"bg": [
+125948
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e6e26278dc",
+"agree": true,
+"src": [],
+"bg": [
+148709
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "ad755c4d1b",
+"agree": true,
+"src": [
+23286,
+109546
+],
+"bg": [
+93268
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d9a510376f",
+"agree": true,
+"src": [
+81454
+],
+"bg": [
+5724,
+31723
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f23356a439",
+"agree": true,
+"src": [],
+"bg": [
+123623
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "f90736ab9b",
+"agree": true,
+"src": [
+99742,
+118498
+],
+"bg": [
+122281
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9bd3ea13a3",
+"agree": true,
+"src": [
+24075,
+28210,
+171633
+],
+"bg": [
+166846
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "55bf4d48e4",
+"agree": true,
+"src": [
+24353,
+25581
+],
+"bg": [
+67563
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "683414bdc5",
+"agree": true,
+"src": [
+14295,
+160178,
+162907
+],
+"bg": [
+104902
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7057dd07a9",
+"agree": true,
+"src": [
+125271,
+161558
+],
+"bg": [
+124636
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bc2876cca9",
+"agree": true,
+"src": [
+24546,
+64369,
+126987
+],
+"bg": [
+151735
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "26d4d3c953",
+"agree": true,
+"src": [
+164571
+],
+"bg": [
+125847
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b7d197c2fe",
+"agree": true,
+"src": [
+9371,
+50178,
+172860
+],
+"bg": [
+57034
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7e38fe77a7",
+"agree": true,
+"src": [
+45696,
+99742
+],
+"bg": [
+48433
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c9d485435c",
+"agree": true,
+"src": [
+7463,
+121122,
+167300
+],
+"bg": [
+39207
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9d3a49eb85",
+"agree": true,
+"src": [
+26242,
+118779,
+167127
+],
+"bg": [
+94251
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "47b3de4a50",
+"agree": true,
+"src": [
+80537
+],
+"bg": [
+31539
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0cc699af69",
+"agree": true,
+"src": [
+6787,
+137664,
+138162
+],
+"bg": [
+107338
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "7a4b49c1a0",
+"agree": true,
+"src": [
+31128
+],
+"bg": [
+112092
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "900196037f",
+"agree": true,
+"src": [
+20561,
+171374
+],
+"bg": [
+103754
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "af74cad56c",
+"agree": true,
+"src": [
+9278,
+43968,
+45695
+],
+"bg": [
+5462,
+34106
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "faec364683",
+"agree": true,
+"src": [
+23978,
+100094,
+159446
+],
+"bg": [
+57095
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "9a3902b00b",
+"agree": true,
+"src": [
+12583,
+130854
+],
+"bg": [
+57095
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fee2cb06c7",
+"agree": true,
+"src": [],
+"bg": [
+120851
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "4e0327f74b",
+"agree": true,
+"src": [
+45385,
+51414,
+122677
+],
+"bg": [
+100923
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f4aa956cef",
+"agree": true,
+"src": [
+121286
+],
+"bg": [
+73490
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "189c0a5db5",
+"agree": true,
+"src": [
+8883,
+45686
+],
+"bg": [
+94253
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "815e5009db",
+"agree": true,
+"src": [
+22143
+],
+"bg": [
+152556
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fc9a333937",
+"agree": true,
+"src": [
+21357,
+27050,
+39041
+],
+"bg": [
+83324
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "da22d464bb",
+"agree": true,
+"src": [
+24347,
+27565,
+129434
+],
+"bg": [
+17970
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5be8c5020d",
+"agree": true,
+"src": [
+20264,
+28936,
+142423
+],
+"bg": [
+94442
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "94923bf112",
+"agree": true,
+"src": [],
+"bg": [
+156475
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "314f078c1e",
+"agree": true,
+"src": [
+25695
+],
+"bg": [
+97953
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e9b19f5548",
+"agree": true,
+"src": [
+20263,
+64369,
+130889
+],
+"bg": [
+3067
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cd2ebb71b2",
+"agree": true,
+"src": [],
+"bg": [
+91563
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "8c6525eb6d",
+"agree": true,
+"src": [
+25408,
+172031
+],
+"bg": [
+162861
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f2185a8309",
+"agree": true,
+"src": [
+28034,
+45706
+],
+"bg": [
+158997
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5f7bede183",
+"agree": true,
+"src": [
+12896
+],
+"bg": [
+15740
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a41069b80a",
+"agree": true,
+"src": [
+21513
+],
+"bg": [
+141999
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1f5eeeeda5",
+"agree": true,
+"src": [
+9659,
+161901
+],
+"bg": [
+160802
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4e9fa68f64",
+"agree": true,
+"src": [
+26171,
+45707,
+95781
+],
+"bg": [
+92818
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "82b5e3db71",
+"agree": true,
+"src": [
+12644,
+128037
+],
+"bg": [
+159357
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "959a6f7008",
+"agree": true,
+"src": [
+121765,
+124814,
+163847
+],
+"bg": [
+111463
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "298a5dc3b9",
+"agree": true,
+"src": [
+8940,
+25417
+],
+"bg": [
+29696
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f3bc74d65f",
+"agree": true,
+"src": [
+50585,
+90156,
+126722
+],
+"bg": [
+153249
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "85dc2e0e59",
+"agree": true,
+"src": [
+50092,
+120099
+],
+"bg": [
+74817
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9cdc46a55c",
+"agree": true,
+"src": [
+11538
+],
+"bg": [
+126144
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cc6dbb717a",
+"agree": true,
+"src": [
+25694,
+27299,
+171555
+],
+"bg": [
+5784,
+31695
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6bf5724875",
+"agree": true,
+"src": [
+157951
+],
+"bg": [
+88332
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7f572443de",
+"agree": true,
+"src": [
+24317,
+107872,
+172236
+],
+"bg": [
+66482
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "58db121eb0",
+"agree": true,
+"src": [
+120152
+],
+"bg": [
+146798
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a2b331c876",
+"agree": true,
+"src": [
+12613,
+38591,
+163868
+],
+"bg": [
+90985
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3fcd9ea673",
+"agree": true,
+"src": [
+25849,
+50122,
+172948
+],
+"bg": [
+827,
+28670
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "36b70be1be",
+"agree": true,
+"src": [
+102701
+],
+"bg": [
+40725
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cd5f966d54",
+"agree": true,
+"src": [
+28100,
+51463,
+139660
+],
+"bg": [
+113399
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "001f8eb874",
+"agree": true,
+"src": [
+20508,
+28052,
+140163
+],
+"bg": [
+43077
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7ce3dafcb4",
+"agree": true,
+"src": [
+125082,
+159778,
+162779
+],
+"bg": [
+141693
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a24c94d131",
+"agree": true,
+"src": [
+25210,
+68602,
+127833
+],
+"bg": [
+69019
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fc270a5c0b",
+"agree": true,
+"src": [
+7604,
+25877
+],
+"bg": [
+75369
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "86da4ff84f",
+"agree": true,
+"src": [
+84012,
+145734
+],
+"bg": [
+5551,
+31622
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3666414638",
+"agree": true,
+"src": [
+7624,
+129405
+],
+"bg": [
+145663
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "aaeae54e34",
+"agree": true,
+"src": [
+7378,
+25962,
+165899
+],
+"bg": [
+126605
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6020bcd78d",
+"agree": true,
+"src": [
+26135,
+36182,
+165458
+],
+"bg": [
+117810
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5af32d4241",
+"agree": true,
+"src": [
+138175,
+138964,
+142151
+],
+"bg": [
+90090
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "a134316b01",
+"agree": true,
+"src": [
+8635,
+13929,
+155538
+],
+"bg": [
+5472,
+34193
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "77842cb3d6",
+"agree": true,
+"src": [
+7603,
+53982,
+79278
+],
+"bg": [
+88129
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "062125d5cb",
+"agree": true,
+"src": [
+9571,
+45706
+],
+"bg": [
+155545
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "35b87a90c6",
+"agree": true,
+"src": [
+20837,
+50709,
+171368
+],
+"bg": [
+160077
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "683350ab12",
+"agree": true,
+"src": [
+8189
+],
+"bg": [
+47423
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "db42d4beff",
+"agree": true,
+"src": [
+25000,
+50110,
+127606
+],
+"bg": [
+104507
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "23e157341e",
+"agree": true,
+"src": [
+7472,
+9391,
+20477
+],
+"bg": [
+95004
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3fd1fec59a",
+"agree": true,
+"src": [
+101217,
+126717,
+127965
+],
+"bg": [
+113631
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e3ca963fb5",
+"agree": true,
+"src": [
+28039,
+51023
+],
+"bg": [
+159883
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b70788d27f",
+"agree": true,
+"src": [
+26002
+],
+"bg": [
+167160
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e123a21814",
+"agree": true,
+"src": [
+12613,
+51636,
+169700
+],
+"bg": [
+135638
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bf936504d8",
+"agree": true,
+"src": [
+167771
+],
+"bg": [
+76026
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8543ada4ad",
+"agree": true,
+"src": [
+7413,
+78130,
+118498
+],
+"bg": [
+135786
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "351ac1b7ad",
+"agree": true,
+"src": [
+9448,
+20483,
+28052
+],
+"bg": [
+17113
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "845f03bef0",
+"agree": true,
+"src": [],
+"bg": [
+106216
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "d4a3d646cc",
+"agree": true,
+"src": [
+8220,
+127519,
+166906
+],
+"bg": [
+108396
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5c4a7c16ab",
+"agree": true,
+"src": [
+9149
+],
+"bg": [
+75855
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "710c308764",
+"agree": true,
+"src": [],
+"bg": [
+34693
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "87dedbc214",
+"agree": true,
+"src": [
+10546,
+61798,
+172146
+],
+"bg": [
+59177
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "84c90bad6f",
+"agree": true,
+"src": [
+25161,
+121620,
+143632
+],
+"bg": [
+102944
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "257887187c",
+"agree": true,
+"src": [
+10987,
+13918
+],
+"bg": [
+151086
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ce7c9f1a3d",
+"agree": true,
+"src": [
+8632,
+88342,
+103146
+],
+"bg": [
+33175
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "32f8333da4",
+"agree": true,
+"src": [
+61297
+],
+"bg": [
+124365
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "719188260d",
+"agree": true,
+"src": [
+26515,
+50028,
+51021
+],
+"bg": [
+170504
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bf1c4e7d70",
+"agree": true,
+"src": [
+21541,
+95769,
+130889
+],
+"bg": [
+83596
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "abf4d83194",
+"agree": true,
+"src": [
+28127,
+122004,
+127876
+],
+"bg": [
+150413
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6a01773dd0",
+"agree": true,
+"src": [
+7641,
+27573,
+62811
+],
+"bg": [
+124623
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f1e481ebf9",
+"agree": true,
+"src": [
+26261,
+43968,
+45695
+],
+"bg": [
+141895
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "df3d9c9b00",
+"agree": true,
+"src": [
+115564
+],
+"bg": [
+66319
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "283acf8168",
+"agree": true,
+"src": [
+96147
+],
+"bg": [
+84170
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "717348a417",
+"agree": true,
+"src": [
+8293,
+10851,
+41117
+],
+"bg": [
+65697
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0bccb72213",
+"agree": true,
+"src": [
+45698,
+107639,
+171445
+],
+"bg": [
+82798
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1cc4c63009",
+"agree": true,
+"src": [
+11567
+],
+"bg": [
+31619
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f6e1753d17",
+"agree": true,
+"src": [
+9847,
+24609,
+95768
+],
+"bg": [
+74680
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d74627d076",
+"agree": true,
+"src": [
+23945,
+35799,
+80981
+],
+"bg": [
+144716
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b0882f3fef",
+"agree": true,
+"src": [
+9222,
+20508,
+95738
+],
+"bg": [
+17651
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "d4fbe6fa73",
+"agree": true,
+"src": [],
+"bg": [
+84391
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "1be8b8cd24",
+"agree": true,
+"src": [
+95756
+],
+"bg": [
+151760
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b71032e9f7",
+"agree": true,
+"src": [
+23279,
+119923
+],
+"bg": [
+17867
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fa199587b6",
+"agree": true,
+"src": [
+24334,
+28581,
+155149
+],
+"bg": [
+135276
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "400ae1f76e",
+"agree": true,
+"src": [
+92905
+],
+"bg": [
+38745
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ef270ef0a0",
+"agree": true,
+"src": [],
+"bg": [
+138622
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "fa71ff149c",
+"agree": true,
+"src": [
+9751,
+126035
+],
+"bg": [
+82721
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1635a17aa5",
+"agree": true,
+"src": [
+9755,
+10532,
+61168
+],
+"bg": [
+55423
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1f584ef59b",
+"agree": true,
+"src": [
+12873
+],
+"bg": [
+40725
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f335785610",
+"agree": true,
+"src": [
+27921
+],
+"bg": [
+118724
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3628eac1ae",
+"agree": true,
+"src": [
+7926
+],
+"bg": [
+103092
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "635e7cec3a",
+"agree": true,
+"src": [
+23185
+],
+"bg": [
+100057
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "66ee7498e8",
+"agree": true,
+"src": [
+20085,
+107300,
+126679
+],
+"bg": [
+40301
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "76704a0921",
+"agree": true,
+"src": [
+24419,
+27399,
+29708
+],
+"bg": [
+96455
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9df71fdd3c",
+"agree": true,
+"src": [
+27833,
+45389,
+80145
+],
+"bg": [
+58352
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f139b36602",
+"agree": true,
+"src": [
+44556,
+152212
+],
+"bg": [
+128626
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "00aced29fa",
+"agree": true,
+"src": [
+7450,
+24322,
+39942
+],
+"bg": [
+152849
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "80b3842061",
+"agree": true,
+"src": [
+20489
+],
+"bg": [
+43076
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9d7e91ee0c",
+"agree": true,
+"src": [
+151740
+],
+"bg": [
+92928
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1eac29ea4e",
+"agree": true,
+"src": [
+24084,
+126774,
+171629
+],
+"bg": [
+50976
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9f9c9d27e5",
+"agree": true,
+"src": [
+6924,
+6925,
+14253,
+85699
+],
+"bg": [
+99510
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "103fb60cce",
+"agree": true,
+"src": [
+20477,
+25401,
+45382
+],
+"bg": [
+85870
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6b17fe0e82",
+"agree": true,
+"src": [
+9154,
+14293,
+26258
+],
+"bg": [
+146594
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2b8e9109c7",
+"agree": true,
+"src": [
+50965,
+95604,
+139269
+],
+"bg": [
+160486
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c45a164431",
+"agree": true,
+"src": [
+7564,
+60926
+],
+"bg": [
+128626
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fb81bcf3f4",
+"agree": true,
+"src": [],
+"bg": [
+54749
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "c539335030",
+"agree": true,
+"src": [
+7574,
+40116,
+159474
+],
+"bg": [
+92405
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "70439a4fca",
+"agree": true,
+"src": [
+134640
+],
+"bg": [
+60712
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b3712d9350",
+"agree": true,
+"src": [
+155135
+],
+"bg": [
+78457
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c90cc5def5",
+"agree": true,
+"src": [
+3465,
+20547,
+101718
+],
+"bg": [
+34694
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "15e5bb20f6",
+"agree": true,
+"src": [
+37064,
+45694,
+128043
+],
+"bg": [
+96455
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "92d4ae15e5",
+"agree": true,
+"src": [
+60258
+],
+"bg": [
+142796
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5b564092cd",
+"agree": true,
+"src": [
+7133
+],
+"bg": [
+148560
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "75688e8c27",
+"agree": true,
+"src": [
+121803
+],
+"bg": [
+6634
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9ec5cb4d04",
+"agree": true,
+"src": [
+27606,
+50140
+],
+"bg": [
+137531
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "950a3997c8",
+"agree": true,
+"src": [
+21517,
+23320,
+108001
+],
+"bg": [
+73339
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ad7afd865b",
+"agree": true,
+"src": [
+7477,
+20260,
+128023
+],
+"bg": [
+122041
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6b1d3f5c50",
+"agree": true,
+"src": [],
+"bg": [
+166759
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "fc3bc81572",
+"agree": true,
+"src": [
+17886
+],
+"bg": [
+101231
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c73a6881d1",
+"agree": true,
+"src": [
+24965
+],
+"bg": [
+70900
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "84ff7358b8",
+"agree": true,
+"src": [
+7448,
+14297,
+127737
+],
+"bg": [
+49838
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2c7b870ee0",
+"agree": true,
+"src": [
+20842
+],
+"bg": [
+158515
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6c8f37b0e0",
+"agree": true,
+"src": [
+51397,
+163846
+],
+"bg": [
+90272
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "60e7cbd658",
+"agree": true,
+"src": [
+7155
+],
+"bg": [
+74877
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "92bbb5d335",
+"agree": true,
+"src": [
+27042,
+45706,
+95726
+],
+"bg": [
+30441
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bdd10829b4",
+"agree": true,
+"src": [
+26129,
+73765,
+139688
+],
+"bg": [
+80797
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9b125322d7",
+"agree": true,
+"src": [
+29708
+],
+"bg": [
+165336
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f26e41f9af",
+"agree": true,
+"src": [
+20485,
+26064,
+121302
+],
+"bg": [
+102867
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a78683adc9",
+"agree": true,
+"src": [
+11532,
+80979
+],
+"bg": [
+60520
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3543593242",
+"agree": true,
+"src": [
+138947
+],
+"bg": [
+95411
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5d0bb47c23",
+"agree": true,
+"src": [
+167749
+],
+"bg": [
+89204
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "be76f7b771",
+"agree": true,
+"src": [
+14253,
+20550
+],
+"bg": [
+57354
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "83a2fd2a15",
+"agree": true,
+"src": [
+9160,
+28606,
+159891
+],
+"bg": [
+164038
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e7602397bd",
+"agree": true,
+"src": [
+25148,
+25438
+],
+"bg": [
+107967
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1ccbd08665",
+"agree": true,
+"src": [
+13932,
+20484,
+27313
+],
+"bg": [
+118973
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "57417695dd",
+"agree": true,
+"src": [
+12891,
+23316,
+26923
+],
+"bg": [
+47544
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b7656931eb",
+"agree": true,
+"src": [
+126382
+],
+"bg": [
+104911
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e511162cc2",
+"agree": true,
+"src": [
+12809,
+27524
+],
+"bg": [
+115396
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "17f7266265",
+"agree": true,
+"src": [
+12849,
+45697,
+111577
+],
+"bg": [
+113106
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "59bc3ab26b",
+"agree": true,
+"src": [
+9273,
+130629,
+167300
+],
+"bg": [
+57965
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "926c435858",
+"agree": true,
+"src": [
+24972,
+36455,
+64175
+],
+"bg": [
+41790
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "43f582e401",
+"agree": true,
+"src": [],
+"bg": [
+149829
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "94fdbef5bf",
+"agree": true,
+"src": [
+20838,
+25926,
+31417
+],
+"bg": [
+99075
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4996653b2a",
+"agree": true,
+"src": [
+118734,
+130950
+],
+"bg": [
+121046
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2063f3c644",
+"agree": true,
+"src": [
+51674
+],
+"bg": [
+126144
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d2b8e29d85",
+"agree": true,
+"src": [
+27840,
+100919,
+143279
+],
+"bg": [
+108032
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fe4925d105",
+"agree": true,
+"src": [
+20257,
+130091,
+162333
+],
+"bg": [
+155919
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "153c1546ea",
+"agree": true,
+"src": [],
+"bg": [
+122914
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "edf8580097",
+"agree": true,
+"src": [],
+"bg": [
+65777
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "789def0d18",
+"agree": true,
+"src": [
+27695
+],
+"bg": [
+115703
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8cb4280dfc",
+"agree": true,
+"src": [
+113157,
+150502
+],
+"bg": [
+42294
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fd15dc52d5",
+"agree": true,
+"src": [
+24971,
+27920,
+157106
+],
+"bg": [
+64812
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "35acf6fe28",
+"agree": true,
+"src": [
+20563,
+65805,
+107997
+],
+"bg": [
+168695
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "65bc3a1bbf",
+"agree": true,
+"src": [
+12584,
+162074,
+169700
+],
+"bg": [
+170210
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1fbba3b21e",
+"agree": true,
+"src": [
+10930,
+28063,
+28146
+],
+"bg": [
+127164
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "812a99d4b9",
+"agree": true,
+"src": [
+7471,
+45696,
+127599
+],
+"bg": [
+168049
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fe614a80a3",
+"agree": true,
+"src": [
+7276,
+145191
+],
+"bg": [
+94486
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0b3d4753d3",
+"agree": true,
+"src": [],
+"bg": [
+53718
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "c2b802180f",
+"agree": true,
+"src": [
+23167,
+56738,
+107509
+],
+"bg": [
+135638
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7b0691d76a",
+"agree": true,
+"src": [],
+"bg": [
+132254
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "ced175590c",
+"agree": true,
+"src": [
+9213,
+45697,
+130634
+],
+"bg": [
+39823
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "55101f09e9",
+"agree": true,
+"src": [
+27141
+],
+"bg": [
+152310
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5ce6d9bf8a",
+"agree": true,
+"src": [
+26120,
+85723,
+170941
+],
+"bg": [
+79608
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1f12c45ada",
+"agree": true,
+"src": [],
+"bg": [
+54464
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "69c033128c",
+"agree": true,
+"src": [],
+"bg": [
+73472
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "1ce6164ccc",
+"agree": true,
+"src": [
+24023,
+50452
+],
+"bg": [
+159592
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6d73e93fe0",
+"agree": true,
+"src": [
+6999
+],
+"bg": [
+167160
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e67ec25557",
+"agree": true,
+"src": [
+12631,
+27720
+],
+"bg": [
+151770
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3733d472b1",
+"agree": true,
+"src": [
+9014,
+121651,
+154761
+],
+"bg": [
+86082
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "b2c723fe70",
+"agree": true,
+"src": [
+20508,
+28760,
+52406
+],
+"bg": [
+124126
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c56df621cf",
+"agree": true,
+"src": [
+12502,
+28075,
+81186
+],
+"bg": [
+94996
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d5762f82be",
+"agree": true,
+"src": [],
+"bg": [
+48774
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "cdb7a694ac",
+"agree": true,
+"src": [
+9245,
+50122,
+158469
+],
+"bg": [
+57283
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6d826bd530",
+"agree": true,
+"src": [
+25982,
+47982,
+95845
+],
+"bg": [
+114861
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b3cb680b5a",
+"agree": true,
+"src": [
+7488
+],
+"bg": [
+122053
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f2be1cdd0b",
+"agree": true,
+"src": [
+20490
+],
+"bg": [
+39207
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "52754742f2",
+"agree": true,
+"src": [],
+"bg": [
+17698
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "72f8b9c3bb",
+"agree": true,
+"src": [
+21541,
+81149,
+155547
+],
+"bg": [
+115396
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2114b04dbf",
+"agree": true,
+"src": [
+143939,
+144027
+],
+"bg": [
+94005
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1fb6da0732",
+"agree": true,
+"src": [
+10888,
+35630
+],
+"bg": [
+105039
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d8b1fc34a0",
+"agree": true,
+"src": [
+16122,
+23955
+],
+"bg": [
+95411
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "74e4d0316d",
+"agree": true,
+"src": [
+7765,
+25519,
+45689
+],
+"bg": [
+148369
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "88dc97ce40",
+"agree": true,
+"src": [
+10592,
+27275,
+45700
+],
+"bg": [
+142326
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6b463d93fa",
+"agree": true,
+"src": [],
+"bg": [
+72265
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "ecde755768",
+"agree": true,
+"src": [
+26019,
+52823,
+121765
+],
+"bg": [
+85270
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9094809f18",
+"agree": true,
+"src": [
+45684,
+109552,
+158995
+],
+"bg": [
+154047
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "64376601e8",
+"agree": true,
+"src": [
+26925,
+157232
+],
+"bg": [
+40301
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6050297480",
+"agree": true,
+"src": [
+23168,
+24254,
+171733
+],
+"bg": [
+121195
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7d87069772",
+"agree": true,
+"src": [
+27340
+],
+"bg": [
+112216
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "270adced05",
+"agree": true,
+"src": [
+41811
+],
+"bg": [
+55780
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d3bc608678",
+"agree": true,
+"src": [
+20528,
+169934,
+171713
+],
+"bg": [
+109412
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "777f747e39",
+"agree": true,
+"src": [
+9534,
+85723,
+126556
+],
+"bg": [
+72040
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0ad822113f",
+"agree": true,
+"src": [],
+"bg": [
+70712
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "235af2ac81",
+"agree": true,
+"src": [
+10549
+],
+"bg": [
+135029
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f55400138c",
+"agree": true,
+"src": [
+38547
+],
+"bg": [
+30441
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b9fb74d8f4",
+"agree": true,
+"src": [],
+"bg": [
+47430
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "43ca2f0b5e",
+"agree": true,
+"src": [
+7275,
+13915,
+21542
+],
+"bg": [
+164216
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c28761f012",
+"agree": true,
+"src": [
+48797,
+140124
+],
+"bg": [
+171543
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ddfe5e0e71",
+"agree": true,
+"src": [],
+"bg": [
+160902
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "2356d4ff79",
+"agree": true,
+"src": [
+38165,
+126757
+],
+"bg": [
+30732
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "6841224543",
+"agree": true,
+"src": [
+9065,
+19850
+],
+"bg": [
+39207
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bcf8fa9262",
+"agree": true,
+"src": [
+20528,
+40384,
+165806
+],
+"bg": [
+73417
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4d3cd2e5b7",
+"agree": true,
+"src": [
+12853,
+45702,
+89996
+],
+"bg": [
+111922
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e97e02d9a4",
+"agree": true,
+"src": [
+20490,
+25402,
+107639
+],
+"bg": [
+130946
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ae4a3a78f3",
+"agree": true,
+"src": [
+20256,
+33177
+],
+"bg": [
+158470
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5e90dfc73c",
+"agree": true,
+"src": [
+26243,
+54441,
+119379
+],
+"bg": [
+39572
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5fe484709a",
+"agree": true,
+"src": [
+20488,
+26899,
+90660
+],
+"bg": [
+105266
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e496efbba9",
+"agree": true,
+"src": [
+11536,
+89636,
+159469
+],
+"bg": [
+164748
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "bda0ba63a8",
+"agree": true,
+"src": [
+15911,
+52045,
+61168
+],
+"bg": [
+74778
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "11d852448f",
+"agree": true,
+"src": [
+155712
+],
+"bg": [
+74814
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2f437e2fe9",
+"agree": true,
+"src": [
+61798,
+116384,
+127881
+],
+"bg": [
+75696
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4f5168a177",
+"agree": true,
+"src": [
+95656,
+98254,
+135828
+],
+"bg": [
+73868
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e00678ab4b",
+"agree": true,
+"src": [
+20257,
+162853
+],
+"bg": [
+135503
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fb5ee1188f",
+"agree": true,
+"src": [
+127769
+],
+"bg": [
+103174
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b13868a440",
+"agree": true,
+"src": [],
+"bg": [
+4059
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "75311ddda7",
+"agree": true,
+"src": [
+21541
+],
+"bg": [
+164082
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9f65205415",
+"agree": true,
+"src": [
+10776,
+69976,
+86707
+],
+"bg": [
+56759
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cbc4584a0c",
+"agree": true,
+"src": [
+7486,
+26738,
+134863
+],
+"bg": [
+161800
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b32d9b4f9d",
+"agree": true,
+"src": [
+128048
+],
+"bg": [
+145268
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d78dea70e8",
+"agree": true,
+"src": [
+12777,
+78301
+],
+"bg": [
+124145
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cd97e9e544",
+"agree": true,
+"src": [
+8938
+],
+"bg": [
+46747
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fca57bfd3e",
+"agree": true,
+"src": [
+7448,
+20260,
+26264
+],
+"bg": [
+159357
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "208df0458b",
+"agree": true,
+"src": [
+80528,
+107303,
+138926
+],
+"bg": [
+40301
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7e92921030",
+"agree": true,
+"src": [
+12892,
+16351,
+56738
+],
+"bg": [
+85623
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bd48f280bb",
+"agree": true,
+"src": [
+127759
+],
+"bg": [
+134886
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cb93bfc4e0",
+"agree": true,
+"src": [
+77790
+],
+"bg": [
+142520
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8afee3e5aa",
+"agree": true,
+"src": [
+29867,
+51404,
+103476
+],
+"bg": [
+58362
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6616f7a8c2",
+"agree": true,
+"src": [
+25621
+],
+"bg": [
+124376
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "abb9d18b16",
+"agree": true,
+"src": [
+31670,
+51196,
+157951
+],
+"bg": [
+38742
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d021665abf",
+"agree": true,
+"src": [
+12514,
+20486
+],
+"bg": [
+2184
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6d9712f30f",
+"agree": true,
+"src": [
+3592
+],
+"bg": [
+111372
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c339959339",
+"agree": true,
+"src": [
+12877,
+53918,
+172668
+],
+"bg": [
+40206
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0c33be49da",
+"agree": true,
+"src": [
+25026,
+38759,
+159010
+],
+"bg": [
+102167
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a4eef5a991",
+"agree": true,
+"src": [
+19491,
+25982,
+26564
+],
+"bg": [
+88480
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5b3ade443c",
+"agree": true,
+"src": [
+27922,
+50028,
+95725
+],
+"bg": [
+50036
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "588b3c5a12",
+"agree": true,
+"src": [
+25649,
+90723,
+118717
+],
+"bg": [
+17640
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "aefc65287f",
+"agree": true,
+"src": [
+11838,
+29017,
+146789
+],
+"bg": [
+90985
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f3b0a531f4",
+"agree": true,
+"src": [
+20477,
+45382
+],
+"bg": [
+15538
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2ae4574560",
+"agree": true,
+"src": [],
+"bg": [
+66363
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "e95479e936",
+"agree": true,
+"src": [
+20479,
+24547,
+39060
+],
+"bg": [
+121075
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f3fcc39aeb",
+"agree": true,
+"src": [
+27607,
+51613,
+171629
+],
+"bg": [
+66358
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8ce27d6eb3",
+"agree": true,
+"src": [
+126376
+],
+"bg": [
+49465
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b7cc7f49d4",
+"agree": true,
+"src": [
+30677,
+95698
+],
+"bg": [
+63483
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "eedd7da109",
+"agree": true,
+"src": [
+9240,
+9534
+],
+"bg": [
+109165
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c236e6e8c1",
+"agree": true,
+"src": [
+45693,
+137485
+],
+"bg": [
+103618
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "1b4f0c2c4a",
+"agree": true,
+"src": [
+11552,
+99336,
+111419
+],
+"bg": [
+108015
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "860d856c41",
+"agree": true,
+"src": [
+24971,
+54438,
+133630
+],
+"bg": [
+149351
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c1e37d12e7",
+"agree": true,
+"src": [
+8898,
+27284,
+171700
+],
+"bg": [
+35809
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "34af7d23cc",
+"agree": true,
+"src": [],
+"bg": [
+161489
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "ef6996c8db",
+"agree": true,
+"src": [
+21449,
+21542
+],
+"bg": [
+113080
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4cf0f9e3df",
+"agree": true,
+"src": [
+80257,
+130224
+],
+"bg": [
+66466
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a7e9361895",
+"agree": true,
+"src": [
+25962,
+45689,
+120096
+],
+"bg": [
+34518
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cca5b7b554",
+"agree": true,
+"src": [
+52145,
+158103,
+168405
+],
+"bg": [
+149752
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1c30309356",
+"agree": true,
+"src": [
+19391,
+150501,
+171376
+],
+"bg": [
+73417
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "37ee6c8ebb",
+"agree": true,
+"src": [
+7381,
+20478,
+118467
+],
+"bg": [
+144438
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "df91780f1b",
+"agree": true,
+"src": [
+90625
+],
+"bg": [
+171543
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a1f1d2cf1f",
+"agree": true,
+"src": [
+7460,
+45700,
+165899
+],
+"bg": [
+34087
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ef75c88d45",
+"agree": true,
+"src": [],
+"bg": [
+117355
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "c0bcd72b9a",
+"agree": true,
+"src": [
+12853,
+26899,
+80365
+],
+"bg": [
+29676
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6a86284949",
+"agree": true,
+"src": [
+6974,
+9213,
+45700
+],
+"bg": [
+5472,
+34193
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "657c03e216",
+"agree": true,
+"src": [
+45688,
+151768
+],
+"bg": [
+136358
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ff50b166a3",
+"agree": true,
+"src": [
+19457
+],
+"bg": [
+6346,
+34593
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8eb3fe7470",
+"agree": true,
+"src": [
+14046,
+21513
+],
+"bg": [
+151121
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cae52ff9d8",
+"agree": true,
+"src": [
+20336,
+45386,
+80787
+],
+"bg": [
+5673,
+33776
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "16a3bceec7",
+"agree": true,
+"src": [
+13943,
+14080,
+73864,
+133066
+],
+"bg": [
+47549
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f42ca582f6",
+"agree": true,
+"src": [
+23971
+],
+"bg": [
+58352
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "7660e3d759",
+"agree": true,
+"src": [],
+"bg": [
+84093
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "a2c3f746c7",
+"agree": true,
+"src": [],
+"bg": [
+137691
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "29e0b8bc9f",
+"agree": true,
+"src": [
+9389,
+45698,
+127623
+],
+"bg": [
+159503
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "441de50b47",
+"agree": true,
+"src": [
+10997,
+13454,
+159446
+],
+"bg": [
+117894
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "01e87b20ca",
+"agree": true,
+"src": [
+20721
+],
+"bg": [
+93302
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3789240ee3",
+"agree": true,
+"src": [
+23170,
+107155
+],
+"bg": [
+17540
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2b605e5b38",
+"agree": true,
+"src": [
+22136,
+46190,
+51006
+],
+"bg": [
+164753
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5360c53f3b",
+"agree": true,
+"src": [
+15001,
+20487,
+69781
+],
+"bg": [
+116100
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d2310ea0c1",
+"agree": true,
+"src": [
+27070,
+121623,
+152098
+],
+"bg": [
+169767
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7838c33dd3",
+"agree": true,
+"src": [
+51397,
+103794,
+133123
+],
+"bg": [
+73615
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3d255c9740",
+"agree": true,
+"src": [
+7767
+],
+"bg": [
+92818
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "779848d1e8",
+"agree": true,
+"src": [
+27273
+],
+"bg": [
+149339
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "620f1632de",
+"agree": true,
+"src": [
+12616,
+20257,
+29708
+],
+"bg": [
+3557,
+32939
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "19157ba6b9",
+"agree": true,
+"src": [
+12503
+],
+"bg": [
+34518
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f13db4977f",
+"agree": true,
+"src": [],
+"bg": [
+124376
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "18b3422470",
+"agree": true,
+"src": [],
+"bg": [
+50036
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "e71c2f9eaa",
+"agree": true,
+"src": [
+8591,
+127284,
+139269
+],
+"bg": [
+105849
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "52f93d798d",
+"agree": true,
+"src": [
+12832,
+45688,
+119392
+],
+"bg": [
+148372
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4a058f3f31",
+"agree": true,
+"src": [
+50714,
+51445,
+52045
+],
+"bg": [
+166762
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "443b553f92",
+"agree": true,
+"src": [
+8368,
+9259,
+40280
+],
+"bg": [
+43994
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8758a53c9a",
+"agree": true,
+"src": [
+81192,
+95578
+],
+"bg": [
+105355
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ab7e5515fb",
+"agree": true,
+"src": [
+25401,
+45689,
+118722
+],
+"bg": [
+56295
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "51c25740e8",
+"agree": true,
+"src": [
+20279,
+51905,
+158103
+],
+"bg": [
+1369
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "200c863f49",
+"agree": true,
+"src": [
+8508,
+12580,
+24299
+],
+"bg": [
+92771
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ac044a7ec3",
+"agree": true,
+"src": [
+155225
+],
+"bg": [
+55674
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "42664972c9",
+"agree": true,
+"src": [
+8983,
+19402,
+27610
+],
+"bg": [
+92405
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "082e32e0ae",
+"agree": true,
+"src": [
+26669,
+50086,
+130070
+],
+"bg": [
+124166
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e2ad43f0a4",
+"agree": true,
+"src": [
+7755,
+26515,
+45707
+],
+"bg": [
+47427
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "abf260a64b",
+"agree": true,
+"src": [
+21393,
+161741
+],
+"bg": [
+102014
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "67e167f9be",
+"agree": true,
+"src": [
+96079
+],
+"bg": [
+73778
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "54d22289b2",
+"agree": true,
+"src": [
+172045
+],
+"bg": [
+145593
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ddadf762ce",
+"agree": true,
+"src": [
+22123,
+41146,
+131864
+],
+"bg": [
+61659
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "821fc2c849",
+"agree": true,
+"src": [
+1715,
+26270,
+172949
+],
+"bg": [
+46739
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e027f36b8d",
+"agree": true,
+"src": [
+65752
+],
+"bg": [
+37025
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f85671d802",
+"agree": true,
+"src": [
+64113
+],
+"bg": [
+150413
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "863b65082a",
+"agree": true,
+"src": [],
+"bg": [
+112036
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "e7d1bd5f95",
+"agree": true,
+"src": [
+7617,
+8446
+],
+"bg": [
+145593
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "acbddd428d",
+"agree": true,
+"src": [],
+"bg": [
+90205
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "6e7a90f542",
+"agree": true,
+"src": [
+7400,
+20842,
+51164
+],
+"bg": [
+94618
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "392ce922f9",
+"agree": true,
+"src": [
+7486,
+14292,
+90643
+],
+"bg": [
+126364
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "be2c2e4973",
+"agree": true,
+"src": [
+24473,
+37381,
+155149
+],
+"bg": [
+120427
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "28c2bd175e",
+"agree": true,
+"src": [
+20554,
+30757,
+171855
+],
+"bg": [
+40152
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "de5936312c",
+"agree": true,
+"src": [
+20259,
+45702
+],
+"bg": [
+139299
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c8a95e67da",
+"agree": true,
+"src": [
+8308,
+26826,
+98857
+],
+"bg": [
+32711
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d7c46e9c96",
+"agree": true,
+"src": [
+20559,
+64864
+],
+"bg": [
+47549
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d74bd8877f",
+"agree": true,
+"src": [
+24325,
+52145,
+172036
+],
+"bg": [
+57465
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "157f607c27",
+"agree": true,
+"src": [
+24684,
+91554
+],
+"bg": [
+70730
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b76628bb14",
+"agree": true,
+"src": [
+12615,
+158531
+],
+"bg": [
+96684
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "86dbd97367",
+"agree": true,
+"src": [
+12857,
+25517,
+45707
+],
+"bg": [
+58775
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "57e587a96a",
+"agree": true,
+"src": [
+27704
+],
+"bg": [
+64908
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "460031c073",
+"agree": true,
+"src": [
+25732
+],
+"bg": [
+61169
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "72baf06176",
+"agree": true,
+"src": [
+106877,
+119192
+],
+"bg": [
+53503
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cacbd50218",
+"agree": true,
+"src": [
+21951,
+93226,
+139538
+],
+"bg": [
+2719
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ba848b0d4a",
+"agree": true,
+"src": [
+26521,
+104907,
+118498
+],
+"bg": [
+124136
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e4f0b5abeb",
+"agree": true,
+"src": [
+26256,
+26270,
+45686,
+95709
+],
+"bg": [
+151770
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "45135281a2",
+"agree": true,
+"src": [
+56272
+],
+"bg": [
+48911
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "f7d4af8602",
+"agree": true,
+"src": [
+28154,
+45693,
+95743
+],
+"bg": [
+47430
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "0896584343",
+"agree": true,
+"src": [
+12777,
+35310,
+45700
+],
+"bg": [
+149361
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "423647fead",
+"agree": true,
+"src": [
+9296,
+9633,
+20339
+],
+"bg": [
+77814
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ca4823f5e5",
+"agree": true,
+"src": [
+6013,
+14299,
+121209
+],
+"bg": [
+133259
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d14490cb4c",
+"agree": true,
+"src": [
+23345
+],
+"bg": [
+144280
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4dfeeb347b",
+"agree": true,
+"src": [
+20239,
+52599
+],
+"bg": [
+166757
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "04ab505e85",
+"agree": true,
+"src": [
+26738,
+52178
+],
+"bg": [
+152996
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "cfe8a66514",
+"agree": true,
+"src": [
+24302,
+32849,
+127741
+],
+"bg": [
+39600
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "810744e4d0",
+"agree": true,
+"src": [
+6926,
+27149
+],
+"bg": [
+55176
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "82514761ce",
+"agree": true,
+"src": [
+9065,
+10602,
+45695
+],
+"bg": [
+109592
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bca7323fec",
+"agree": true,
+"src": [
+21493,
+150265,
+154930
+],
+"bg": [
+132254
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "de6392e5f7",
+"agree": true,
+"src": [
+814
+],
+"bg": [
+155815
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "562f8fd18d",
+"agree": true,
+"src": [],
+"bg": [
+5310,
+30461
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "3ebd6fbebe",
+"agree": true,
+"src": [
+20527
+],
+"bg": [
+44254
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1c22a00cce",
+"agree": true,
+"src": [
+50143,
+51172,
+59909
+],
+"bg": [
+43592
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e10e5f6b54",
+"agree": true,
+"src": [
+126757
+],
+"bg": [
+142826
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "97be91812d",
+"agree": true,
+"src": [
+26964,
+150514,
+172754
+],
+"bg": [
+79799
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "54ec65d4a7",
+"agree": true,
+"src": [
+19486,
+36334,
+133103
+],
+"bg": [
+136972
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "335387bbe0",
+"agree": true,
+"src": [
+7602,
+9056
+],
+"bg": [
+142796
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3d9084dd21",
+"agree": true,
+"src": [
+12879,
+12963,
+127913
+],
+"bg": [
+157077
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ba5429c029",
+"agree": true,
+"src": [
+30468
+],
+"bg": [
+44845
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2377dac74b",
+"agree": true,
+"src": [
+120476,
+127827
+],
+"bg": [
+103779
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "af79ed3095",
+"agree": true,
+"src": [
+17836
+],
+"bg": [
+53718
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1079aac463",
+"agree": true,
+"src": [
+171629
+],
+"bg": [
+65621
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ce297996e3",
+"agree": true,
+"src": [
+6737,
+10992,
+112797
+],
+"bg": [
+53885
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7aaae06408",
+"agree": true,
+"src": [
+20084,
+40384,
+50202
+],
+"bg": [
+148469
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0a94871966",
+"agree": true,
+"src": [
+23370,
+95780,
+153530
+],
+"bg": [
+144412
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "554a1236a1",
+"agree": true,
+"src": [
+138164
+],
+"bg": [
+61125
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fb412f3e49",
+"agree": true,
+"src": [
+22117
+],
+"bg": [
+31062
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e374f37405",
+"agree": true,
+"src": [
+133685
+],
+"bg": [
+142852
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0e0bd74207",
+"agree": true,
+"src": [
+24305,
+108113,
+136753
+],
+"bg": [
+144850
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4586d4692b",
+"agree": true,
+"src": [
+14299,
+142360
+],
+"bg": [
+3045
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "dede23450c",
+"agree": true,
+"src": [
+20084,
+26503
+],
+"bg": [
+75251
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e2d0976d1a",
+"agree": true,
+"src": [
+7269,
+71874
+],
+"bg": [
+61908
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "581f6a2482",
+"agree": true,
+"src": [
+20480
+],
+"bg": [
+34632
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "18b9b18af4",
+"agree": true,
+"src": [
+26045,
+95605,
+98524
+],
+"bg": [
+52274
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "33881f1e0c",
+"agree": true,
+"src": [],
+"bg": [
+170662
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "1b99582a6f",
+"agree": true,
+"src": [
+7939,
+50143,
+151646
+],
+"bg": [
+83596
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1368ca5cc0",
+"agree": true,
+"src": [
+2189,
+7484,
+20508
+],
+"bg": [
+49453
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ee2a867c2e",
+"agree": true,
+"src": [
+9179,
+91554
+],
+"bg": [
+47051
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e50e465663",
+"agree": true,
+"src": [
+10530,
+26076,
+52794
+],
+"bg": [
+121764
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8e5c316934",
+"agree": true,
+"src": [
+89201,
+158995,
+172244
+],
+"bg": [
+160915
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "086aacd53e",
+"agree": true,
+"src": [
+7911,
+24302,
+29107
+],
+"bg": [
+137127
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "31296c9d30",
+"agree": true,
+"src": [
+7793,
+45695
+],
+"bg": [
+41921
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b0abefdc1e",
+"agree": true,
+"src": [
+9534,
+24085,
+155149
+],
+"bg": [
+157209
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9f9772a98c",
+"agree": true,
+"src": [
+8909,
+24382,
+126707
+],
+"bg": [
+106760
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "6f89048638",
+"agree": true,
+"src": [
+109475
+],
+"bg": [
+150676
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9b2386a480",
+"agree": true,
+"src": [
+50194,
+98054,
+126679
+],
+"bg": [
+159592
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cf2bfdaa2b",
+"agree": true,
+"src": [
+26897,
+64184,
+95775
+],
+"bg": [
+74876
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "60066fb07a",
+"agree": true,
+"src": [
+156882
+],
+"bg": [
+47544
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bb86a86223",
+"agree": true,
+"src": [
+25564,
+36455,
+79659
+],
+"bg": [
+61627
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2d3aa4d7e8",
+"agree": true,
+"src": [
+7265,
+10931,
+45693
+],
+"bg": [
+65894
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f3d61f5eb7",
+"agree": true,
+"src": [
+9632,
+45689,
+48182
+],
+"bg": [
+85870
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "df526071ef",
+"agree": true,
+"src": [
+50492,
+52655,
+155135
+],
+"bg": [
+58151
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a725f30b92",
+"agree": true,
+"src": [
+49698,
+103480,
+122677
+],
+"bg": [
+5373,
+30530
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2e28cba29f",
+"agree": true,
+"src": [
+31529,
+163846
+],
+"bg": [
+103669
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "79f0084f5c",
+"agree": true,
+"src": [
+8988,
+12625
+],
+"bg": [
+157961
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "a2890cec1f",
+"agree": true,
+"src": [
+8632,
+172007
+],
+"bg": [
+83796
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "eb017e87fc",
+"agree": true,
+"src": [
+20341,
+127916
+],
+"bg": [
+72110
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2f4e50192c",
+"agree": true,
+"src": [
+22960
+],
+"bg": [
+112841
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "335513a84b",
+"agree": true,
+"src": [
+71812,
+130625,
+167300
+],
+"bg": [
+136382
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9d189430e9",
+"agree": true,
+"src": [
+20564,
+127838
+],
+"bg": [
+162965
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "22a1df1b68",
+"agree": true,
+"src": [
+7151
+],
+"bg": [
+118490
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3748abe766",
+"agree": true,
+"src": [
+6967,
+22712,
+45704
+],
+"bg": [
+119004
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bc80a0344a",
+"agree": true,
+"src": [
+21121,
+53047,
+62811
+],
+"bg": [
+99966
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "10ae67c6df",
+"agree": true,
+"src": [
+88342,
+127762
+],
+"bg": [
+102867
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6c827d69b7",
+"agree": true,
+"src": [
+19865,
+20478,
+130631
+],
+"bg": [
+48397
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "be32341c39",
+"agree": true,
+"src": [
+98524,
+126557
+],
+"bg": [
+83009
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "41b0931830",
+"agree": true,
+"src": [
+2327,
+26982,
+122698
+],
+"bg": [
+30752
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "64bcf58281",
+"agree": true,
+"src": [
+8011,
+34179,
+45692
+],
+"bg": [
+65790
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4d27a3a055",
+"agree": true,
+"src": [
+123661
+],
+"bg": [
+58753
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9c635b3100",
+"agree": true,
+"src": [],
+"bg": [
+160532
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "ad65b657e2",
+"agree": true,
+"src": [
+25295,
+34420
+],
+"bg": [
+139511
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "79c61f81ca",
+"agree": true,
+"src": [
+96056
+],
+"bg": [
+169847
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1f0d0a5175",
+"agree": true,
+"src": [],
+"bg": [
+110879
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "cc65aa0bc9",
+"agree": true,
+"src": [
+27443,
+40127,
+168938
+],
+"bg": [
+47469
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b4c22bf444",
+"agree": true,
+"src": [
+45684,
+83799
+],
+"bg": [
+86654
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fa53c77f54",
+"agree": true,
+"src": [],
+"bg": [
+29396
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "d15992542f",
+"agree": true,
+"src": [
+10888,
+21123,
+81458
+],
+"bg": [
+105849
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bcdc1bf739",
+"agree": true,
+"src": [
+24665,
+51674
+],
+"bg": [
+98083
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1cc2b6ac0e",
+"agree": true,
+"src": [
+122554,
+127255,
+154927
+],
+"bg": [
+132001
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9b4fa4b460",
+"agree": true,
+"src": [],
+"bg": [
+58435
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "a8888460f6",
+"agree": true,
+"src": [
+27551,
+45703
+],
+"bg": [
+115082
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "85557a4517",
+"agree": true,
+"src": [
+20486,
+81189,
+128048
+],
+"bg": [
+113513
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b3349c0a29",
+"agree": true,
+"src": [
+51595,
+61678,
+107115
+],
+"bg": [
+166846
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "60b72db536",
+"agree": true,
+"src": [
+12635,
+24555
+],
+"bg": [
+165940
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "290bccf64a",
+"agree": true,
+"src": [
+41066
+],
+"bg": [
+6289,
+34045
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2ea5b8bc38",
+"agree": true,
+"src": [
+12773,
+25972,
+45698
+],
+"bg": [
+124166
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "93f38c346e",
+"agree": true,
+"src": [
+8193,
+53876
+],
+"bg": [
+62717
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b11d7175e7",
+"agree": true,
+"src": [
+26044,
+127736,
+172245
+],
+"bg": [
+54443
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c745cec5eb",
+"agree": true,
+"src": [
+7753,
+16918
+],
+"bg": [
+55709
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "bcbbbfced6",
+"agree": true,
+"src": [
+44159,
+45706,
+95734
+],
+"bg": [
+57988
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "cd0279d3ad",
+"agree": true,
+"src": [
+38547
+],
+"bg": [
+125582
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f76f17f3ee",
+"agree": true,
+"src": [
+24060
+],
+"bg": [
+137691
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9360490889",
+"agree": true,
+"src": [
+27915,
+50140,
+164976
+],
+"bg": [
+109592
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e86edf8741",
+"agree": true,
+"src": [
+20559,
+124477,
+159446
+],
+"bg": [
+142796
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bb78ca8d82",
+"agree": true,
+"src": [
+26425,
+121345
+],
+"bg": [
+106216
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3fba98911d",
+"agree": true,
+"src": [
+21356,
+118837
+],
+"bg": [
+124145
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b3ebc738ea",
+"agree": true,
+"src": [
+52145,
+101393
+],
+"bg": [
+66510
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "41048109e7",
+"agree": true,
+"src": [],
+"bg": [
+159357
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "5fd4872600",
+"agree": true,
+"src": [
+24971,
+28033,
+161888
+],
+"bg": [
+164973
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "512154414b",
+"agree": true,
+"src": [
+7584,
+26420,
+103476
+],
+"bg": [
+169783
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "84248e2616",
+"agree": true,
+"src": [
+7163,
+21126
+],
+"bg": [
+101656
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "06489251fb",
+"agree": true,
+"src": [
+8142,
+25403,
+45686
+],
+"bg": [
+118992
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7fe91f08fd",
+"agree": true,
+"src": [
+7130
+],
+"bg": [
+112669
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "60e4037a87",
+"agree": true,
+"src": [
+7762,
+20255,
+25959
+],
+"bg": [
+100833
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "0ea51dfbbb",
+"agree": true,
+"src": [
+7369,
+8938,
+50028
+],
+"bg": [
+102856
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ffb8bfc426",
+"agree": true,
+"src": [
+24787,
+61168
+],
+"bg": [
+125877
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "726bc22ed1",
+"agree": true,
+"src": [
+6786,
+27668
+],
+"bg": [
+107981
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "cb5e879a27",
+"agree": true,
+"src": [],
+"bg": [
+167146
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "77acbaf323",
+"agree": true,
+"src": [
+156882
+],
+"bg": [
+152555
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a4f1d4f9c4",
+"agree": true,
+"src": [
+58464,
+95635,
+101691
+],
+"bg": [
+52974
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "76a2011c1a",
+"agree": true,
+"src": [],
+"bg": [
+29012
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "63347f5892",
+"agree": true,
+"src": [
+7440,
+25961,
+40434
+],
+"bg": [
+83624
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "230f84641f",
+"agree": true,
+"src": [
+49861,
+104875
+],
+"bg": [
+47430
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4ec878a86f",
+"agree": true,
+"src": [
+45691
+],
+"bg": [
+65912
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c97d3417df",
+"agree": true,
+"src": [
+10831,
+28146,
+147856
+],
+"bg": [
+102341
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b5be63f7f7",
+"agree": true,
+"src": [
+20239,
+42084,
+156873
+],
+"bg": [
+160240
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c89438e8a5",
+"agree": true,
+"src": [
+132624
+],
+"bg": [
+77814
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a38c8f6d86",
+"agree": true,
+"src": [
+52174
+],
+"bg": [
+119359
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "197f69f2bf",
+"agree": true,
+"src": [
+50073,
+127611,
+161096
+],
+"bg": [
+35302
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "05c9157d4f",
+"agree": true,
+"src": [
+32318,
+53871,
+171630
+],
+"bg": [
+136707
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "15aebcf560",
+"agree": true,
+"src": [],
+"bg": [
+92890
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "b692c6b056",
+"agree": true,
+"src": [
+48511,
+107302,
+145615
+],
+"bg": [
+117894
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "98e19a1b0c",
+"agree": true,
+"src": [
+26517,
+38759,
+129951
+],
+"bg": [
+126623
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c081d5353f",
+"agree": true,
+"src": [],
+"bg": [
+117178
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "98ef13ddf7",
+"agree": true,
+"src": [
+45702,
+129951
+],
+"bg": [
+86401
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ee1cfe08d8",
+"agree": true,
+"src": [
+7379,
+27045,
+45704
+],
+"bg": [
+132788
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1f775c8be9",
+"agree": true,
+"src": [
+9806,
+26362
+],
+"bg": [
+91217
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "8b1b159505",
+"agree": true,
+"src": [],
+"bg": [
+66115
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "f88e30d138",
+"agree": true,
+"src": [
+9219,
+9220,
+9510,
+27973
+],
+"bg": [
+122953
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b45349a190",
+"agree": true,
+"src": [
+7143
+],
+"bg": [
+5832,
+33847
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cd9978c72b",
+"agree": true,
+"src": [
+162827,
+171563
+],
+"bg": [
+121025
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fa9b188df5",
+"agree": true,
+"src": [
+21127,
+103799,
+109291
+],
+"bg": [
+40206
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b2a4658ffa",
+"agree": true,
+"src": [
+19843,
+20485,
+85154
+],
+"bg": [
+17958
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d1aac3342e",
+"agree": true,
+"src": [
+8292,
+8300,
+13969,
+50420
+],
+"bg": [
+97235
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "682f9b3ec1",
+"agree": true,
+"src": [
+27906,
+57069,
+67221
+],
+"bg": [
+43784
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a6ab9b5052",
+"agree": true,
+"src": [
+19840,
+28041,
+50138
+],
+"bg": [
+31268
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "36550e56ab",
+"agree": true,
+"src": [
+21517,
+127979,
+159210
+],
+"bg": [
+69975
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "dba18f7416",
+"agree": true,
+"src": [
+10774,
+103794
+],
+"bg": [
+122927
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "15168724d2",
+"agree": true,
+"src": [],
+"bg": [
+148573
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "f1bd334a74",
+"agree": true,
+"src": [
+7484,
+14297,
+81213
+],
+"bg": [
+104902
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a6d549dd97",
+"agree": true,
+"src": [
+127590
+],
+"bg": [
+118992
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a2c0dcd61a",
+"agree": true,
+"src": [
+20509,
+25001,
+91289
+],
+"bg": [
+109518
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8fc04b9989",
+"agree": true,
+"src": [
+60357
+],
+"bg": [
+122959
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e62c3a7a71",
+"agree": true,
+"src": [
+9311,
+23164,
+25372
+],
+"bg": [
+80892
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c8bec835b3",
+"agree": true,
+"src": [
+7429,
+45692,
+171577
+],
+"bg": [
+67489
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "781a143cac",
+"agree": true,
+"src": [
+16350,
+56784,
+128009
+],
+"bg": [
+32711
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "37d3389835",
+"agree": true,
+"src": [
+19484,
+59302,
+123661
+],
+"bg": [
+5472,
+34193
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "dba4d14248",
+"agree": true,
+"src": [
+24063,
+81489,
+164552
+],
+"bg": [
+60441
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "354c944827",
+"agree": true,
+"src": [
+28097,
+36182,
+101217
+],
+"bg": [
+109300
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c91a0ef6b1",
+"agree": true,
+"src": [
+102565
+],
+"bg": [
+97971
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e6cee186e7",
+"agree": true,
+"src": [
+38339,
+52969
+],
+"bg": [
+85052
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "09d44a89d5",
+"agree": true,
+"src": [
+53469,
+98524,
+170640
+],
+"bg": [
+156847
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0177a7ea40",
+"agree": true,
+"src": [
+126679
+],
+"bg": [
+103510
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bc87a595ac",
+"agree": true,
+"src": [
+7751,
+8940
+],
+"bg": [
+81204
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "75473e0393",
+"agree": true,
+"src": [
+19574,
+126557,
+138931
+],
+"bg": [
+134430
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bdc18d0100",
+"agree": true,
+"src": [
+94981,
+132765
+],
+"bg": [
+142499
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5fd57a650f",
+"agree": true,
+"src": [
+8648
+],
+"bg": [
+34740
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "59a618fa3b",
+"agree": true,
+"src": [
+12487,
+23953,
+76832
+],
+"bg": [
+42802
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "591466fad6",
+"agree": true,
+"src": [
+12730,
+46190,
+156175
+],
+"bg": [
+170662
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "491e137795",
+"agree": true,
+"src": [
+8942,
+11842,
+24327
+],
+"bg": [
+83009
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1d31f5fc00",
+"agree": true,
+"src": [
+20258,
+26710,
+129051
+],
+"bg": [
+3557,
+32939
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fc34cd9038",
+"agree": true,
+"src": [
+7290,
+27449
+],
+"bg": [
+108396
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "db02a7884e",
+"agree": true,
+"src": [],
+"bg": [
+170939
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "ab10239690",
+"agree": true,
+"src": [
+20214
+],
+"bg": [
+120455
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e87cf6fd26",
+"agree": true,
+"src": [
+20486,
+122282,
+140055
+],
+"bg": [
+155710
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a252b8be15",
+"agree": true,
+"src": [
+20276,
+102571,
+127918
+],
+"bg": [
+163323
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "21fab13a10",
+"agree": true,
+"src": [
+6995,
+45700,
+130090
+],
+"bg": [
+112039
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "008cf6f921",
+"agree": true,
+"src": [
+9003,
+26694,
+133872
+],
+"bg": [
+143119
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f761661007",
+"agree": true,
+"src": [],
+"bg": [
+66986
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "358dee52c8",
+"agree": true,
+"src": [
+24254,
+127485
+],
+"bg": [
+86512
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0278d4862f",
+"agree": true,
+"src": [
+8940,
+21393
+],
+"bg": [
+159003
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "41bf53101d",
+"agree": true,
+"src": [],
+"bg": [
+151770
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "77cb40cb54",
+"agree": true,
+"src": [
+28086,
+50073,
+107872
+],
+"bg": [
+119382
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b10a9c02d3",
+"agree": true,
+"src": [
+21542,
+132746
+],
+"bg": [
+48464
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0a6380b356",
+"agree": true,
+"src": [
+27045,
+52174,
+85169
+],
+"bg": [
+15633
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "511c94bbf4",
+"agree": true,
+"src": [
+21541,
+27915,
+155542
+],
+"bg": [
+124163
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d421843368",
+"agree": true,
+"src": [],
+"bg": [
+126050
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "a2ca04d7cd",
+"agree": true,
+"src": [
+8800,
+45691
+],
+"bg": [
+111576
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e9f9181b73",
+"agree": true,
+"src": [
+9361,
+12875,
+148665
+],
+"bg": [
+93282
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "23dba50ca7",
+"agree": true,
+"src": [
+24383,
+95666,
+129812
+],
+"bg": [
+68557
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b97a2a0707",
+"agree": true,
+"src": [
+20509,
+94849,
+129952
+],
+"bg": [
+50036
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f651eb9e99",
+"agree": true,
+"src": [
+95756
+],
+"bg": [
+128053
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bff1b5e263",
+"agree": true,
+"src": [
+10929,
+50997,
+133890
+],
+"bg": [
+172785
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0178bfe114",
+"agree": true,
+"src": [],
+"bg": [
+76485
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "23cb63cdd1",
+"agree": true,
+"src": [
+64016
+],
+"bg": [
+115018
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d7019fe70e",
+"agree": true,
+"src": [],
+"bg": [
+76071
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "5e7932eea9",
+"agree": true,
+"src": [
+27040,
+107843
+],
+"bg": [
+128053
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5aa246aeda",
+"agree": true,
+"src": [
+9626,
+14046,
+153794
+],
+"bg": [
+43278
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2ef9bf896d",
+"agree": true,
+"src": [
+25772,
+39219,
+101687
+],
+"bg": [
+62740
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "994bdac14e",
+"agree": true,
+"src": [
+97574
+],
+"bg": [
+51902
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "20566364e3",
+"agree": true,
+"src": [
+26694,
+162282
+],
+"bg": [
+60494
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "31f87ef837",
+"agree": true,
+"src": [
+7289,
+20258,
+45785
+],
+"bg": [
+100855
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7acba5755a",
+"agree": true,
+"src": [
+6765,
+45698,
+130090
+],
+"bg": [
+48785
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ffacd6d123",
+"agree": true,
+"src": [
+9821
+],
+"bg": [
+103092
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6f75d420fb",
+"agree": true,
+"src": [
+25622,
+49839,
+83823
+],
+"bg": [
+62595
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9225d0c6ad",
+"agree": true,
+"src": [
+51613
+],
+"bg": [
+1268
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e1f9353c54",
+"agree": true,
+"src": [
+62811,
+127883
+],
+"bg": [
+141999
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6787846487",
+"agree": true,
+"src": [],
+"bg": [
+94253
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "145dfbc9ba",
+"agree": true,
+"src": [
+11142,
+27061,
+52294
+],
+"bg": [
+115174
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "0373298543",
+"agree": true,
+"src": [
+19814
+],
+"bg": [
+84410
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e877946e97",
+"agree": true,
+"src": [],
+"bg": [
+84101
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "97c32e4a0d",
+"agree": true,
+"src": [
+12989
+],
+"bg": [
+168559
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d11cf6877e",
+"agree": true,
+"src": [
+27784,
+94613
+],
+"bg": [
+50051
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "504b9c4b61",
+"agree": true,
+"src": [
+21514,
+107305,
+138926
+],
+"bg": [
+144207
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "251d244059",
+"agree": true,
+"src": [],
+"bg": [
+73758
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "80932a3420",
+"agree": true,
+"src": [
+10837,
+56738,
+127829
+],
+"bg": [
+60441
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "72cc472bcd",
+"agree": true,
+"src": [
+12987
+],
+"bg": [
+168558
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c9b2b232ad",
+"agree": true,
+"src": [],
+"bg": [
+126007
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "1c6a799767",
+"agree": true,
+"src": [
+20486,
+25973,
+27218
+],
+"bg": [
+119957
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "86415783a6",
+"agree": true,
+"src": [
+12821,
+45702,
+121118
+],
+"bg": [
+85156
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5cee985a72",
+"agree": true,
+"src": [
+9171,
+9176,
+12782,
+20485
+],
+"bg": [
+5330,
+30476
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e652d26bb8",
+"agree": true,
+"src": [
+38699
+],
+"bg": [
+3067
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "0260eb785e",
+"agree": true,
+"src": [
+28037,
+44965,
+50140
+],
+"bg": [
+150675
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4700b70609",
+"agree": true,
+"src": [
+10840,
+25612
+],
+"bg": [
+115586
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3d1fa0ae0f",
+"agree": true,
+"src": [
+20080,
+51397
+],
+"bg": [
+47354
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2d92e98177",
+"agree": true,
+"src": [
+51120,
+138156,
+172178
+],
+"bg": [
+166842
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "b1ac29844c",
+"agree": true,
+"src": [
+45696,
+81149,
+161751
+],
+"bg": [
+113106
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cb1650998a",
+"agree": true,
+"src": [
+25430,
+107521,
+129663
+],
+"bg": [
+149269
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bf8ebd0120",
+"agree": true,
+"src": [],
+"bg": [
+48223
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "83001cda8b",
+"agree": true,
+"src": [
+51395,
+53424,
+150519
+],
+"bg": [
+43994
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "44ca136d5c",
+"agree": true,
+"src": [
+8446,
+19394,
+138173
+],
+"bg": [
+73104
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "a86b4a7210",
+"agree": true,
+"src": [
+7902,
+14292,
+161086
+],
+"bg": [
+76356
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "326edc319d",
+"agree": true,
+"src": [
+8193,
+13979,
+23170
+],
+"bg": [
+79780
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b865fa9448",
+"agree": true,
+"src": [
+22710,
+107957,
+126373
+],
+"bg": [
+5572,
+31632
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6fba089a21",
+"agree": true,
+"src": [
+66779
+],
+"bg": [
+112841
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "160c192147",
+"agree": true,
+"src": [
+8902,
+26986,
+107520
+],
+"bg": [
+62397
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fa7df4d596",
+"agree": true,
+"src": [
+71599,
+76199,
+101217
+],
+"bg": [
+89387
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9fd91974dc",
+"agree": true,
+"src": [
+28829,
+50122,
+79060
+],
+"bg": [
+4246
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e60cd8fef7",
+"agree": true,
+"src": [
+20338,
+25769
+],
+"bg": [
+144364
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0917c04a07",
+"agree": true,
+"src": [
+14292
+],
+"bg": [
+94224
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "832f45542a",
+"agree": true,
+"src": [
+80528,
+103366
+],
+"bg": [
+155887
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a0dd7f4f7c",
+"agree": true,
+"src": [
+26520,
+46129,
+51055
+],
+"bg": [
+83794
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "977ed0e1f4",
+"agree": true,
+"src": [
+27282,
+45995
+],
+"bg": [
+110083
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a376ff4517",
+"agree": true,
+"src": [
+9222,
+12511,
+24407
+],
+"bg": [
+56879
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "10736dcf13",
+"agree": true,
+"src": [
+28133,
+42691,
+108096
+],
+"bg": [
+146722
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2a1362c98c",
+"agree": true,
+"src": [
+8139,
+20490,
+27042
+],
+"bg": [
+109507
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "82838ca9ec",
+"agree": true,
+"src": [
+12566,
+26984,
+129585
+],
+"bg": [
+80974
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "bdffac21df",
+"agree": true,
+"src": [
+7990,
+25316,
+74041
+],
+"bg": [
+73208
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "54a2f1e2df",
+"agree": true,
+"src": [
+9804,
+9805,
+9806,
+24252
+],
+"bg": [
+68332
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "805620d8b7",
+"agree": true,
+"src": [
+25891
+],
+"bg": [
+39207
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f2f3b6ecb4",
+"agree": true,
+"src": [
+27667,
+73315,
+137485,
+137661,
+137664,
+138112
+],
+"bg": [
+81790
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "a41efc2581",
+"agree": true,
+"src": [],
+"bg": [
+101662
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "ae976a080b",
+"agree": true,
+"src": [
+8296,
+8305
+],
+"bg": [
+115517
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "078063b56e",
+"agree": true,
+"src": [
+51440
+],
+"bg": [
+131780
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bb06e70d77",
+"agree": true,
+"src": [
+35002
+],
+"bg": [
+139311
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5c600d5822",
+"agree": true,
+"src": [
+89385,
+95620,
+98857
+],
+"bg": [
+115517
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "868a7fcfab",
+"agree": true,
+"src": [
+8193,
+53871,
+127828
+],
+"bg": [
+76681
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1da06c51f1",
+"agree": true,
+"src": [
+44808
+],
+"bg": [
+6272,
+31332
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "69869c47a9",
+"agree": true,
+"src": [
+22711,
+107843
+],
+"bg": [
+81197
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6010092965",
+"agree": true,
+"src": [
+6803,
+11261,
+49727
+],
+"bg": [
+103330
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e36747b4be",
+"agree": true,
+"src": [
+49713,
+51874,
+148786
+],
+"bg": [
+51384
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8bf8bb6f3d",
+"agree": true,
+"src": [
+14940
+],
+"bg": [
+48575
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ba217e0d13",
+"agree": true,
+"src": [],
+"bg": [
+89232
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "6fcdee1f22",
+"agree": true,
+"src": [
+84300
+],
+"bg": [
+91550
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c8c949ea9c",
+"agree": true,
+"src": [
+22039,
+25632,
+72813
+],
+"bg": [
+168102
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ee8ad018b4",
+"agree": true,
+"src": [
+7456,
+155752
+],
+"bg": [
+132762
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c7e5cbee47",
+"agree": true,
+"src": [],
+"bg": [
+61749
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "be00471e6e",
+"agree": true,
+"src": [
+10995,
+27056,
+37649
+],
+"bg": [
+29012
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "86fde2db8d",
+"agree": true,
+"src": [
+9277,
+41805,
+132779
+],
+"bg": [
+53725
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d7f4a5ab7d",
+"agree": true,
+"src": [
+26564,
+98224,
+171376
+],
+"bg": [
+157548
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "898bf296b2",
+"agree": true,
+"src": [
+23952,
+85699,
+142139
+],
+"bg": [
+75251
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8cbd4fcae5",
+"agree": true,
+"src": [
+25417,
+49861,
+76392
+],
+"bg": [
+167957
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9a4590ae8b",
+"agree": true,
+"src": [
+51874,
+151531
+],
+"bg": [
+127156
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "f748adb642",
+"agree": true,
+"src": [
+3592,
+8663,
+20509
+],
+"bg": [
+80412
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4e8e4e0878",
+"agree": true,
+"src": [
+92391
+],
+"bg": [
+155870
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ed673abde4",
+"agree": true,
+"src": [
+6996,
+83475,
+167300
+],
+"bg": [
+118973
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7717a2ca6a",
+"agree": true,
+"src": [
+9273,
+41792,
+81149
+],
+"bg": [
+100833
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3885b20a2c",
+"agree": true,
+"src": [
+6965,
+25660,
+53707
+],
+"bg": [
+100855
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ebe8c2094c",
+"agree": true,
+"src": [
+24340,
+79439,
+161266
+],
+"bg": [
+51474
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "a9004009f0",
+"agree": true,
+"src": [
+21542
+],
+"bg": [
+86654
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "804fa0de84",
+"agree": true,
+"src": [
+171319
+],
+"bg": [
+41883
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f37167445b",
+"agree": true,
+"src": [
+19842
+],
+"bg": [
+56116
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1af25bc8f6",
+"agree": true,
+"src": [
+40312
+],
+"bg": [
+146798
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8e52bd24b7",
+"agree": true,
+"src": [
+27707
+],
+"bg": [
+1983
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6aa41ee304",
+"agree": true,
+"src": [
+20489,
+27662,
+171587
+],
+"bg": [
+159162
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a92e96b50f",
+"agree": true,
+"src": [
+8031,
+164955
+],
+"bg": [
+62561
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ea89386e0d",
+"agree": true,
+"src": [],
+"bg": [
+89980
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "1699acb897",
+"agree": true,
+"src": [
+9310,
+9632,
+24419
+],
+"bg": [
+41794
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d643faea07",
+"agree": true,
+"src": [
+9396,
+92905
+],
+"bg": [
+1066,
+28758
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "91dd85744e",
+"agree": true,
+"src": [],
+"bg": [
+164196
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "8950b17713",
+"agree": true,
+"src": [
+27517
+],
+"bg": [
+72600
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8b3bdd8cc5",
+"agree": true,
+"src": [
+7784,
+14296,
+45688
+],
+"bg": [
+104720
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "84be9d1172",
+"agree": true,
+"src": [
+8491,
+20255,
+95730
+],
+"bg": [
+50082
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "518e6b2080",
+"agree": true,
+"src": [],
+"bg": [
+150300
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "27042a2d30",
+"agree": true,
+"src": [
+26905,
+48878,
+50143
+],
+"bg": [
+118724
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c0c7b2ebe0",
+"agree": true,
+"src": [
+8601,
+30035,
+45401
+],
+"bg": [
+903
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "dec143c5a8",
+"agree": true,
+"src": [
+30729,
+52969
+],
+"bg": [
+146710
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6104feed42",
+"agree": true,
+"src": [
+25438
+],
+"bg": [
+41921
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5ef0a5eaa2",
+"agree": true,
+"src": [
+19842,
+31693
+],
+"bg": [
+1248,
+29356
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "60a9deb9bd",
+"agree": true,
+"src": [
+20559,
+99526,
+148681
+],
+"bg": [
+133861
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "de30d8086d",
+"agree": true,
+"src": [
+20565,
+127479
+],
+"bg": [
+115703
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "28792c48a5",
+"agree": true,
+"src": [
+20341,
+118555,
+127832
+],
+"bg": [
+65722
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1f30de3e8e",
+"agree": true,
+"src": [
+126679,
+127898
+],
+"bg": [
+88487
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "af331e6bb2",
+"agree": true,
+"src": [
+28101,
+51881,
+126156
+],
+"bg": [
+17943
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "79614ea77b",
+"agree": true,
+"src": [
+7463,
+9387
+],
+"bg": [
+55822
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "09d2314fad",
+"agree": true,
+"src": [
+6787,
+25686,
+90306
+],
+"bg": [
+92232
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1341963973",
+"agree": true,
+"src": [
+20265
+],
+"bg": [
+78500
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a485b7d3a4",
+"agree": true,
+"src": [
+71631
+],
+"bg": [
+115042
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "f4110f88ae",
+"agree": true,
+"src": [
+20554,
+22908,
+47894
+],
+"bg": [
+165258
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b20c7f9dee",
+"agree": true,
+"src": [
+24999
+],
+"bg": [
+17638
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "10377d40ac",
+"agree": true,
+"src": [
+27917,
+130072,
+172261
+],
+"bg": [
+121798
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "62dcc68401",
+"agree": true,
+"src": [
+7567,
+38066,
+99943
+],
+"bg": [
+88483
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ea24156fac",
+"agree": true,
+"src": [
+6786
+],
+"bg": [
+77989
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "cd1467975d",
+"agree": true,
+"src": [],
+"bg": [
+148611
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "4591f572bb",
+"agree": true,
+"src": [
+13984,
+25583,
+27853
+],
+"bg": [
+116732
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a4963d73e0",
+"agree": true,
+"src": [
+24068,
+122912
+],
+"bg": [
+146710
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d43869886f",
+"agree": true,
+"src": [
+20504,
+49865,
+167771
+],
+"bg": [
+73228
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0e504d4346",
+"agree": true,
+"src": [
+20504,
+24408
+],
+"bg": [
+140359
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d0a5d349cf",
+"agree": true,
+"src": [
+10568,
+25415
+],
+"bg": [
+94005
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "10283fa90d",
+"agree": true,
+"src": [
+27383,
+157915
+],
+"bg": [
+143277
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1b98d01ebd",
+"agree": true,
+"src": [
+7905,
+9061,
+45706
+],
+"bg": [
+30720
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2e7b7bd9f7",
+"agree": true,
+"src": [
+3592,
+128022
+],
+"bg": [
+14597
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0b08010db3",
+"agree": true,
+"src": [
+9254,
+50948,
+148681
+],
+"bg": [
+134649
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e504736167",
+"agree": true,
+"src": [
+10998,
+111601
+],
+"bg": [
+128348
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8dbc94116f",
+"agree": true,
+"src": [
+52174,
+140055,
+162815
+],
+"bg": [
+123321
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "0f8ee82c75",
+"agree": true,
+"src": [],
+"bg": [
+121047
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "6fd1b078a1",
+"agree": true,
+"src": [
+11379,
+20085
+],
+"bg": [
+6216,
+34386
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0750cfe5e5",
+"agree": true,
+"src": [
+83506,
+142423
+],
+"bg": [
+1215,
+28420
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "411b5bf165",
+"agree": true,
+"src": [
+9016,
+9022,
+20265,
+107837
+],
+"bg": [
+164246
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "64cffda356",
+"agree": true,
+"src": [
+10375,
+54134,
+89413
+],
+"bg": [
+121193
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a30f8ea547",
+"agree": true,
+"src": [
+24515,
+26131,
+92369
+],
+"bg": [
+156177
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "514cc85205",
+"agree": true,
+"src": [
+7571,
+26357,
+84269
+],
+"bg": [
+135054
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2302ba82a2",
+"agree": true,
+"src": [
+6964,
+26173,
+50110
+],
+"bg": [
+97302
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ae4ae2fc41",
+"agree": true,
+"src": [
+20279
+],
+"bg": [
+109142
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cba973f613",
+"agree": true,
+"src": [
+7361,
+33199,
+43652
+],
+"bg": [
+48729
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9c9cdb4e3c",
+"agree": true,
+"src": [
+7240
+],
+"bg": [
+33433
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7c3584dfa2",
+"agree": true,
+"src": [
+10599,
+20480,
+36473
+],
+"bg": [
+56126
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9ecf0a5150",
+"agree": true,
+"src": [
+8442,
+9552,
+172668
+],
+"bg": [
+62740
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5e25065ae6",
+"agree": true,
+"src": [
+4056,
+29967,
+37381
+],
+"bg": [
+160240
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "516afcddd4",
+"agree": true,
+"src": [
+19396,
+95650,
+155147
+],
+"bg": [
+58352
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c17b6473bf",
+"agree": true,
+"src": [
+8028,
+24323,
+137505
+],
+"bg": [
+171453
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4eb799bcf4",
+"agree": true,
+"src": [
+20549,
+127479
+],
+"bg": [
+140282
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0448fc2244",
+"agree": true,
+"src": [
+11093
+],
+"bg": [
+94224
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "90e8d4eba7",
+"agree": true,
+"src": [
+26514,
+119369,
+126382
+],
+"bg": [
+102875
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c6fefa9462",
+"agree": true,
+"src": [
+120423
+],
+"bg": [
+47343
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "293cca505d",
+"agree": true,
+"src": [],
+"bg": [
+128626
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "2010500c6a",
+"agree": true,
+"src": [
+2274,
+21492,
+147856
+],
+"bg": [
+47549
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9edfb08a17",
+"agree": true,
+"src": [
+12901,
+127514
+],
+"bg": [
+159819
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6f823cfd62",
+"agree": true,
+"src": [
+20477,
+26044
+],
+"bg": [
+1038,
+29919
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "70350635e6",
+"agree": true,
+"src": [],
+"bg": [
+44601
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "2d7ed9187b",
+"agree": true,
+"src": [
+20487,
+26175,
+35336
+],
+"bg": [
+83626
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8fc904e6eb",
+"agree": true,
+"src": [
+27378,
+79439,
+129419
+],
+"bg": [
+126141
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5396494405",
+"agree": true,
+"src": [
+7402,
+134863
+],
+"bg": [
+164237
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ad61e1f7f9",
+"agree": true,
+"src": [
+37732,
+45687,
+80257
+],
+"bg": [
+3098
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "25be07f462",
+"agree": true,
+"src": [
+7764
+],
+"bg": [
+140063
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "ad84219324",
+"agree": true,
+"src": [
+7633,
+24704
+],
+"bg": [
+141999
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "20012ae1e7",
+"agree": true,
+"src": [
+127840
+],
+"bg": [
+68323
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3f16f7b376",
+"agree": true,
+"src": [
+7481,
+25905,
+92920
+],
+"bg": [
+150676
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "389ab9c822",
+"agree": true,
+"src": [
+13008,
+20562,
+31938
+],
+"bg": [
+85250
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "41e876934d",
+"agree": true,
+"src": [
+20235,
+30342
+],
+"bg": [
+164748
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2cbb311490",
+"agree": true,
+"src": [],
+"bg": [
+79279
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "ca33da756f",
+"agree": true,
+"src": [
+28066,
+120169
+],
+"bg": [
+31566
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2f1b7d56b7",
+"agree": true,
+"src": [
+121765,
+171704
+],
+"bg": [
+135029
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e29c7c30a4",
+"agree": true,
+"src": [
+14293,
+121286,
+132746
+],
+"bg": [
+51205
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "58982f07b2",
+"agree": true,
+"src": [
+19859,
+20256,
+80225
+],
+"bg": [
+54779
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "7a35c1e9ae",
+"agree": true,
+"src": [],
+"bg": [
+61408
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "fda51eec34",
+"agree": true,
+"src": [
+12576,
+27857,
+148988
+],
+"bg": [
+100923
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c177b67e90",
+"agree": true,
+"src": [
+23184,
+23966,
+42448
+],
+"bg": [
+41974
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0e67b8b3d4",
+"agree": true,
+"src": [
+10558,
+26133
+],
+"bg": [
+165246
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f8f22cfa47",
+"agree": true,
+"src": [
+27644,
+87509,
+107311
+],
+"bg": [
+105039
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5cee1c6cf6",
+"agree": true,
+"src": [
+7641,
+99366,
+156500
+],
+"bg": [
+53404
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "29071cce16",
+"agree": true,
+"src": [
+13963,
+24587,
+99336
+],
+"bg": [
+154291
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fbb0dba0dd",
+"agree": true,
+"src": [
+2728,
+95681
+],
+"bg": [
+137659
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "269179bd6b",
+"agree": true,
+"src": [
+95941
+],
+"bg": [
+83775
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f752b64e0c",
+"agree": true,
+"src": [],
+"bg": [
+143322
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "a2114859d8",
+"agree": true,
+"src": [
+52185,
+107930
+],
+"bg": [
+65912
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "0c611ed218",
+"agree": true,
+"src": [],
+"bg": [
+100843
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "9037bc641c",
+"agree": true,
+"src": [
+7776,
+9156
+],
+"bg": [
+162864
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "63567a6221",
+"agree": true,
+"src": [],
+"bg": [
+165249
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "0c84d3f901",
+"agree": true,
+"src": [
+21623,
+45695
+],
+"bg": [
+140123
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "813545587a",
+"agree": true,
+"src": [
+7277
+],
+"bg": [
+37168
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cccc0ab271",
+"agree": true,
+"src": [
+24584,
+127516,
+159469
+],
+"bg": [
+136703
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "32e7700902",
+"agree": true,
+"src": [
+38591,
+39252,
+126694
+],
+"bg": [
+431,
+29555
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1b45b17138",
+"agree": true,
+"src": [
+13002,
+98524,
+109209
+],
+"bg": [
+124636
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c36c3691d1",
+"agree": true,
+"src": [
+7490,
+37169
+],
+"bg": [
+54517
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "b43796ac3d",
+"agree": true,
+"src": [
+19524,
+20480,
+149565
+],
+"bg": [
+48162
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ad922af664",
+"agree": true,
+"src": [
+9876,
+121765,
+153783
+],
+"bg": [
+111090
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "97848af2f4",
+"agree": true,
+"src": [
+9389,
+25316,
+26736
+],
+"bg": [
+124125
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5cd6476068",
+"agree": true,
+"src": [
+80537
+],
+"bg": [
+43138
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f5894d62b1",
+"agree": true,
+"src": [
+125988,
+164191
+],
+"bg": [
+83794
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "25a2267cc3",
+"agree": true,
+"src": [
+8028,
+24302,
+88814
+],
+"bg": [
+62561
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9dcc316de9",
+"agree": true,
+"src": [
+20509,
+49460,
+72590
+],
+"bg": [
+54434
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6edbf65204",
+"agree": true,
+"src": [
+110414
+],
+"bg": [
+128310
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3cfae20df1",
+"agree": true,
+"src": [
+814
+],
+"bg": [
+121224
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c9ceef2e2a",
+"agree": true,
+"src": [
+149470
+],
+"bg": [
+37338
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "76252a6df8",
+"agree": true,
+"src": [
+26568,
+107349,
+157914
+],
+"bg": [
+29012
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "1f441a939b",
+"agree": true,
+"src": [
+128023
+],
+"bg": [
+123135
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5076021100",
+"agree": true,
+"src": [
+20256,
+24891,
+107832
+],
+"bg": [
+5551,
+31622
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "97f661128b",
+"agree": true,
+"src": [
+28049,
+95698,
+161888
+],
+"bg": [
+80417
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c451825cbd",
+"agree": true,
+"src": [
+58093,
+127890
+],
+"bg": [
+41883
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8a823c9ed0",
+"agree": true,
+"src": [],
+"bg": [
+133259
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "fb9fc840f6",
+"agree": true,
+"src": [
+9270,
+13915,
+45688
+],
+"bg": [
+101871
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "adb2c188ce",
+"agree": true,
+"src": [],
+"bg": [
+108849
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "dd9af128b8",
+"agree": true,
+"src": [
+24670,
+168101
+],
+"bg": [
+162107
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "9ba2d766e0",
+"agree": true,
+"src": [],
+"bg": [
+160077
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "7d0dda967f",
+"agree": true,
+"src": [
+13925,
+45688
+],
+"bg": [
+154985
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c2d80bd9ab",
+"agree": true,
+"src": [
+25617
+],
+"bg": [
+124069
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "320fa50660",
+"agree": true,
+"src": [
+8940,
+53710,
+129950
+],
+"bg": [
+61881
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4b04a1d01b",
+"agree": true,
+"src": [
+26238
+],
+"bg": [
+114144
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3826f13bdf",
+"agree": true,
+"src": [
+25982,
+49682,
+53869
+],
+"bg": [
+58454
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ae0e7d548d",
+"agree": true,
+"src": [],
+"bg": [
+48729
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "6993e1567b",
+"agree": true,
+"src": [
+25033,
+26608
+],
+"bg": [
+116819
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "31604baae2",
+"agree": true,
+"src": [
+165458
+],
+"bg": [
+106860
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "13ce2c6c2c",
+"agree": true,
+"src": [
+25582
+],
+"bg": [
+163328
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2c0e81c1ba",
+"agree": true,
+"src": [
+25621,
+33699,
+156500
+],
+"bg": [
+116819
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "e157d65965",
+"agree": true,
+"src": [
+45692,
+80217,
+128013
+],
+"bg": [
+140952
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d6398cffb9",
+"agree": true,
+"src": [
+92397,
+158517,
+172155
+],
+"bg": [
+139511
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fa2e42bcd0",
+"agree": true,
+"src": [
+8032,
+20478,
+25570
+],
+"bg": [
+34518
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "446ea40749",
+"agree": true,
+"src": [],
+"bg": [
+34693
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "33b898188a",
+"agree": true,
+"src": [
+24564,
+122945,
+171258
+],
+"bg": [
+125931
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0a064e6cc5",
+"agree": true,
+"src": [
+27915,
+34504,
+171555
+],
+"bg": [
+3016
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "84efd21c45",
+"agree": true,
+"src": [
+7930,
+26243,
+90042
+],
+"bg": [
+139329
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0f76b2a989",
+"agree": true,
+"src": [
+14044,
+20276,
+51131
+],
+"bg": [
+4364
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fd2cbc9f32",
+"agree": true,
+"src": [
+9923
+],
+"bg": [
+50720
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "6b2ca9b2d7",
+"agree": true,
+"src": [
+127881,
+135828
+],
+"bg": [
+135639
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "33c425e68c",
+"agree": true,
+"src": [
+20505,
+50143,
+121229
+],
+"bg": [
+126624
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bf1b760aea",
+"agree": true,
+"src": [
+26128
+],
+"bg": [
+65884
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5ed4b980e9",
+"agree": true,
+"src": [
+7458,
+27283,
+45693
+],
+"bg": [
+137459
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4ad938b485",
+"agree": true,
+"src": [
+13455,
+107392,
+139269
+],
+"bg": [
+39675
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8c7ab30dc0",
+"agree": true,
+"src": [
+20560
+],
+"bg": [
+159236
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "475080a99c",
+"agree": true,
+"src": [
+20483,
+107828,
+121135
+],
+"bg": [
+55781
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "49e2a05040",
+"agree": true,
+"src": [
+51481
+],
+"bg": [
+79881
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "70f9f22133",
+"agree": true,
+"src": [
+20505
+],
+"bg": [
+72600
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "055a4aa27b",
+"agree": true,
+"src": [
+28075,
+41942,
+45684
+],
+"bg": [
+115082
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "15db8628a3",
+"agree": true,
+"src": [
+21513
+],
+"bg": [
+140948
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "604ed42094",
+"agree": true,
+"src": [
+12503,
+27049,
+31633
+],
+"bg": [
+140042
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8c741cd213",
+"agree": true,
+"src": [
+7436,
+50073,
+118467
+],
+"bg": [
+50069
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "dea3d12530",
+"agree": true,
+"src": [
+25570
+],
+"bg": [
+107856
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4d9c0a3885",
+"agree": true,
+"src": [
+20479,
+25667,
+133618
+],
+"bg": [
+59504
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f041191406",
+"agree": true,
+"src": [
+25439,
+52174,
+155547
+],
+"bg": [
+142326
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "b27aa3fa55",
+"agree": true,
+"src": [
+7789,
+9156,
+9273
+],
+"bg": [
+74658
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "65d3caa034",
+"agree": true,
+"src": [
+22127,
+26794,
+84436
+],
+"bg": [
+138502
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ee7175e395",
+"agree": true,
+"src": [
+53707,
+64184,
+164280
+],
+"bg": [
+75308
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "efb7df32be",
+"agree": true,
+"src": [
+9806,
+20550,
+127841
+],
+"bg": [
+5444,
+33780
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "36ca723f58",
+"agree": true,
+"src": [
+8643,
+95849
+],
+"bg": [
+142013
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7536939343",
+"agree": true,
+"src": [
+168493
+],
+"bg": [
+3047
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a65968bfd9",
+"agree": true,
+"src": [
+62394,
+81490,
+138113
+],
+"bg": [
+131966
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "93b74bd92c",
+"agree": true,
+"src": [
+79768
+],
+"bg": [
+67176
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2699f0dde7",
+"agree": true,
+"src": [
+7751,
+25385,
+45697
+],
+"bg": [
+145267
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "aac7a39e7a",
+"agree": true,
+"src": [
+20487,
+41811,
+41942
+],
+"bg": [
+74066
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "648ce78d9f",
+"agree": true,
+"src": [
+19809,
+50935,
+122950
+],
+"bg": [
+115042
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "095084b23b",
+"agree": true,
+"src": [
+8460,
+8633,
+164645
+],
+"bg": [
+25062
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "88a8e30be1",
+"agree": true,
+"src": [
+12900,
+76607,
+126722
+],
+"bg": [
+127823
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f00f57266f",
+"agree": true,
+"src": [
+25581,
+84436,
+104471
+],
+"bg": [
+5673,
+33776
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5313198ffe",
+"agree": true,
+"src": [
+7489,
+8940,
+9250
+],
+"bg": [
+130630
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8f7d025612",
+"agree": true,
+"src": [
+157915
+],
+"bg": [
+170974
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a0974d385f",
+"agree": true,
+"src": [
+21505,
+122945,
+157799
+],
+"bg": [
+129676
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9cc05ff7be",
+"agree": true,
+"src": [
+20081,
+27163,
+51463
+],
+"bg": [
+157750
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9ad34768c1",
+"agree": true,
+"src": [
+7791,
+20256,
+118796
+],
+"bg": [
+35081
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "003912e0e9",
+"agree": true,
+"src": [
+20276,
+133066,
+138834
+],
+"bg": [
+141225
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "caa12c59d0",
+"agree": true,
+"src": [],
+"bg": [
+37025
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "05d7328c37",
+"agree": true,
+"src": [
+26088
+],
+"bg": [
+108032
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "42700878f5",
+"agree": true,
+"src": [
+81188
+],
+"bg": [
+80286
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "316ffb40cb",
+"agree": true,
+"src": [
+19837,
+20477,
+52198
+],
+"bg": [
+17691
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "b5c21dffb8",
+"agree": true,
+"src": [
+26018,
+126128
+],
+"bg": [
+163328
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c6a6369b4e",
+"agree": true,
+"src": [
+127901
+],
+"bg": [
+86588
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b29df5e85c",
+"agree": true,
+"src": [
+25773,
+103385,
+171855
+],
+"bg": [
+59177
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "67dcab6be9",
+"agree": true,
+"src": [],
+"bg": [
+83796
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "37970bcdb1",
+"agree": true,
+"src": [
+51164,
+95788
+],
+"bg": [
+126534
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d75e81d95a",
+"agree": true,
+"src": [
+12587,
+25589,
+125259
+],
+"bg": [
+55110
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e257a7f711",
+"agree": true,
+"src": [],
+"bg": [
+159154
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "f965d30940",
+"agree": true,
+"src": [],
+"bg": [
+57458
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "1760e89009",
+"agree": true,
+"src": [
+21622,
+64175,
+154908
+],
+"bg": [
+6634
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "1bf661e945",
+"agree": true,
+"src": [
+27311,
+40428,
+94981
+],
+"bg": [
+79056
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c62e535caf",
+"agree": true,
+"src": [
+20558,
+38805
+],
+"bg": [
+53322
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "c68a9772e3",
+"agree": true,
+"src": [
+20480,
+71810,
+172015
+],
+"bg": [
+135786
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d64794a698",
+"agree": true,
+"src": [
+24089,
+27140,
+169840
+],
+"bg": [
+137665
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "988e218c57",
+"agree": true,
+"src": [
+20265,
+20842,
+119945
+],
+"bg": [
+88848
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4820b18a53",
+"agree": true,
+"src": [
+28829,
+41792,
+45688
+],
+"bg": [
+74793
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e748348b8e",
+"agree": true,
+"src": [
+7424
+],
+"bg": [
+41779
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d4e5f3d5b6",
+"agree": true,
+"src": [
+95679,
+162781,
+166886
+],
+"bg": [
+52974
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f13a33676e",
+"agree": true,
+"src": [
+42735,
+64001,
+107996
+],
+"bg": [
+88155
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f9d6899000",
+"agree": true,
+"src": [
+66717
+],
+"bg": [
+166851
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a0c0b4b5b6",
+"agree": true,
+"src": [
+9149,
+20509,
+26395
+],
+"bg": [
+94866
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "339a25283f",
+"agree": true,
+"src": [
+7397,
+9150,
+14292
+],
+"bg": [
+112335
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "161735f13d",
+"agree": true,
+"src": [],
+"bg": [
+60191
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "0119e4119f",
+"agree": true,
+"src": [
+26828
+],
+"bg": [
+69803
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "4ea1db556c",
+"agree": true,
+"src": [
+8504,
+28031,
+38759
+],
+"bg": [
+132762
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ab58185b31",
+"agree": true,
+"src": [
+25609,
+42744,
+127255
+],
+"bg": [
+150748
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "c8acccff76",
+"agree": true,
+"src": [
+6813,
+43652
+],
+"bg": [
+135786
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "09b2b17422",
+"agree": true,
+"src": [
+11137
+],
+"bg": [
+152498
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3538f42c9b",
+"agree": true,
+"src": [
+14297,
+27049,
+150326
+],
+"bg": [
+123537
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d834cb0cd2",
+"agree": true,
+"src": [
+45697,
+54441,
+64821
+],
+"bg": [
+80370
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "dd2bb2e5f1",
+"agree": true,
+"src": [
+76392
+],
+"bg": [
+45947
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "9bfe8ebffc",
+"agree": true,
+"src": [
+26410,
+66105,
+128374
+],
+"bg": [
+150868
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "f724fe387b",
+"agree": true,
+"src": [
+155712,
+162907
+],
+"bg": [
+105243
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a92557fd89",
+"agree": true,
+"src": [
+30715
+],
+"bg": [
+46299
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cd290444bc",
+"agree": true,
+"src": [
+9267
+],
+"bg": [
+103186
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3eb9faacac",
+"agree": true,
+"src": [
+9037,
+24408,
+54441
+],
+"bg": [
+83636
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3f5903b198",
+"agree": true,
+"src": [
+7595,
+19483,
+25277
+],
+"bg": [
+117100
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "51ac525474",
+"agree": true,
+"src": [
+115564
+],
+"bg": [
+148897
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e9a0f08061",
+"agree": true,
+"src": [
+26515,
+91882,
+107656
+],
+"bg": [
+5332,
+34175
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "2a6a8d0219",
+"agree": true,
+"src": [
+41805
+],
+"bg": [
+121128
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7acf73a62b",
+"agree": true,
+"src": [
+9608,
+42710,
+64897
+],
+"bg": [
+30083
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "494697b131",
+"agree": true,
+"src": [],
+"bg": [
+29396
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "62417ffcb4",
+"agree": true,
+"src": [
+7754,
+26250,
+45700
+],
+"bg": [
+57674
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "aba920cfc9",
+"agree": true,
+"src": [
+45701,
+88868,
+95780
+],
+"bg": [
+35026
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "957726c483",
+"agree": true,
+"src": [
+24787,
+25686,
+125090
+],
+"bg": [
+88129
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "011f835985",
+"agree": true,
+"src": [],
+"bg": [
+130965
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "2312375863",
+"agree": true,
+"src": [
+24566,
+26354,
+62394
+],
+"bg": [
+132603
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "da7d84af39",
+"agree": true,
+"src": [
+45687
+],
+"bg": [
+74838
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "cc9f0a8fb7",
+"agree": true,
+"src": [
+50028,
+105245
+],
+"bg": [
+57671
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8022215d44",
+"agree": true,
+"src": [
+20565,
+39106,
+156873
+],
+"bg": [
+79763
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "51cbaee0c1",
+"agree": true,
+"src": [],
+"bg": [
+30720
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "1db21d39ca",
+"agree": true,
+"src": [
+6938,
+24895
+],
+"bg": [
+153793
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5e1b416c89",
+"agree": true,
+"src": [
+9366,
+61667,
+168275
+],
+"bg": [
+86601
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3306c2acdc",
+"agree": true,
+"src": [
+24249,
+103385,
+132486
+],
+"bg": [
+115517
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "710f3f1431",
+"agree": true,
+"src": [
+7409,
+33199
+],
+"bg": [
+121047
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "93c9eac1e8",
+"agree": true,
+"src": [
+25848,
+40408,
+45704
+],
+"bg": [
+62563
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "af471e398e",
+"agree": true,
+"src": [
+24678,
+45697
+],
+"bg": [
+74813
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "00579c3d93",
+"agree": true,
+"src": [],
+"bg": [
+161862
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "e70c1f625a",
+"agree": true,
+"src": [
+6798,
+9371,
+27284
+],
+"bg": [
+102983
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "53e2f7f3ab",
+"agree": true,
+"src": [
+20557,
+152277
+],
+"bg": [
+116184
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "e03305e738",
+"agree": true,
+"src": [
+21513,
+171372
+],
+"bg": [
+160708
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "80ef74e490",
+"agree": true,
+"src": [],
+"bg": [
+155870
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "6aee104e1a",
+"agree": true,
+"src": [
+21511
+],
+"bg": [
+49059
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "aaf9985022",
+"agree": true,
+"src": [],
+"bg": [
+141706
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "86ff7cd759",
+"agree": true,
+"src": [
+8812,
+26246,
+51197
+],
+"bg": [
+48723
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8563280c5b",
+"agree": true,
+"src": [
+28142,
+28144,
+52408,
+167771
+],
+"bg": [
+76375
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "69403bac23",
+"agree": true,
+"src": [
+7767,
+9066,
+27045
+],
+"bg": [
+30458
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "6a5acf2810",
+"agree": true,
+"src": [
+26912,
+77897,
+107658
+],
+"bg": [
+48785
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "635b73003c",
+"agree": true,
+"src": [
+12818,
+20509,
+39210
+],
+"bg": [
+100391
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "a13c46c2a5",
+"agree": true,
+"src": [
+24021,
+25698,
+86086
+],
+"bg": [
+144996
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "dad5d642f2",
+"agree": true,
+"src": [
+50028,
+86618,
+100558
+],
+"bg": [
+150314
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f6990a66d2",
+"agree": true,
+"src": [
+6729,
+19811,
+52918
+],
+"bg": [
+126825
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "78f3080958",
+"agree": true,
+"src": [
+12963,
+42132,
+95672
+],
+"bg": [
+122236
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a92d01ec40",
+"agree": true,
+"src": [
+9821,
+10814,
+68885
+],
+"bg": [
+70730
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "807c217d0f",
+"agree": true,
+"src": [
+7483,
+26711,
+110907
+],
+"bg": [
+73490
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "91bb2da206",
+"agree": true,
+"src": [
+27301,
+85169,
+107969
+],
+"bg": [
+157114
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3519cdd56a",
+"agree": true,
+"src": [
+9258,
+95627
+],
+"bg": [
+31190
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d81de6f1af",
+"agree": true,
+"src": [
+11126
+],
+"bg": [
+123877
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f6c7ead2d0",
+"agree": true,
+"src": [
+10378,
+86511,
+127916
+],
+"bg": [
+64020
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "5c52c56541",
+"agree": true,
+"src": [
+8660,
+45707
+],
+"bg": [
+137508
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "d514187909",
+"agree": true,
+"src": [
+16702
+],
+"bg": [
+137604
+],
+"all_held": true,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "7fdf2cc522",
+"agree": true,
+"src": [
+14942
+],
+"bg": [
+1220
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "ddf5e86bf5",
+"agree": true,
+"src": [
+10567,
+10808
+],
+"bg": [
+139563
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "201817d7b2",
+"agree": true,
+"src": [
+14292,
+25848,
+151768
+],
+"bg": [
+52423
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "bdf5baf26e",
+"agree": true,
+"src": [
+25307,
+45691,
+76721
+],
+"bg": [
+88825
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7e38afbea7",
+"agree": true,
+"src": [
+20263,
+24318,
+156424
+],
+"bg": [
+83148
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "06972f4ad2",
+"agree": true,
+"src": [
+7454,
+9388,
+20477
+],
+"bg": [
+65894
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a3e7e7f8da",
+"agree": true,
+"src": [
+9317,
+107512,
+161427
+],
+"bg": [
+45892
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a615c5ab59",
+"agree": true,
+"src": [
+21557,
+85233,
+95677
+],
+"bg": [
+168707
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "307c540d37",
+"agree": true,
+"src": [
+45699,
+151571
+],
+"bg": [
+36527
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "08c457cf3c",
+"agree": true,
+"src": [
+25909,
+121634,
+127171
+],
+"bg": [
+128348
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "97431a9968",
+"agree": true,
+"src": [],
+"bg": [
+100538
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "82b3a40c38",
+"agree": true,
+"src": [
+13930,
+20502,
+142360
+],
+"bg": [
+52417
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "0c5f450ba6",
+"agree": true,
+"src": [
+126620
+],
+"bg": [
+170518
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "692c711296",
+"agree": true,
+"src": [
+20837,
+126679
+],
+"bg": [
+36129
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "949650b544",
+"agree": true,
+"src": [
+22953,
+111305
+],
+"bg": [
+138984
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bc13b800f0",
+"agree": true,
+"src": [
+8892,
+24515,
+52054
+],
+"bg": [
+97203
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "887b5019a2",
+"agree": true,
+"src": [],
+"bg": [
+57364
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "b0e527a8a0",
+"agree": true,
+"src": [],
+"bg": [
+35308
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "0092d0b806",
+"agree": true,
+"src": [
+21591,
+42137,
+172420
+],
+"bg": [
+74778
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "a24ecc548a",
+"agree": true,
+"src": [
+28039,
+85867,
+118498
+],
+"bg": [
+57671
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "8f2b4c14dc",
+"agree": true,
+"src": [
+25430,
+25432,
+66329
+],
+"bg": [
+120425
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bc020b1e82",
+"agree": true,
+"src": [
+45687,
+119945
+],
+"bg": [
+157961
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "abc1f56897",
+"agree": true,
+"src": [
+24250,
+108068
+],
+"bg": [
+30083
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "567b5efda6",
+"agree": true,
+"src": [
+8004,
+13926,
+20483
+],
+"bg": [
+40430
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "913ce3c49d",
+"agree": true,
+"src": [
+13933,
+26389,
+41811
+],
+"bg": [
+1248,
+29356
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "b1aac1b46c",
+"agree": true,
+"src": [
+107332,
+120697,
+161427
+],
+"bg": [
+51140
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "74ba0cc70a",
+"agree": true,
+"src": [
+8307,
+20475,
+50493
+],
+"bg": [
+143322
+],
+"all_held": false,
+"any_held": true,
+"all_train": false
+},
+{
+"id": "dab8ffa833",
+"agree": true,
+"src": [
+25561
+],
+"bg": [
+56879
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "bb923dff20",
+"agree": true,
+"src": [
+20483,
+118467,
+140055
+],
+"bg": [
+127748
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "87120b123a",
+"agree": true,
+"src": [
+50997
+],
+"bg": [
+166632
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "fde7075a5f",
+"agree": true,
+"src": [
+24669,
+95662,
+170640
+],
+"bg": [
+131766
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "58836f1450",
+"agree": true,
+"src": [
+12875,
+21619,
+86513
+],
+"bg": [
+53311
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "f0383592fe",
+"agree": true,
+"src": [
+45703
+],
+"bg": [
+16643
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "3e92e66cb3",
+"agree": true,
+"src": [
+7900,
+45696,
+122282
+],
+"bg": [
+158470
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "df54ccf668",
+"agree": true,
+"src": [
+24419,
+37051,
+155712
+],
+"bg": [
+43834
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "190bdde470",
+"agree": true,
+"src": [],
+"bg": [
+131756
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "1120543d1d",
+"agree": true,
+"src": [],
+"bg": [
+78836
+],
+"all_held": false,
+"any_held": false,
+"all_train": false
+},
+{
+"id": "c0bdeb9865",
+"agree": true,
+"src": [
+8890,
+51463,
+79633
+],
+"bg": [
+692,
+28577
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "60bbe394f2",
+"agree": true,
+"src": [
+45703
+],
+"bg": [
+41776
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+},
+{
+"id": "7d43c4625b",
+"agree": true,
+"src": [
+13962,
+59263,
+128909
+],
+"bg": [
+47556
+],
+"all_held": false,
+"any_held": false,
+"all_train": true
+}
+]
+}

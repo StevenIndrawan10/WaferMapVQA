@@ -1,0 +1,3 @@
+[lib] 150880 pattern views, 4663256 background views (91865 wafer outlines) in 103s
+[retrieve] solved 34/35; no exact explanation 0; conflicting explanations 1
+[retrieve] -> runs/comp2/retrieval_test_p3.npz

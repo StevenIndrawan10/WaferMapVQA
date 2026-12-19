@@ -1,0 +1,15 @@
+[compare] 4 networks, 5 groups, full-pool simulated wafers (25s)
+  single fc_s141_ft     selection 0.9491  report 0.9469
+  single fe_s141_ft     selection 0.9591  report 0.9559
+  single fz_s41_ft      selection 0.9484  report 0.9479
+  single fz_s42_ft      selection 0.9483  report 0.9465
+[compare] exact        (1 nets) selection 0.9591  report 0.9559  | report: count=0.973 edge=0.935 share=0.930 q2=0.982 largest=0.967
+[compare] control      (1 nets) selection 0.9491  report 0.9469  | report: count=0.967 edge=0.922 share=0.918 q2=0.975 largest=0.964
+[compare] fz41         (1 nets) selection 0.9484  report 0.9479  | report: count=0.965 edge=0.927 share=0.916 q2=0.976 largest=0.967
+[compare] new2         (2 nets) selection 0.9502  report 0.9499  | report: count=0.969 edge=0.928 share=0.921 q2=0.975 largest=0.966
+[compare] exact_fz42   (2 nets) selection 0.9580  report 0.9564  | report: count=0.973 edge=0.937 share=0.929 q2=0.982 largest=0.967
+[compare] best on the selection set: exact -> independent report-set score 0.9559
+--- held-out sources ('sim') vs training-pool sources ('seen') at the kept checkpoint, before fine-tuning:
+  fe_s141        step  20000  held-out sim 0.9582  seen 0.9622  real 0.9696  (real = 520 labelled wafers, before fine-tuning, report only)
+  fc_s141        step  25000  held-out sim 0.9482  seen 0.9541  real 0.9621  (real = 520 labelled wafers, before fine-tuning, report only)
+[decision] exact - control: selection +0.0100, report +0.0091 -> GO: use the exact recipe
