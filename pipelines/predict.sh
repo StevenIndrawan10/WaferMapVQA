@@ -26,6 +26,6 @@ case "${1:-all}" in
   generalist)        run generalist configs/comp2_5090_notest40.yaml nt_s51_ft ;;
   exact)             run exact configs/comp2_5090.yaml fe_s141_ft ;;
   certified_hybrid)  run certified_hybrid configs/comp2_5090.yaml fe_s141_ft --retrieval "$RETR" ;;
-  all)               "$0" generalist; "$0" exact; "$0" certified_hybrid ;;
+  all)               bash "$0" generalist; bash "$0" exact; bash "$0" certified_hybrid ;;
   *) echo "usage: $0 generalist|exact|certified_hybrid|all"; exit 1 ;;
 esac
