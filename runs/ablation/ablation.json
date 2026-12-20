@@ -1,0 +1,795 @@
+{
+ "fz_s41|single": {
+  "desc": "base network (150k steps, aug 0.5)",
+  "held-out sources": {
+   "Q1": 0.965535523195266,
+   "Q2": 0.976516509816568,
+   "Q3": 0.9233139626792952,
+   "Q4": 0.9191110202997003,
+   "Q5": 0.9666880386468661,
+   "set_acc": 0.927734375,
+   "score": 0.9479891435112672,
+   "score_argmax_rule": 0.9453827185805185,
+   "score_independent_q2": 0.9479492026387235,
+   "type_errors": {
+    "Center": {
+     "missed": 19,
+     "false": 21,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 5,
+     "false": 3,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 76,
+     "false": 57,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 25,
+     "false": 43,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 62,
+     "false": 40,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 143
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 54,
+     "false": 35,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.9688351901863224,
+   "Q2": 0.9743728178754625,
+   "Q3": 0.9261722734851294,
+   "Q4": 0.9168544464406614,
+   "Q5": 0.9724023096970122,
+   "set_acc": 0.93359375,
+   "score": 0.9489081026969045,
+   "score_argmax_rule": 0.9431476121649507,
+   "score_independent_q2": 0.9488320340260072,
+   "type_errors": {
+    "Center": {
+     "missed": 20,
+     "false": 23,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 2,
+     "false": 2,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 77,
+     "false": 36,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 15,
+     "false": 40,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 63,
+     "false": 52,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 0,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 39,
+     "false": 34,
+     "present": 1097
+    }
+   }
+  },
+  "real520": {
+   "score": 0.9654133604598225,
+   "per_question": {
+    "Q1": 0.9763081395348837,
+    "Q2": 0.9942307692307693,
+    "Q3": 0.9497049883783301,
+    "Q4": 0.9283441196484675,
+    "Q5": 0.9980769230769231
+   }
+  }
+ },
+ "fe_s141|single": {
+  "desc": "+ exact continuation (25k, aug 0, 'seen' selection)",
+  "held-out sources": {
+   "Q1": 0.9764265674808039,
+   "Q2": 0.9831650584619674,
+   "Q3": 0.9403967773163554,
+   "Q4": 0.9317713281884589,
+   "Q5": 0.9743957974649251,
+   "set_acc": 0.94677734375,
+   "score": 0.9594359205530808,
+   "score_argmax_rule": 0.9561936495274121,
+   "score_independent_q2": 0.9593727190160193,
+   "type_errors": {
+    "Center": {
+     "missed": 16,
+     "false": 20,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 3,
+     "false": 0,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 48,
+     "false": 42,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 33,
+     "false": 19,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 41,
+     "false": 28,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 143
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 39,
+     "false": 18,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.9793335801524569,
+   "Q2": 0.9847151817616251,
+   "Q3": 0.9410428523418322,
+   "Q4": 0.9309509460838941,
+   "Q5": 0.9774942679302341,
+   "set_acc": 0.955810546875,
+   "score": 0.9606909698890685,
+   "score_argmax_rule": 0.9569163913396295,
+   "score_independent_q2": 0.9605483057850552,
+   "type_errors": {
+    "Center": {
+     "missed": 13,
+     "false": 16,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 2,
+     "false": 0,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 40,
+     "false": 31,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 19,
+     "false": 13,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 35,
+     "false": 36,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 0,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 33,
+     "false": 18,
+     "present": 1097
+    }
+   }
+  },
+  "real520": {
+   "score": 0.9694507782497066,
+   "per_question": {
+    "Q1": 0.9844476744186047,
+    "Q2": 0.9923076923076923,
+    "Q3": 0.9555317162325924,
+    "Q4": 0.9340655721090504,
+    "Q5": 0.9980769230769231
+   }
+  }
+ },
+ "fe_s141_ft|single": {
+  "desc": "+ answer fine-tuning (= exact)",
+  "held-out sources": {
+   "Q1": 0.9755401732802194,
+   "Q2": 0.9826394680971007,
+   "Q3": 0.9370401440616468,
+   "Q4": 0.9235256253408188,
+   "Q5": 0.9745128226484737,
+   "set_acc": 0.9453125,
+   "score": 0.956488759054358,
+   "score_argmax_rule": 0.9539394798342435,
+   "score_independent_q2": 0.9563627055462588,
+   "type_errors": {
+    "Center": {
+     "missed": 18,
+     "false": 20,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 4,
+     "false": 0,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 49,
+     "false": 46,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 32,
+     "false": 20,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 38,
+     "false": 33,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 143
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 41,
+     "false": 16,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.9781907458083776,
+   "Q2": 0.9840740443393186,
+   "Q3": 0.9354312762116748,
+   "Q4": 0.9288237246222599,
+   "Q5": 0.9760500890217411,
+   "set_acc": 0.955322265625,
+   "score": 0.9583954151341652,
+   "score_argmax_rule": 0.9550868618538094,
+   "score_independent_q2": 0.958271218678447,
+   "type_errors": {
+    "Center": {
+     "missed": 16,
+     "false": 18,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 1,
+     "false": 0,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 37,
+     "false": 29,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 21,
+     "false": 12,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 35,
+     "false": 33,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 0,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 32,
+     "false": 21,
+     "present": 1097
+    }
+   }
+  }
+ },
+ "fe_s141_ft|canon8": {
+  "desc": "+ answer fine-tuning (= exact)",
+  "held-out sources": {
+   "Q1": 0.975755890853669,
+   "Q2": 0.9832682199622003,
+   "Q3": 0.9373047622485239,
+   "Q4": 0.9242250079335871,
+   "Q5": 0.9742451791139509,
+   "set_acc": 0.947021484375,
+   "score": 0.9568754437826273,
+   "score_argmax_rule": 0.9541669012443131,
+   "score_independent_q2": 0.9568754437826273,
+   "type_errors": {
+    "Center": {
+     "missed": 17,
+     "false": 20,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 4,
+     "false": 0,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 47,
+     "false": 49,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 31,
+     "false": 17,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 38,
+     "false": 32,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 143
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 40,
+     "false": 14,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.97811283291245,
+   "Q2": 0.9838157205735322,
+   "Q3": 0.9355247669605964,
+   "Q4": 0.9282264927752468,
+   "Q5": 0.976290069823277,
+   "set_acc": 0.954345703125,
+   "score": 0.9582263275343491,
+   "score_argmax_rule": 0.9541571411125913,
+   "score_independent_q2": 0.9582929229674649,
+   "type_errors": {
+    "Center": {
+     "missed": 15,
+     "false": 17,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 1,
+     "false": 0,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 37,
+     "false": 30,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 21,
+     "false": 13,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 35,
+     "false": 34,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 0,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 33,
+     "false": 23,
+     "present": 1097
+    }
+   }
+  }
+ },
+ "nt_s51|single": {
+  "desc": "generalist before fine-tuning",
+  "held-out sources": {
+   "Q1": 0.8725527488622892,
+   "Q2": 0.8871262568842756,
+   "Q3": 0.8286815188053452,
+   "Q4": 0.8039194686552369,
+   "Q5": 0.8659231033324944,
+   "set_acc": 0.71044921875,
+   "score": 0.8496930078500328,
+   "score_argmax_rule": 0.837927199538279,
+   "score_independent_q2": 0.8495092845632931,
+   "type_errors": {
+    "Center": {
+     "missed": 50,
+     "false": 123,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 155,
+     "false": 46,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 158,
+     "false": 310,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 48,
+     "false": 134,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 234,
+     "false": 375,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 15,
+     "false": 3,
+     "present": 143
+    },
+    "Random": {
+     "missed": 3,
+     "false": 11,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 236,
+     "false": 137,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.9395841222939862,
+   "Q2": 0.9476722162197435,
+   "Q3": 0.880071473738418,
+   "Q4": 0.8588120636733114,
+   "Q5": 0.9477292976837973,
+   "set_acc": 0.8623046875,
+   "score": 0.9102799079543131,
+   "score_argmax_rule": 0.9035013634594307,
+   "score_independent_q2": 0.9102223069317108,
+   "type_errors": {
+    "Center": {
+     "missed": 32,
+     "false": 63,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 49,
+     "false": 8,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 97,
+     "false": 113,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 24,
+     "false": 64,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 140,
+     "false": 159,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 1,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 89,
+     "false": 59,
+     "present": 1097
+    }
+   }
+  },
+  "real520": {
+   "score": 0.8671524879173258,
+   "per_question": {
+    "Q1": 0.8726744186046512,
+    "Q2": 0.8942307692307693,
+    "Q3": 0.8513876472574845,
+    "Q4": 0.8210242655894829,
+    "Q5": 0.9403846153846154
+   }
+  }
+ },
+ "nt_s51_ft|single": {
+  "desc": "generalist",
+  "held-out sources": {
+   "Q1": 0.8908257743895488,
+   "Q2": 0.9043210325177596,
+   "Q3": 0.8401270301095751,
+   "Q4": 0.8210326863249122,
+   "Q5": 0.8920618729821206,
+   "set_acc": 0.744140625,
+   "score": 0.8666207437578736,
+   "score_argmax_rule": 0.8562051057137855,
+   "score_independent_q2": 0.8663729689009917,
+   "type_errors": {
+    "Center": {
+     "missed": 50,
+     "false": 82,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 118,
+     "false": 38,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 156,
+     "false": 268,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 50,
+     "false": 116,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 211,
+     "false": 310,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 143
+    },
+    "Random": {
+     "missed": 0,
+     "false": 6,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 221,
+     "false": 136,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.9415561597604251,
+   "Q2": 0.9508880049939975,
+   "Q3": 0.8839263349663655,
+   "Q4": 0.8629423880296884,
+   "Q5": 0.9495087520090377,
+   "set_acc": 0.865234375,
+   "score": 0.9134355428532025,
+   "score_argmax_rule": 0.9067225533631643,
+   "score_independent_q2": 0.9133166894068396,
+   "type_errors": {
+    "Center": {
+     "missed": 36,
+     "false": 56,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 55,
+     "false": 8,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 95,
+     "false": 112,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 23,
+     "false": 57,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 135,
+     "false": 156,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 1,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 90,
+     "false": 54,
+     "present": 1097
+    }
+   }
+  }
+ },
+ "nt_s51_ft|canon8": {
+  "desc": "generalist",
+  "held-out sources": {
+   "Q1": 0.8921942828291382,
+   "Q2": 0.904405132517,
+   "Q3": 0.8411758282574726,
+   "Q4": 0.8186298465210821,
+   "Q5": 0.8916580205977623,
+   "set_acc": 0.743896484375,
+   "score": 0.8666064314463177,
+   "score_argmax_rule": 0.8560182563459233,
+   "score_independent_q2": 0.8660900544962011,
+   "type_errors": {
+    "Center": {
+     "missed": 48,
+     "false": 76,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 116,
+     "false": 38,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 160,
+     "false": 275,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 51,
+     "false": 121,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 212,
+     "false": 309,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 143
+    },
+    "Random": {
+     "missed": 0,
+     "false": 6,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 219,
+     "false": 134,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.9422562551632526,
+   "Q2": 0.9516204939453173,
+   "Q3": 0.8819987842850762,
+   "Q4": 0.8609869818173018,
+   "Q5": 0.9491121817972107,
+   "set_acc": 0.86474609375,
+   "score": 0.9128425881658708,
+   "score_argmax_rule": 0.9064307635415807,
+   "score_independent_q2": 0.9127237347195081,
+   "type_errors": {
+    "Center": {
+     "missed": 36,
+     "false": 55,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 56,
+     "false": 8,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 97,
+     "false": 114,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 23,
+     "false": 58,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 133,
+     "false": 161,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 1,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 92,
+     "false": 53,
+     "present": 1097
+    }
+   }
+  }
+ }
+}

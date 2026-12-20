@@ -25,7 +25,7 @@ All three are purely visual:
 Nothing is looked up at inference. No test image is compared, hashed or matched against WM-811K or any other data.
 WM-811K is used only to **render training wafers**.
 
-Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Metric, validation and results:
+Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Ablations: [docs/ABLATIONS.md](docs/ABLATIONS.md). Metric, validation and results:
 [docs/SCORING.md](docs/SCORING.md). Every command: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 ```
