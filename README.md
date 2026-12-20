@@ -66,7 +66,7 @@ reproduces the recipe and the score up to run-to-run noise. The shipped checkpoi
 `python submission/build_zips.py` builds `dist/{exact_d4,exact,generalist}.zip` in the format of the course
 Submission Kit (`inference.py`, `setup.sh`, `pyproject.toml`, `uv.lock`, `.python-version`, `README.md`):
 - `setup.sh` only downloads the network weights from this repository and checks their SHA-256.
-- `inference.py` runs the network on the test images; peak GPU memory is about 6 GB.
+- `inference.py` runs the network on the test images; peak GPU memory is under 1 GB (exact_d4, 2 wafers x 8 views per batch).
 
 ## Data (not in this repository)
 

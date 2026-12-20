@@ -58,7 +58,7 @@ def main():
 
     model, ck = E.load(os.path.join(HERE, "assets", cfg["weights"]))
     npar = sum(p.numel() for p in model.parameters()) / 1e6
-    P = E.posterior([model], [w.grid for w in test], views=views)
+    P = E.posterior([model], [w.grid for w in test], bs=16, views=views)   # 2 wafers x 8 views per batch: < 1 GB GPU (larger batches make cuDNN in torch 2.7 reserve up to 8 GB of workspace)
     print(f"[network] {npar:.2f} M parameters, step {ck.get('step')}, posterior done", flush=True)
 
     out = []

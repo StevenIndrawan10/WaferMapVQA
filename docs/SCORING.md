@@ -47,7 +47,7 @@ Because the metric is balanced accuracy, every system picks the letter that maxi
 | reference file | `reference/exact_d4_submission.csv` | `reference/exact_submission.csv` | `reference/generalist_submission.csv` |
 | md5 of the reference file | d0e30aae2ad1a65c4d3d7121f70b1f68 | 2cd7a0d4f9c9d357ca3b6e132504d37b | edc1d912847a97685f8019be55307671 |
 
-`exact_d4` and `exact` differ in 16 of the 5,000 test answers. `exact_d4` runs in strict fp32 (no autocast, no TF32), 75 s and 6.1 GB on an RTX 4060.
+`exact_d4` and `exact` differ in 16 of the 5,000 test answers. `exact_d4` runs in strict fp32 (no autocast, no TF32), about 1.5 min and 0.4 GB on an RTX 4060 in the kit (2 wafers per batch; batch sizes 8 to 256 give byte-identical answers, with torch 2.5.1 and 2.7.1).
 
 ## Rotation and flip invariance
 
