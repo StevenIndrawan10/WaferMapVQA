@@ -2,7 +2,7 @@
 
 python scripts/comp2_run.py train   --config configs/comp2_5090.yaml --tag sp_s0 [--set seed=0 steps=40000]
 python scripts/comp2_run.py eval    --config configs/comp2_5090.yaml --tags sp_s0 sp_s1 sp_s2
-python scripts/comp2_run.py predict --config configs/comp2_5090.yaml --tags sp_s0 sp_s1 sp_s2 --out runs/comp2/final
+python scripts/comp2_run.py predict --config configs/comp2_5090.yaml --tags sp_s0 sp_s1 sp_s2 --out runs/comp2/final [--views canon8]
 python scripts/comp2_run.py finetune --config configs/comp2_5090.yaml --tag sp_s0 --tags sp_s0 sp_s1 sp_s2
 `eval` / `predict` average the posteriors of all given runs (ensemble); --gen1 runs/comp/w96/best.pt adds the
 first-generation network to the ensemble. `finetune` cross-validates answer fine-tuning on --tag, then (only if it
@@ -32,7 +32,9 @@ def main():
     ap.add_argument("--set", nargs="*", default=[])
     ap.add_argument("--gen1", default=None, help="first-generation best.pt to add to the ensemble")
     ap.add_argument("--steps", type=int, default=None, help="finetune: skip CV and use this many steps")
-    ap.add_argument("--retrieval", default=None, help="predict: npz from scripts/retrieve.py; verified wafers use it")
+    ap.add_argument("--views", default="single", choices=["single", "canon8"],
+                    help="eval/predict: one pass per wafer, or the average over its 8 rotations/flips in a canonical order "
+                         "(answers exactly invariant to rotating or flipping the image)")
     a = ap.parse_args()
     with open(a.config) as f:
         cfg = yaml.safe_load(f)
@@ -40,6 +42,7 @@ def main():
         k, v = s.split("=", 1)
         cfg[k] = yaml.safe_load(v)
     root, work = cfg["data_root"], cfg["work_dir"]
+    E.VIEWS = a.views
     sheet = load_cause_sheet(os.path.join(root, "cause_reference_sheet.csv"))
     real = load_split(root, "train") + load_split(root, "examples")
     if a.cmd == "train":
@@ -85,20 +88,6 @@ def main():
     if a.cmd == "predict":
         test = load_split(root, "test")
         P = E.posterior(models, [w.grid for w in test])
-        if a.retrieval:
-            from retrieve import onehot
-            z = np.load(a.retrieval)
-            R = {str(i): {"count": int(z["count"][n]), "edge": int(z["edge"][n]), "share_bin": int(z["share_bin"][n]),
-                          "set": int(z["set"][n]), "largest": int(z["largest"][n]), "present": z["present"][n]}
-                 for n, i in enumerate(z["ids"])}
-            hit = 0
-            for i, w in enumerate(test):
-                if w.image_id in R:
-                    hit += 1
-                    for k, v in onehot(R[w.image_id]).items():
-                        if k in P:
-                            P[k][i] = v
-            print(f"[predict] verified retrieval answers {hit}/{len(test)} wafers; the network answers the rest")
         out = []
         for i, w in enumerate(test):
             d = E.decide(w.qs, {k: v[i] for k, v in P.items()}, priors)

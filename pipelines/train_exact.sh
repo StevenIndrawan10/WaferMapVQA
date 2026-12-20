@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild the network of "exact" and "certified_hybrid" (fe_s141_ft). Tags get the prefix re_ so the shipped
+# Rebuild the network of "exact" and "exact_d4" (fe_s141_ft). Tags get the prefix re_ so the shipped
 # checkpoints are never overwritten. One GPU with >= 24 GB (we used an RTX 5090, 32 GB; peak 22.3 GB).
 #   bash pipelines/train_exact.sh              stages B+C from the shipped base network runs/comp2/fz_s41 (~2.5 h)
 #   FROM_SCRATCH=1 bash pipelines/train_exact.sh   also stage A, the base network (~14 h)

@@ -1,8 +1,10 @@
 """SetProgramNet: D4-equivariant residual U-Net + type queries + exact inference over defect sets.
 
 Perception (group=8): every feature map is a regular representation of D4 (p4m group convolutions), the only
-coordinate input is the radius, attention has no absolute positions -> all answers are invariant to rotation and
-reflection BY CONSTRUCTION (no test-time augmentation needed; scripts/comp2_test_equiv.py checks it).
+coordinate input is the radius, attention has no absolute positions -> at initialisation all answers are invariant to
+rotation and reflection (scripts/comp2_test_equiv.py checks it). Training makes the per-channel GroupNorm affine
+parameters differ between the 8 copies of a field, so a trained network is only approximately invariant; for exact
+invariance at inference use engine.posterior(views="canon8") (8 views, canonical order, averaged).
 
 Reasoning: a small probabilistic program answered by exact enumeration of all admissible defect sets S:
    P(S|x)      ~ exp( sum_t u_t + sum_{s<t} v_st + c_|S| )              (composes to unseen combinations)

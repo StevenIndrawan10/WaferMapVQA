@@ -59,8 +59,7 @@ not in this table because they were trained on the labelled answers (in-sample).
 * Compositional generalisation to unseen three-type combinations through a simulator and an exact distribution over
   all 44 admissible defect sets; the paper's wafers are single-label.
 * 200× fewer parameters (15.5 M vs. 3 B), trained from scratch.
-* Certify-or-generalise inference: answers come with a die-level reconstruction certificate from public WM-811K when
-  one exists and is unique, and from the network otherwise (`docs/method.md` §4–5). The paper's VLM gives no such
-  guarantee and cannot tell a provable answer from a guess.
-* An explicit test that separates lookup from learning (in-library vs out-of-library sources), so the reported score
-  of the network is a generalisation score, not a memorisation score.
+* Group-equivariant perception (p4m convolutions) with exact rotation/flip invariance at inference through
+  canonical 8-view averaging; the paper's VLM has no such guarantee.
+* An explicit generalisation measurement: the same network trained without any WM-811K piece of the test wafers
+  (SetProgramNet-Generalist) and an external test on MixedWM38 (docs/SCORING.md).

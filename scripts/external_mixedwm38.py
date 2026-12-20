@@ -1,11 +1,10 @@
 """External validation on MixedWM38 (Wang et al., IEEE TSM 2020): a public mixed-type wafer dataset from a different
-fab (partly GAN-balanced), never used for training, retrieval libraries or model selection.
+fab (partly GAN-balanced), never used for training or model selection.
 
 python scripts/external_mixedwm38.py convert   # 52x52 maps -> 40x40 grids (same resize40 as WM-811K) + labels
-python scripts/external_mixedwm38.py retrieve --out runs/ext/mixed_retrieval.npz [--unlab ...]   # hybrid, step 1
-python scripts/external_mixedwm38.py net --config CFG --tags fe_s141_ft --priors runs/comp2/final8_exact/eval.json \
+python scripts/external_mixedwm38.py net --config CFG --tags fe_s141_ft --priors runs/comp2/out_exact/eval.json \
        --out runs/ext/mixed_net_fe.npz                                                            # network posteriors
-python scripts/external_mixedwm38.py score --net runs/ext/mixed_net_fe.npz [--retrieval runs/ext/mixed_retrieval.npz]
+python scripts/external_mixedwm38.py score --net runs/ext/mixed_net_fe.npz
 
 Only questions whose answer follows from MixedWM38's image-level labels are scored: Q1 (number of pattern types),
 Q2 (competition-style: three listed types, which one is present / none), the exact defect set, and the largest pattern
@@ -46,40 +45,6 @@ def convert(a):
           f"{(sid >= 0).sum()}, four-type {(present.sum(1) == 4).sum()} -> {GRIDS}")
 
 
-def retrieve(a):
-    from retrieve import KEYS, Library, explain, facts
-    from prism.comp2.gen import MAX_DIM
-    z = np.load(GRIDS)
-    grids = z["grids"]
-    idx = np.arange(len(grids))
-    if a.per_class:
-        r = np.random.default_rng(0)
-        idx = np.sort(np.concatenate([r.choice(np.nonzero(z["cls"] == c)[0], min(a.per_class, (z["cls"] == c).sum()),
-                                               replace=False) for c in np.unique(z["cls"])]))
-    L = Library(a.wm, MAX_DIM, a.unlab)
-    res, nsol, t0 = {}, {}, time.time()
-    passes = [dict(top=1500, tol=0.5, max_nodes=20000), dict(top=20000, tol=0.3, max_nodes=100000)]
-    if a.unlab:
-        passes.append(dict(top=200000, tol=0.0, max_nodes=1000000))
-    for n, i in enumerate(idx):
-        for p in passes:                            # the same three passes as the Kaggle hybrid, stop at the first hit
-            S = explain(L, grids[i], **p)
-            if S:
-                break
-        F = [facts(grids[i], m) for m in S]
-        nsol[int(i)] = len(S)
-        if F and all(all(f[k] == F[0][k] for k in KEYS) for f in F):
-            res[int(i)] = F[0]
-        if (n + 1) % 200 == 0:
-            print(f"[retrieve] {n + 1}/{len(idx)} certified {len(res)} ({time.time() - t0:.0f}s)", flush=True)
-    ids = sorted(res)
-    np.savez(a.out, checked=idx, ids=np.array(ids, int), **{k: np.array([res[i][k] for i in ids]) for k in KEYS},
-             present=np.array([res[i]["present"] for i in ids]).reshape(len(ids), len(TYPES)),
-             nsol=np.array([nsol[int(i)] for i in idx]))
-    print(f"[retrieve] certified {len(ids)}/{len(idx)}; any exact explanation {sum(v > 0 for v in nsol.values())} "
-          f"({time.time() - t0:.0f}s) -> {a.out}")
-
-
 def net(a):
     import torch
     import yaml
@@ -90,7 +55,7 @@ def net(a):
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    P = E.posterior(models, np.load(GRIDS)["grids"])
+    P = E.posterior(models, np.load(GRIDS)["grids"], views=a.views)
     peak = torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else 0.0
     with open(a.priors) as f:
         pri = json.load(f)["priors"]
@@ -100,7 +65,6 @@ def net(a):
 
 
 def score(a):
-    from retrieve import onehot
     from prism.comp.data import Question
     from prism.comp.rules import load_cause_sheet
     from prism.comp2.engine import decide, make_q2
@@ -110,25 +74,13 @@ def score(a):
     P = {k: N[k] for k in N.files if not k.startswith("prior_")}
     pri = {k[6:]: N[k] for k in N.files if k.startswith("prior_")}
     pri["sheet"] = load_cause_sheet("data/cause_reference_sheet.csv")
-    cert = np.zeros(len(present), bool)
-    if a.retrieval:
-        R = np.load(a.retrieval)
-        keep = np.isin(np.arange(len(present)), R["checked"])
-        for n, i in enumerate(R["ids"]):
-            lab = {k: R[k][n] for k in ("count", "edge", "share_bin", "set", "largest")}
-            lab["present"] = R["present"][n]
-            for k, v in onehot(lab).items():
-                if k in P:
-                    P[k][i] = v
-            cert[i] = True
-    else:
-        keep = np.ones(len(present), bool)
+    keep = np.ones(len(present), bool)
     COUNT = ["0", "1", "2", "3"]
     r = np.random.default_rng(0)
     rows = []
     for i in np.nonzero(keep)[0]:
         k = int(present[i].sum())
-        row = {"cls": int(cls[i]), "k": k, "cert": bool(cert[i])}
+        row = {"cls": int(cls[i]), "k": k}
         p = {key: v[i] for key, v in P.items()}
         if k <= 3:
             qs = {"Q1": Question(0, "Q1", dict(zip("ABCD", COUNT)))}
@@ -157,11 +109,8 @@ def score(a):
         return out
 
     res = {"all": summ(rows), "by_types": {k: summ([x for x in rows if x["k"] == k]) for k in range(5)},
-           "certified": int(sum(x["cert"] for x in rows)), "wafers": len(rows)}
-    if a.retrieval:
-        res["certified_only"] = summ([x for x in rows if x["cert"]])
-    print(f"[score] {a.net}{' + ' + a.retrieval if a.retrieval else ''}: {len(rows)} wafers, "
-          f"certified by retrieval {res['certified']}")
+           "wafers": len(rows)}
+    print(f"[score] {a.net}: {len(rows)} wafers")
     for name, s in [("all (0-3 types)", res["all"])] + [(f"{k} types", res["by_types"][k]) for k in range(5)]:
         print(f"  {name:16s} " + " ".join(f"{q}={v:.3f}({n})" if v is not None else f"{q}=  -  " for q, (v, n) in s.items()))
     if a.json:
@@ -171,19 +120,16 @@ def score(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["convert", "retrieve", "net", "score"])
-    ap.add_argument("--wm", default="external/wm811k/wm811k.npz")
-    ap.add_argument("--unlab", default=None)
-    ap.add_argument("--per_class", type=int, default=0, help="retrieve: this many wafers per class (0 = all)")
+    ap.add_argument("cmd", choices=["convert", "net", "score"])
     ap.add_argument("--config")
     ap.add_argument("--tags", nargs="*")
     ap.add_argument("--priors")
     ap.add_argument("--net")
-    ap.add_argument("--retrieval")
     ap.add_argument("--json")
+    ap.add_argument("--views", default="single", choices=["single", "canon8"])
     ap.add_argument("--out")
     a = ap.parse_args()
-    {"convert": convert, "retrieve": retrieve, "net": net, "score": score}[a.cmd](a)
+    {"convert": convert, "net": net, "score": score}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -32,66 +32,76 @@ Because the metric is balanced accuracy, every system picks the letter that maxi
 - **Pre-registered comparison** (`scripts/compare_ensembles.py`; logs `runs/comp2/compare8.log`, `compare9.log`):
   - A candidate is chosen on a selection set (seed 4242) and reported on an independent set (seed 999).
   - We switch to a new candidate only if it gains ≥ 0.005.
-- **Certificate validation** (before the decoder was run on any test wafer), on the 520 answered wafers:
 
-| search | certified | Q1 | Q2 | Q3 | Q4 | Q5 | wrong reconstructions |
-|---|---|---|---|---|---|---|---|
-| pass 1 | 422 / 520 | 1.000 | 1.000 | 1.000 | 1.000 | 0.998 | 0 |
-| + pass 2 | 514 / 520 | 1.000 | 1.000 | 1.000 | 1.000 | 0.998 | 0 |
-| + pass 3 | **520 / 520** | 1.000 | 1.000 | 1.000 | 1.000 | 0.998 | 0 |
+## Results
 
-  The one Q5 miss is a tie in the cause sheet, not a wrong reconstruction.
-
-## Results of the three systems
-
-| | generalist | exact | certified_hybrid |
+| | exact_d4 (final) | exact | generalist |
 |---|---|---|---|
-| network | `nt_s51_ft` | `fe_s141_ft` | `fe_s141_ft` |
-| selection score of the kept checkpoint (`train_info.json` `best_sim`) | 0.850 (held-out sources, step 62k) | 0.962 (`seen` sources, step 22k) | – |
-| held-out simulated score after fine-tuning (`eval.json` written by `predict`, `sim`) | 0.867 | 0.956 | – |
-| 520 answered wafers after fine-tuning (seen in fine-tuning, so not a test) | 0.999 | 1.000 | 1.000 |
-| test wafers answered by the certificate | 0 | 0 | 999 |
-| **Kaggle public (500 wafers)** | **0.804** | **0.954** | **0.998** |
-| reference file | `reference/generalist_submission.csv` | `reference/exact_submission.csv` | `reference/certified_hybrid_submission.csv` |
-| md5 of the reference file | edc1d912847a97685f8019be55307671 | 2cd7a0d4f9c9d357ca3b6e132504d37b | bb6361bb648a3ac041bcf7395ea52fb7 |
+| network | `fe_s141_ft`, 8-view average | `fe_s141_ft`, one pass | `nt_s51_ft`, one pass |
+| selection score of the kept checkpoint (`train_info.json` `best_sim`) | 0.962 (`seen` sources, step 22k) | 0.962 | 0.850 (held-out sources, step 62k) |
+| held-out simulated score after fine-tuning (seed 777, held-out sources) | 0.957 | 0.957 | 0.867 |
+| simulated selection / report sets (seeds 4242 / 999, training sources) | 0.958 / 0.960 | 0.958 / 0.960 | – |
+| 520 answered wafers after fine-tuning (seen in fine-tuning, so not a test) | 1.000 | 1.000 | 0.999 |
+| answers changed when every test image is rotated or flipped (worst of 7 transforms) | **0 / 5,000** | 29 / 5,000 | – |
+| **Kaggle public (500 wafers)** | – (selected as final) | **0.954** | **0.804** |
+| reference file | `reference/exact_d4_submission.csv` | `reference/exact_submission.csv` | `reference/generalist_submission.csv` |
+| md5 of the reference file | d0e30aae2ad1a65c4d3d7121f70b1f68 | 2cd7a0d4f9c9d357ca3b6e132504d37b | edc1d912847a97685f8019be55307671 |
 
-The certificates also act as an automatic answer key for the exact network: on the 965 wafers certified by passes 1–2,
-`fe_s141_ft` agrees with the certificate on 95.6 % of the 4,825 answers. On the 34 wafers that only pass 3 certifies,
-it agrees on 92.4 %.
+`exact_d4` and `exact` differ in 16 of the 5,000 test answers. `exact_d4` runs in strict fp32 (no autocast, no TF32), 75 s and 6.1 GB on an RTX 4060.
+
+## Rotation and flip invariance
+
+The TA may re-run `inference.py` on rotated or flipped test images, which changes no true answer. We ran exactly this
+for all 7 non-identity transforms (90/180/270° rotations, horizontal and vertical flips, both diagonal flips), on
+pixel-exact transformed copies of the 1,000 test PNGs:
+
+| transform | rot 90 | rot 180 | rot 270 | flip H | flip V | transpose | anti-transpose |
+|---|---|---|---|---|---|---|---|
+| `exact`, answers changed (of 5,000) | 26 | 29 | 28 | 29 | 26 | 28 | 27 |
+| `exact_d4`, answers changed | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `exact_d4` kit output file (`inference.py`, RTX 4060) | identical | identical | identical | identical | identical | identical | identical |
+
+Why `exact` is not exactly invariant is explained in ARCHITECTURE.md §3: trained GroupNorm scales break the network's
+built-in symmetry slightly. The image decoding itself is exact: all 1,000 rotated grids are exact rotations of the
+originals.
+
+Does the 8-view average change accuracy? We compared it with one forward pass on the same simulated validation sets
+used for all our decisions (no test data, no leaderboard; `fe_s141_ft`, 4,096 wafers each):
+
+| simulated set | one pass | 8-view average | difference |
+|---|---|---|---|
+| held-out sources (seed 777) | 0.9565 | 0.9569 | +0.0004 |
+| selection, training sources (seed 4242) | 0.9584 | 0.9582 | −0.0001 |
+| report, training sources (seed 999) | 0.9598 | 0.9598 | −0.0001 |
+
+The difference is within noise. We adopted the 8-view average because it makes the answers exactly invariant, not
+for its score.
 
 ## What each number measures
 
-- **The certified hybrid (0.998)** is close to perfect because the host built the test wafers from WM-811K pieces,
-  and the decoder can find those pieces in the public pool. It measures the decoder and the recovered rendering rules.
-  It does not measure recognition of new wafers. We tested this directly (`scripts/retrieval_generalization.py`,
-  `scripts/external_mixedwm38.py`):
-
-| | certified | correct when certified |
-|---|---|---|
-| wafers rendered from held-out WM-811K sources, sources **in** the library | 979 / 1,000 | 100 % |
-| same wafers, sources **not** in the library | 2 / 300 | 100 % |
-| MixedWM38 (another fab, 38,015 wafers) | 0 / 38,015 | – |
-
-- **The exact network (0.954)** trains on every WM-811K wafer, including the pieces of the test wafers. It is
+- **SetProgramNet-Exact (0.954)** trains on every labelled WM-811K wafer, rendered into competition-style wafers.
+  These include the pieces the host used for the test wafers. Training on WM-811K is allowed, but this network is
   specialised to this pool.
-- **The generalist network (0.804)** trains without any WM-811K wafer the test was built from:
+- **SetProgramNet-Generalist (0.804)** is the same architecture trained without any WM-811K wafer the test was
+  built from:
   - The 2,578 excluded wafers are the 1,643 defect sources, 74 wafers that render to an identical pattern, and 861
-    backgrounds.
-  - They are listed in `runs/comp2/exclude_test.txt`, derived from the certificates by `scripts/source_audit.py` and
-    `scripts/make_split_notest.py`; no test answer is used.
-  - Its score is the honest estimate on wafers made of unseen pieces, and it agrees with its held-out simulated score
+    backgrounds. They are listed in `runs/comp2/exclude_test.txt`.
+  - The list was produced by our withdrawn retrieval analysis (branch `archive-retrieval`). It only removes training
+    data, gives no answer, and is not used at inference.
+  - Its score is our estimate on wafers made of unseen pieces, and it agrees with its held-out simulated score
     (0.85–0.87).
-  - On MixedWM38 it is the **better** network (34 in-range classes):
+  - On MixedWM38, an external dataset from another fab that was never used for training or selection
+    (`scripts/external_mixedwm38.py`, 34 in-range classes), it is the **better** network:
 
 | network | Q1 | Q2 | exact defect set | largest type (0/1 type) |
 |---|---|---|---|---|
 | exact `fe_s141_ft` | 0.652 | 0.645 | 0.351 | 0.622 |
 | generalist `nt_s51_ft` | **0.753** | **0.663** | **0.416** | **0.694** |
 
-Chance is 0.25 for Q1 and Q2. Q3 and Q4 cannot be scored on MixedWM38 (no per-pattern masks). See `docs/METHOD.md` §5
-for the full analysis.
+Chance is 0.25 for Q1 and Q2. Q3 and Q4 cannot be scored on MixedWM38 (no per-pattern masks). Both networks transfer
+well above chance to another fab without any adaptation, but well below their in-domain scores.
 
-## Earlier submissions (history)
+## Submission history
 
 | submission | what | Kaggle public |
 |---|---|---|
@@ -101,5 +111,5 @@ for the full analysis.
 | fx_s40_ft | larger network | 0.941 |
 | exact (`fe_s141_ft`) | exact recipe, continued training | 0.954 |
 | generalist (`nt_s51_ft`) | trained without any test source | 0.804 |
-| final10 hybrid | certificate on 965 wafers (passes 1–2), network on 35 | 0.996 |
-| **certified_hybrid** (final11) | certificate on 999 wafers (passes 1–3), network on 1 | **0.998** |
+| (withdrawn) retrieval hybrids | reconstructed test wafers from WM-811K; not a visual method, withdrawn after the TA's 12/20 clarification; code only on branch `archive-retrieval` | 0.996, 0.998 |
+| **exact_d4** (final) | exact network, 8-view average (16 answers differ from exact) | selected final |

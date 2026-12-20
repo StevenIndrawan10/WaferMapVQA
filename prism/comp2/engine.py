@@ -68,25 +68,57 @@ def decide(qs, P, priors):
     return out
 
 
+VIEWS = "single"   # default of posterior(); scripts/comp2_run.py --views sets it
+
+
+def canonical_views(g):
+    """[b,40,40] -> [b,8,40,40]: the 8 rotations/flips of every grid, sorted by their bytes. A rotated or flipped input
+    gives exactly the same tensor, so anything computed from it is bit-identical for all 8 orientations."""
+    V = torch.stack([apply_torch(g, t) for t in D4], 1)
+    key = V.flatten(2).to(torch.int8).cpu().numpy()
+    order = np.array([sorted(range(8), key=lambda i: key[b, i].tobytes()) for b in range(len(g))])
+    return V[torch.arange(len(g), device=g.device)[:, None], torch.from_numpy(order).to(g.device)]
+
+
 @torch.no_grad()
-def posterior(models, grids, bs=256) -> Dict[str, np.ndarray]:
-    """Mean posterior of an ensemble (list of models) over a stack of grids."""
+def posterior(models, grids, bs=256, views=None) -> Dict[str, np.ndarray]:
+    """Mean posterior of an ensemble (list of models) over a stack of grids.
+
+    views="single": one forward pass per grid (how the submitted CSVs were made).
+    views="canon8": average over the 8 rotations/flips in a canonical order. The p4m network is equivariant at
+    initialisation, but its trained GroupNorm scales differ between the 8 copies of a field, so a single pass changes
+    ~0.5 % of the answers under rotation; canon8 makes the answers exactly invariant (same held-out score). canon8 runs
+    in strict fp32 (no autocast, no TF32)."""
+    views = views or VIEWS
     dev = device()
     grids = np.asarray(grids)
     acc = None
     for m in models:
         m.eval()
         parts = []
-        for s in range(0, len(grids), bs):
-            g = torch.from_numpy(grids[s:s + bs].astype(np.int64)).to(dev)
-            views = [(0, 0)] if m.G == 8 else D4      # ordinary networks get 8-view test-time augmentation
+        step = max(1, bs // 8) if views == "canon8" else bs
+        for s in range(0, len(grids), step):
+            g = torch.from_numpy(grids[s:s + step].astype(np.int64)).to(dev)
+            if views == "canon8":
+                V = canonical_views(g)
+                tf = torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32
+                torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = False
+                try:                                   # strict fp32: the same answers on any GPU, as far as possible
+                    o = m(V.flatten(0, 1))
+                finally:
+                    torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32 = tf
+                q = m.marginals({k: v.float() for k, v in o.items()})
+                q = {k: v.reshape(len(g), 8, *v.shape[1:]).double().mean(1) for k, v in q.items()}
+                parts.append({k: v.float().cpu().numpy() for k, v in q.items()})
+                continue
+            views_ = [(0, 0)] if m.G == 8 else D4      # ordinary networks get 8-view test-time augmentation
             r = None
-            for t in views:
+            for t in views_:
                 with torch.autocast(dev.type, enabled=dev.type == "cuda"):
                     o = m(apply_torch(g, t))
                 q = m.marginals(o)
                 r = q if r is None else {k: r[k] + q[k] for k in r}
-            parts.append({k: (v / len(views)).float().cpu().numpy() for k, v in r.items()})
+            parts.append({k: (v / len(views_)).float().cpu().numpy() for k, v in r.items()})
         r = {k: np.concatenate([p[k] for p in parts]) for k in parts[0]}
         acc = r if acc is None else {k: acc[k] + r[k] for k in acc}
     return {k: v / len(models) for k, v in acc.items()}

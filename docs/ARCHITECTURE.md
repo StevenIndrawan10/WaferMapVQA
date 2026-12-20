@@ -1,13 +1,17 @@
 # Architecture
 
-Three parts, used by the three systems as follows:
+All three systems (`exact_d4`, `exact`, `generalist`) share one pipeline and differ only in the checkpoint and in
+how many views of the wafer the network sees:
 
-| Part | generalist | exact | certified_hybrid |
-|---|---|---|---|
-| 1. Inverse generator (renders training wafers exactly like the host) | trains | trains | trains |
-| 2. SetProgramNet (D4-equivariant network + exact set posterior) | answers all wafers | answers all wafers | answers uncertified wafers (1 / 1,000) |
-| 3. Certified analysis-by-synthesis decoder | – | – | answers certified wafers (999 / 1,000) |
-| Decision rule `decide()` (balanced-accuracy optimal letters) | ✓ | ✓ | ✓ |
+| Part | when | what |
+|---|---|---|
+| 1. Inverse generator | training only | renders unlimited training wafers from public WM-811K, exactly like the host's process |
+| 2. SetProgramNet | training and inference | p4m group-equivariant network + exact posterior over the 44 defect sets |
+| 3. View averaging (`exact_d4` only) | inference | averages the posterior over the wafer's 8 rotations/flips in a canonical order |
+| 4. Decision rule `decide()` | inference | balanced-accuracy-optimal letters from the posterior |
+
+At inference the only input is the test image. Nothing is compared, hashed or matched against WM-811K or any other
+data.
 
 ## 1. Input
 
@@ -19,8 +23,10 @@ input, so it is invariant to every rotation and flip.
 ## 2. Inverse generator (`prism/comp2/gen.py`, `prism/comp/rules.py`)
 
 The competition says the wafers were made by overlaying real WM-811K defect patterns on real normal wafers. From the
-520 answered wafers (`train.csv`, `examples.csv`) we recovered the program (`scripts/comp_reverse_engineer.py`, which
-reads only those wafers; its output is `runs/comp/reverse/bg_stats.json`):
+520 answered training wafers (`train.csv`, `examples.csv`) we recovered the program. `scripts/comp_reverse_engineer.py`
+decomposes those training wafers into WM-811K pieces to measure the resize, view, clipping and visibility rules. It
+reads only the training wafers, never a test image. Its output is the background statistics in
+`runs/comp/reverse/bg_stats.json`.
 
 - **Resize.** Every WM-811K wafer is resized to 40×40 by centre-sampled nearest neighbour (`resize40`).
 - **Background.** A normal WM-811K wafer (side ≤ 52 dies), resized, in one of the 8 D4 views.
@@ -46,9 +52,13 @@ rendered on the fly, each with exact masks and answers:
 
 | split file | train sources | used by |
 |---|---|---|
-| `split.npz` | 166,101 (6,849 held out as `simval`) | clean runs (history) |
-| `split_all.npz` | 172,950 (all; `simval` still the same 6,849 for monitoring) | exact |
-| `split_notest.npz` | 163,617 = `split.npz` minus the 2,578 WM-811K wafers the test was built from | generalist |
+| `split.npz` | 166,101 (6,849 held out as `simval`, including the sources of the 520 training wafers) | clean runs (history) |
+| `split_all.npz` | 172,950 (all; `simval` still the same 6,849 for monitoring) | exact, exact_d4 |
+| `split_notest.npz` | 163,617 = `split.npz` minus the 2,578 WM-811K wafers listed in `exclude_test.txt` | generalist |
+
+`exclude_test.txt` lists the WM-811K wafers that the test wafers were built from. It was produced by our withdrawn
+retrieval analysis (branch `archive-retrieval`) and is used here **only to remove training data**, to measure how the
+network does on wafers made of pieces it has never seen. It is not used at inference and gives no answer.
 
 `aug` is the probability of a random elastic/thickness change to a native pattern. It is 0.5 for the generalist and
 the base run, and 0 for the exact continuation (the host's exact style).
@@ -64,16 +74,26 @@ grid 40x40 ─► encode (4 ch) ─► lift GConv 5x5 ─► encoder 40→20→1
   per-type vectors ─► unary u_t, pairwise v_st, count bias c_k, edge e_t, size s_t, share-bin logits
 ```
 
-**Equivariance.**
+**Equivariance, and why we average over the 8 views.**
 - Every feature map is a regular representation of D4. The group convolutions (`GConv`) permute their kernels over
   the 8 rotations/reflections.
-- The attention has no absolute position.
-- Pooling over the group gives invariant features.
+- The attention has no absolute position, and pooling over the group gives invariant features.
 
-So all answers are invariant to the 8 views by construction, with no test-time augmentation
-(`scripts/comp2_test_equiv.py` checks it numerically).
+So the architecture is invariant by construction **at initialisation**: `scripts/comp2_test_equiv.py` checks a fresh
+network to 1e-7. The trained checkpoints are only approximately invariant. Each `GroupNorm` has a learnable scale and
+shift per channel, and training makes these differ between the 8 rotated copies of a field (by 9–16 % on average in
+`fe_s141_ft`). With one forward pass per wafer, rotating or flipping the test image therefore changes about 28 of
+5,000 answers (0.5 %).
 
-**Size.** `fields: 40`, `group: 8`, `d: 256`, `qlayers: 2` give 23.25 M parameters (all three systems). Peak
+`exact_d4` removes this at inference (`engine.posterior(views="canon8")`):
+- the 8 rotations/flips of the grid are sorted by their bytes, so every orientation of a wafer yields the same 8
+  inputs in the same order;
+- the network runs on all 8, and the posteriors are averaged in float64 in that fixed order.
+
+A rotated or flipped test image then gives a bit-identical output. On held-out simulated wafers the averaging changes
+the score by at most ±0.0004 (docs/SCORING.md), so it is a robustness fix, not an accuracy trick.
+
+**Size.** `fields: 40`, `group: 8`, `d: 256`, `qlayers: 2` give 23.25 M parameters (all systems). Peak
 training memory is 22.3 GB at batch 256 with bf16 autocast.
 
 **Exact program over defect sets.** For each of the 44 admissible sets S:
@@ -122,49 +142,10 @@ simulator's answer prior (`submission/priors.json`, computed by `SimVal`; identi
 - Q2 sums the set posterior over the sets consistent with each option.
 - Q5 spreads P(largest = t) over the options that are correct if t is the largest type.
 
-## 5. Certified analysis-by-synthesis decoder (`scripts/retrieve.py`), certified_hybrid only
-
-Given a test grid, find a background and ≤ 3 patterns from the public WM-811K pool that re-render it **die for die**.
-
-**Library** (`Library`):
-- Pattern views: the 150,880 distinct D4 views of the resized, denoised patterns of the labelled WM-811K defect
-  wafers.
-- Background views: the D4 views of every normal WM-811K wafer (pass 3 adds the 437,704 unlabelled wafers), indexed
-  by wafer outline (adding patterns never changes the outline).
-- It is built memory-lean in chunks (peak 4.3 GB RAM with the unlabelled wafers).
-
-**Search** (`explain`):
-1. Backgrounds are the library views with the grid's outline whose failing dies all fail in the grid.
-2. Candidate patterns are views whose placed mask is a subset of the failing dies. One GPU matrix product scores
-   every view against the grid, then the best `top` candidates are checked exactly.
-3. Depth-first search over ≤ 3 patterns of distinct types. It branches on the uncovered failing die that the fewest
-   candidates explain. A node is a solution when one background covers all remaining failing dies and the generator's
-   visibility and solo rules hold.
-
-**Certificate.** For each exact explanation, the answers (set, edge count, largest type, share bin) are computed with
-the same rules as the generator. A wafer is certified only if every explanation found gives identical answers, and
-it is then answered from that explanation (a one-hot posterior into `decide`). Otherwise the network answers.
-
-Passes on the test (fixed rule, decided by the search itself):
-
-| pass | wafers | candidates `top` | prefilter `tol` | nodes | backgrounds | certified after |
-|---|---|---|---|---|---|---|
-| 1 | all 1,000 | 1,500 | 0.5 | 2·10^4 | labelled normals | 663 |
-| 2 | no exact explanation in pass 1 | 20,000 | 0.3 | 10^5 | labelled normals | 965 |
-| 3 | not certified after pass 2 | 200,000 (all) | 0 | 10^6 | + 437,704 unlabelled | **999** |
-
-One wafer has two exact explanations with different answers, so the network answers it.
-
-The decoder reads one test wafer at a time and uses no label and no other test wafer. Before any test use it was
-validated on the 520 answered wafers: 520 / 520 certified, 0 wrong reconstructions (docs/SCORING.md).
-The output files are:
-- `runs/comp2/retrieval_test.npz` (passes 1 + 2) and `retrieval_test_p3.npz` (pass 3);
-- `retrieval_test_all.npz` (merged; read by `comp2_run.py predict --retrieval`).
-
-## 6. Where each system's numbers come from
+## 5. Where each system's numbers come from
 
 | | network checkpoint | trained on (sources) | augmentation | checkpoint selection | answer fine-tuning |
 |---|---|---|---|---|---|
-| generalist | `nt_s51_ft` | `split_notest` (no test source, no held-out source) | 0.5 | `sim` (held-out sources) | 500 steps |
-| exact | `fe_s141_ft` ← `fe_s141` ← `fz_s41` | `split_all` (all WM-811K) | 0.5 for 150k steps, then 0 for 25k | `seen` | 4,000 steps |
-| certified_hybrid | `fe_s141_ft` + `retrieval_test_all.npz` | as exact | as exact | as exact | as exact |
+| exact_d4 | `fe_s141_ft` ← `fe_s141` ← `fz_s41` (8-view average at inference) | `split_all` (all WM-811K) | 0.5 for 150k steps, then 0 for 25k | `seen` | 4,000 steps |
+| exact | `fe_s141_ft` (one pass) | as exact_d4 | as exact_d4 | as exact_d4 | as exact_d4 |
+| generalist | `nt_s51_ft` (one pass) | `split_notest` (no test source, no held-out source) | 0.5 | `sim` (held-out sources) | 500 steps |

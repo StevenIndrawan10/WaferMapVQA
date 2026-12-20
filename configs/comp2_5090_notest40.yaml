@@ -1,4 +1,4 @@
-# No-test-source run: split.npz train minus every WM-811K source of the certified test wafers (runs/comp2/exclude_test.txt)
+# No-test-source run: split.npz train minus the WM-811K wafers the test wafers were built from (runs/comp2/exclude_test.txt; see docs/SCORING.md)
 data_root: data
 work_dir: runs/comp2
 wm811k: external/wm811k/wm811k.npz

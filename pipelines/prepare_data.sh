@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Step 0: put the data in place. Needs internet once. Run from the repository root:  bash pipelines/prepare_data.sh
 #   1. competition data  -> data/        (Kaggle "wafer-map-vqa"; not redistributed here, see README)
-#   2. WM-811K           -> external/wm811k/wm811k.npz   (172,950 labelled wafers)
-#                           external/wm811k/unlab40.npz  (437,704 unlabelled wafers, only for certified_hybrid)
+#   2. WM-811K           -> external/wm811k/wm811k.npz   (172,950 labelled wafers; used only to render training data)
 # WM-811K is downloaded from its official release (MIR Lab, Wu, Jang & Chen, IEEE TSM 2015). The Kaggle copy
 # (LSWMD.pkl) gives byte-identical .npz files; to use it instead: WM811K_PKL=path/to/LSWMD.pkl bash pipelines/prepare_data.sh
 set -euo pipefail
@@ -24,7 +23,7 @@ echo "data/: $(ls data/images | wc -l) images"
 
 echo "=== 2/2 WM-811K (external/wm811k/)"
 mkdir -p external/wm811k
-if [ ! -f external/wm811k/wm811k.npz ] || [ ! -f external/wm811k/unlab40.npz ]; then
+if [ ! -f external/wm811k/wm811k.npz ]; then
   PKL=${WM811K_PKL:-}
   if [ -z "$PKL" ]; then
     PKL=external/wm811k/WM811K.pkl
@@ -39,15 +38,13 @@ if [ ! -f external/wm811k/wm811k.npz ] || [ ! -f external/wm811k/unlab40.npz ]; 
     fi
   fi
   "$PY" -I scripts/convert_wm811k.py --pkl "$PKL" --out external/wm811k/wm811k
-  "$PY" -I scripts/extract_unlabelled.py --pkl "$PKL" --out external/wm811k/unlab40.npz
 fi
 "$PY" - <<'PY'
 import hashlib
-for f, ref in [("external/wm811k/wm811k.npz", None), ("external/wm811k/unlab40.npz", None)]:
+for f in ["external/wm811k/wm811k.npz"]:
     print(f, hashlib.md5(open(f, "rb").read()).hexdigest())
 import numpy as np
 z = np.load("external/wm811k/wm811k.npz", allow_pickle=True)
 print("labelled WM-811K wafers:", len(z["label"]), "(expected 172950)")
-print("unlabelled WM-811K wafers:", len(np.load("external/wm811k/unlab40.npz")["grids"]), "(expected 437704)")
 PY
-echo "READY. Shipped in runs/ (no need to rebuild): splits, background statistics, test certificates."
+echo "READY. Shipped in runs/ (no need to rebuild): WM-811K index splits and background statistics."
