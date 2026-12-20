@@ -12,7 +12,7 @@ logs and documentation, so every result can be re-run from the checkpoints or re
 
 | System (folder name) | What it is | Network checkpoint | Kaggle public |
 |---|---|---|---|
-| **SetProgramNet-Exact, D4-averaged** (`exact_d4`), *our final submission* | the Exact network; each wafer's posterior is averaged over its 8 rotations/flips in a canonical order, so rotating or flipping a test image changes no answer | `runs/comp2/fe_s141_ft/best.pt` | selected final |
+| **SetProgramNet-Exact, D4-averaged** (`exact_d4`), *our final submission* | the Exact network; each wafer's posterior is averaged over its 8 rotations/flips in a canonical order, so rotating or flipping a test image changes no answer | `runs/comp2/fe_s141_ft/best.pt` | 0.953 |
 | **SetProgramNet-Exact** (`exact`) | the same network, one forward pass per wafer | `runs/comp2/fe_s141_ft/best.pt` | 0.954 |
 | **SetProgramNet-Generalist** (`generalist`) | the same architecture, trained without any WM-811K wafer the test set was built from: our estimate for wafers made of unseen pieces | `runs/comp2/nt_s51_ft/best.pt` | 0.804 |
 
