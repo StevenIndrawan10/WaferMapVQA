@@ -1,4 +1,6 @@
-"""Baseline: a standard ResNet-18 with five answer heads, trained on exactly the data SetProgramNet trains on.
+"""Baselines: a standard ResNet-18 (CNN) or a tiny Vision Transformer with five answer heads, trained on exactly the
+data SetProgramNet trains on. ARCH=resnet18 (default) or ARCH=vit_tiny (ViT-Tiny: 4x4 patches -> 100 tokens, width
+192, 12 layers, 3 heads, ~5.5 M parameters, as in the tiny-ViT wafer classifiers).
 
 Purpose: separate the contribution of the network (equivariant U-Net + set program) from that of the generated data.
 Same as the ablation network nt_s51 (docs/ABLATIONS.md §5): generator, training sources (configs/comp2_5090_notest40.yaml:
@@ -8,7 +10,7 @@ split_notest.npz, so set A's sources are never seen), augmentation, 4-channel in
 posterior; Q2 from independent per-type presence probabilities), and no answer fine-tuning on the 520 real wafers, so
 compare it with nt_s51 before fine-tuning (set A 0.8497).
 
-  python scripts/baseline_resnet.py runs/baseline/resnet18 [steps]
+  [ARCH=vit_tiny] python scripts/baseline_cnn_vit.py runs/baseline/<name> [steps]
 Writes ckpt.pt (resumable), log.txt and result.json (set A: one view and 8-view average)."""
 import json
 import math
@@ -39,13 +41,35 @@ cfg.update(shared_pool=True, num_workers=int(os.environ.get("WORKERS", 5)))
 HEADS = {"count": 4, "edge": 3, "share": 4, "largest": 9, "presence": 8}
 
 
+class ViTTiny(nn.Module):
+    def __init__(self, dim=192, depth=12, heads=3, patch=4):
+        super().__init__()
+        self.patch = nn.Conv2d(4, dim, patch, patch)
+        n = (40 // patch) ** 2
+        self.cls = nn.Parameter(torch.zeros(1, 1, dim))
+        self.pos = nn.Parameter(torch.randn(1, n + 1, dim) * 0.02)
+        layer = nn.TransformerEncoderLayer(dim, heads, 4 * dim, dropout=0.0, activation="gelu", batch_first=True,
+                                           norm_first=True)
+        self.enc = nn.TransformerEncoder(layer, depth)
+        self.norm = nn.LayerNorm(dim)
+        self.head = nn.Linear(dim, sum(HEADS.values()))
+
+    def forward(self, x):
+        z = self.patch(x).flatten(2).transpose(1, 2)
+        z = torch.cat([self.cls.expand(len(z), -1, -1), z], 1) + self.pos
+        return self.head(self.norm(self.enc(z)[:, 0]))
+
+
 class ResNetVQA(nn.Module):
     def __init__(self):
         super().__init__()
-        m = torchvision.models.resnet18(num_classes=sum(HEADS.values()))
-        m.conv1 = nn.Conv2d(4, 64, 3, 1, 1, bias=False)   # 40x40 input: no stride-2 stem, no max-pool
-        m.maxpool = nn.Identity()
-        self.m = m
+        if os.environ.get("ARCH", "resnet18") == "vit_tiny":
+            self.m = ViTTiny()
+        else:
+            m = torchvision.models.resnet18(num_classes=sum(HEADS.values()))
+            m.conv1 = nn.Conv2d(4, 64, 3, 1, 1, bias=False)   # 40x40 input: no stride-2 stem, no max-pool
+            m.maxpool = nn.Identity()
+            self.m = m
 
     def forward(self, grid):
         z = self.m(encode(grid))
@@ -92,7 +116,7 @@ def main():
         model.load_state_dict(st["model"]); ema.load_state_dict(st["ema"]); opt.load_state_dict(st["opt"])
         sched.load_state_dict(st["sched"]); step = st["step"]
     log = open(f"{OUT}/log.txt", "a")
-    print(f"[resnet18] {sum(p.numel() for p in model.parameters()) / 1e6:.2f} M parameters, steps {step}->{STEPS}",
+    print(f"[{os.environ.get('ARCH', 'resnet18')}] {sum(p.numel() for p in model.parameters()) / 1e6:.2f} M parameters, steps {step}->{STEPS}",
           file=log, flush=True)
     dl = DataLoader(Stream(cfg, seed=7, start=step), batch_size=None, num_workers=cfg["num_workers"],
                     persistent_workers=True, prefetch_factor=2)
