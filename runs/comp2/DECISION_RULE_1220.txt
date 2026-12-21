@@ -1,0 +1,5 @@
+Written 2026-12-20 before any new result exists.
+Candidates: fe_s141_ft (current final), fe_s141_ft+fe_s142_ft, fw_s161_ft, fw_s161_ft+fw_s162_ft (if finished), fw+fe averages.
+Score: scripts/compare_ensembles.py, same simulated sets as compare9 (selection seed 4242, report seed 999), single view.
+Rule: pick the best candidate on the selection set; it replaces fe_s141_ft only if it beats fe_s141_ft by >= 0.005 on the report set.
+The winner is then run with the 8-view canonical average (exact_d4 style). The Kaggle leaderboard is never used to decide.

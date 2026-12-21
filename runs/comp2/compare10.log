@@ -1,0 +1,11 @@
+[compare] 4 networks, 5 groups, full-pool simulated wafers (28s)
+  single fe_s141_ft     selection 0.9590  report 0.9559
+  single fe_s142_ft     selection 0.9590  report 0.9548
+  single fw_s161        selection 0.9607  report 0.9576
+  single fw_s161_ft     selection 0.9584  report 0.9547
+[compare] exact1       (1 nets) selection 0.9590  report 0.9559  | report: count=0.973 edge=0.934 share=0.930 q2=0.982 largest=0.967
+[compare] big          (1 nets) selection 0.9584  report 0.9547  | report: count=0.972 edge=0.937 share=0.923 q2=0.982 largest=0.967
+[compare] big_exact1   (2 nets) selection 0.9629  report 0.9586  | report: count=0.973 edge=0.943 share=0.929 q2=0.984 largest=0.971
+[compare] exact2       (2 nets) selection 0.9619  report 0.9600  | report: count=0.977 edge=0.941 share=0.933 q2=0.985 largest=0.970
+[compare] info_big_noft (1 nets) selection 0.9607  report 0.9576  | report: count=0.975 edge=0.940 share=0.928 q2=0.984 largest=0.966
+[compare] best on the selection set: big_exact1 -> independent report-set score 0.9586
