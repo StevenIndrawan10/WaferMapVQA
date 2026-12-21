@@ -1,13 +1,14 @@
 # Architecture
 
-All three systems (`exact_d4`, `exact`, `generalist`) share one pipeline and differ only in the checkpoint and in
-how many views of the wafer the network sees:
+All four systems (`ensemble_d4`, `exact_d4`, `exact`, `generalist`) share one pipeline and differ only in the
+checkpoint(s) and in how many views of the wafer the network sees:
 
 | Part | when | what |
 |---|---|---|
 | 1. Inverse generator | training only | renders unlimited training wafers from public WM-811K, exactly like the host's process |
 | 2. SetProgramNet | training and inference | p4m group-equivariant network + exact posterior over the 44 defect sets |
-| 3. View averaging (`exact_d4` only) | inference | averages the posterior over the wafer's 8 rotations/flips in a canonical order |
+| 3. View averaging (`ensemble_d4`, `exact_d4`) | inference | averages the posterior over the wafer's 8 rotations/flips in a canonical order |
+| 3b. Network averaging (`ensemble_d4` only) | inference | averages the 8-view posteriors of two networks (23.25 M and 32.10 M parameters) |
 | 4. Decision rule `decide()` | inference | balanced-accuracy-optimal letters from the posterior |
 
 At inference the only input is the test image. Nothing is compared, hashed or matched against WM-811K or any other
@@ -85,7 +86,7 @@ shift per channel, and training makes these differ between the 8 rotated copies 
 `fe_s141_ft`). With one forward pass per wafer, rotating or flipping the test image therefore changes about 28 of
 5,000 answers (0.5 %).
 
-`exact_d4` removes this at inference (`engine.posterior(views="canon8")`):
+`exact_d4` and `ensemble_d4` remove this at inference (`engine.posterior(views="canon8")`):
 - the 8 rotations/flips of the grid are sorted by their bytes, so every orientation of a wafer yields the same 8
   inputs in the same order;
 - the network runs on all 8, and the posteriors are averaged in float64 in that fixed order.
@@ -93,8 +94,13 @@ shift per channel, and training makes these differ between the 8 rotated copies 
 A rotated or flipped test image then gives a bit-identical output. On held-out simulated wafers the averaging changes
 the score by at most ±0.0004 (docs/SCORING.md), so it is a robustness fix, not an accuracy trick.
 
-**Size.** `fields: 40`, `group: 8`, `d: 256`, `qlayers: 2` give 23.25 M parameters (all systems). Peak
-training memory is 22.3 GB at batch 256 with bf16 autocast.
+**Size.** `fields: 40`, `group: 8`, `d: 256`, `qlayers: 2` give 23.25 M parameters. Peak training memory is
+22.3 GB at batch 256 with bf16 autocast. The second network of `ensemble_d4` (Exact-Large, `fw_s161_ft`) has
+`fields: 48` and 32.10 M parameters, otherwise identical.
+
+**Ensemble.** `ensemble_d4` computes the 8-view posterior of each network as above and takes their plain mean
+(`engine.posterior(models, ...)`, float64, fixed order), so it is also exactly rotation/flip invariant. The answer
+priors are the same for both networks (they come from the same simulator).
 
 **Exact program over defect sets.** For each of the 44 admissible sets S:
 
@@ -146,6 +152,7 @@ simulator's answer prior (`submission/priors.json`, computed by `SimVal`; identi
 
 | | network checkpoint | trained on (sources) | augmentation | checkpoint selection | answer fine-tuning |
 |---|---|---|---|---|---|
+| ensemble_d4 | mean of `fe_s141_ft` (as exact_d4) and `fw_s161_ft` ← `fw_s161` ← `fw_s61` (fields 48), both 8-view averaged | `split_all` | `fw`: 0.5 for 100k steps, then 0 for 25k | `seen` | 4,000 steps each |
 | exact_d4 | `fe_s141_ft` ← `fe_s141` ← `fz_s41` (8-view average at inference) | `split_all` (all WM-811K) | 0.5 for 150k steps, then 0 for 25k | `seen` | 4,000 steps |
 | exact | `fe_s141_ft` (one pass) | as exact_d4 | as exact_d4 | as exact_d4 | as exact_d4 |
 | generalist | `nt_s51_ft` (one pass) | `split_notest` (no test source, no held-out source) | 0.5 | `sim` (held-out sources) | 500 steps |

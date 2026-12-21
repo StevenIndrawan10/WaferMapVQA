@@ -179,13 +179,18 @@ class Stream(IterableDataset):
 
     def __init__(self, cfg, seed, start=0):
         self.cfg, self.seed, self.start = cfg, seed, start
+        # shared_pool: build the read-only WM-811K pool once in the parent; forked workers share its memory instead of
+        # each building a copy (~700 MB each). The wafers produced are the same; only the RAM use changes.
+        self.pool = None
+        if cfg.get("shared_pool"):
+            self.pool = Pool(cfg["wm811k"], cfg.get("split"), "train", cfg.get("bg_stats"), cfg.get("max_normals", 60000), seed)
 
     def __iter__(self):
         wi = get_worker_info()
         w = wi.id if wi else 0
         torch.set_num_threads(1)
         c = self.cfg
-        pool = Pool(c["wm811k"], c.get("split"), "train", c.get("bg_stats"), c.get("max_normals", 60000), self.seed)
+        pool = self.pool or Pool(c["wm811k"], c.get("split"), "train", c.get("bg_stats"), c.get("max_normals", 60000), self.seed)
         gen = Generator(pool, c.get("count_probs", (0.08, 0.22, 0.22, 0.48)), seed=[self.seed, w, self.start],
                         aug=c.get("aug", 0.0), aug_params=c.get("aug_params"))
         while True:

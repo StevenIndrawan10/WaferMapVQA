@@ -35,17 +35,22 @@ Because the metric is balanced accuracy, every system picks the letter that maxi
 
 ## Results
 
-| | exact_d4 (final) | exact | generalist |
-|---|---|---|---|
-| network | `fe_s141_ft`, 8-view average | `fe_s141_ft`, one pass | `nt_s51_ft`, one pass |
-| selection score of the kept checkpoint (`train_info.json` `best_sim`) | 0.962 (`seen` sources, step 22k) | 0.962 | 0.850 (held-out sources, step 62k) |
-| held-out simulated score after fine-tuning (seed 777, held-out sources) | 0.957 | 0.957 | 0.867 |
-| simulated selection / report sets (seeds 4242 / 999, training sources) | 0.958 / 0.960 | 0.958 / 0.960 | – |
-| 520 answered wafers after fine-tuning (seen in fine-tuning, so not a test) | 1.000 | 1.000 | 0.999 |
-| answers changed when every test image is rotated or flipped (worst of 7 transforms) | **0 / 5,000** | 29 / 5,000 | – |
-| **Kaggle public (500 wafers)** | **0.953** | **0.954** | **0.804** |
-| reference file | `reference/exact_d4_submission.csv` | `reference/exact_submission.csv` | `reference/generalist_submission.csv` |
-| md5 of the reference file | d0e30aae2ad1a65c4d3d7121f70b1f68 | 2cd7a0d4f9c9d357ca3b6e132504d37b | edc1d912847a97685f8019be55307671 |
+| | ensemble_d4 (final) | exact_d4 | exact | generalist |
+|---|---|---|---|---|
+| network | mean of `fe_s141_ft` and `fw_s161_ft`, 8-view average each | `fe_s141_ft`, 8-view average | `fe_s141_ft`, one pass | `nt_s51_ft`, one pass |
+| selection score of the kept checkpoint (`train_info.json` `best_sim`) | 0.962 / 0.964 (`seen` sources) | 0.962 (`seen` sources, step 22k) | 0.962 | 0.850 (held-out sources, step 62k) |
+| held-out simulated score after fine-tuning (seed 777, held-out sources) | 0.959 | 0.957 | 0.957 | 0.867 |
+| simulated selection / report sets (seeds 4242 / 999, training sources; one view) | 0.963 / 0.959 | 0.958 / 0.960 | 0.958 / 0.960 | – |
+| 520 answered wafers after fine-tuning (seen in fine-tuning, so not a test) | 1.000 | 1.000 | 1.000 | 0.999 |
+| answers changed when every test image is rotated or flipped (worst of 7 transforms) | **0 / 5,000** | **0 / 5,000** | 29 / 5,000 | – |
+| **Kaggle public (500 wafers)** | **0.963** | **0.953** | **0.954** | **0.804** |
+| reference file | `reference/ensemble_d4_submission.csv` | `reference/exact_d4_submission.csv` | `reference/exact_submission.csv` | `reference/generalist_submission.csv` |
+| md5 of the reference file | d0b71cdba6ba5d05264959605689c792 | d0e30aae2ad1a65c4d3d7121f70b1f68 | 2cd7a0d4f9c9d357ca3b6e132504d37b | edc1d912847a97685f8019be55307671 |
+
+`ensemble_d4` and `exact_d4` differ in 86 of the 5,000 test answers. How the ensemble became the final (pre-registered
+rule, then the public board) is in docs/ABLATIONS.md §7b–7c. In the TA's kit runner on an RTX 4060 (torch 2.7.1),
+`ensemble_d4` takes 331 s with 0.69 GB peak GPU memory (torch), 1 wafer x 8 views per batch, and reproduces the
+reference file exactly (agreement 1.0).
 
 `exact_d4` and `exact` differ in 16 of the 5,000 test answers. `exact_d4` runs in strict fp32 (no autocast, no TF32), about 1.5 min and 0.4 GB on an RTX 4060 in the kit (2 wafers per batch; batch sizes 8 to 256 give byte-identical answers, with torch 2.5.1 and 2.7.1).
 
@@ -112,4 +117,6 @@ well above chance to another fab without any adaptation, but well below their in
 | exact (`fe_s141_ft`) | exact recipe, continued training | 0.954 |
 | generalist (`nt_s51_ft`) | trained without any test source | 0.804 |
 | (withdrawn) retrieval hybrids | reconstructed test wafers from WM-811K; not a visual method, withdrawn after the TA's 12/20 clarification; code only on branch `archive-retrieval` | 0.996, 0.998 |
-| **exact_d4** (final) | exact network, 8-view average (16 answers differ from exact) | **0.953** |
+| exact_d4 | exact network, 8-view average (16 answers differ from exact) | 0.953 |
+| 3-network / 4-network averages | see docs/ABLATIONS.md §7c | 0.961 / 0.962 |
+| **ensemble_d4** (final) | mean of the exact (23 M) and exact-large (32 M) networks, 8-view average each | **0.963** |

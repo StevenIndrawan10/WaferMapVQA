@@ -46,6 +46,7 @@ bash pipelines/predict.sh all
 
 | system | network | time (RTX 4060 / 5090) | output | expected |
 |---|---|---|---|---|
+| ensemble_d4 (final) | `runs/comp2/fe_s141_ft/best.pt` + `runs/comp2/fw_s161_ft/best.pt` (joined from `best.pt.part0` + `part1` by the script), 8 views each | ~4 min / ~1 min | `runs/comp2/out_ensemble_d4/submission.csv` | 5000/5000 equal to `reference/ensemble_d4_submission.csv` |
 | exact_d4 | `runs/comp2/fe_s141_ft/best.pt`, 8 views | ~1 min / < 1 min | `runs/comp2/out_exact_d4/submission.csv` | 5000/5000 equal to `reference/exact_d4_submission.csv` |
 | exact | `runs/comp2/fe_s141_ft/best.pt` | < 1 min | `runs/comp2/out_exact/submission.csv` | 5000/5000 equal to `reference/exact_submission.csv` |
 | generalist | `runs/comp2/nt_s51_ft/best.pt` | < 1 min | `runs/comp2/out_generalist/submission.csv` | 5000/5000 equal to `reference/generalist_submission.csv` |
@@ -62,6 +63,10 @@ bash pipelines/train_exact.sh                   # B + C from the shipped base ne
 FROM_SCRATCH=1 bash pipelines/train_exact.sh    # A + B + C (~17 h)
 PREFIX=re_ bash pipelines/predict.sh exact_d4   # predict with the retrained network
 ```
+
+The second network of `ensemble_d4` (`fw_s161_ft`, fields 48, 32.10 M parameters) is rebuilt with
+`bash pipelines/train_large.sh` (same three stages; A is 100k steps; ~19 h and ~29.6 GB on one RTX 5090). Then
+`PREFIX=re_ bash pipelines/predict.sh ensemble_d4`.
 
 | stage | command (inside the script) | config | what | our time / peak GPU |
 |---|---|---|---|---|
@@ -91,8 +96,8 @@ PREFIX=re_ bash pipelines/predict.sh generalist
 
 | | bit-identical? |
 |---|---|
-| inference from the shipped checkpoints | **yes**: all three `submission.csv` files equal the submitted ones |
-| `exact_d4` on rotated or flipped test images | **yes**: bit-identical output for all 7 transforms |
+| inference from the shipped checkpoints | **yes**: all four `submission.csv` files equal the submitted ones |
+| `ensemble_d4` and `exact_d4` on rotated or flipped test images | **yes**: bit-identical output for all 7 transforms |
 | data preparation, splits | **yes** (md5-checked) |
 | retraining the networks | **no**: GPU kernels (atomics in convolutions and attention backward) and multi-process data loading are not bit-deterministic, so a retrained network differs slightly from ours. The recipe, seeds and data are the same, and the selection scores land within run-to-run noise of ours (two seeds of the same recipe: `compare9.log`, fe_s141_ft 0.9559 vs fe_s142_ft 0.9546 report score). |
 
@@ -125,12 +130,14 @@ python scripts/make_split_all.py                      # -> runs/comp2/split_all.
 ## 7. TA Submission Kit
 
 ```bash
-python submission/build_zips.py      # -> dist/exact_d4.zip, dist/exact.zip, dist/generalist.zip
+python submission/build_zips.py      # -> dist/ensemble_d4.zip, dist/exact_d4.zip, dist/exact.zip, dist/generalist.zip
 ```
 
 Each zip follows the course kit:
 - `uv sync --locked`, then `bash setup.sh`, then `uv run python inference.py --data_dir ... --output ...`.
 - `setup.sh` only downloads the network weights from this repository and checks their SHA-256
   (`submission/methods/*.json`).
-- `method.json` `"views": "canon8"` (exact_d4) or `"single"`.
+- `method.json` `"views": "canon8"` (ensemble_d4, exact_d4) or `"single"`; `"networks"` lists several networks
+  (ensemble_d4), whose posteriors are averaged. A weight file over 100 MB has a list of part URLs; `setup.sh` joins
+  the parts and checks the SHA-256 of the joined file.
 - `WAFER_LOCAL_ASSETS=<folder with the .pt files>` skips the weight download.

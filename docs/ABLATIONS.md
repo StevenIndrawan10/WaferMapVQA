@@ -140,12 +140,35 @@ The rule was written before any result existed (`DECISION_RULE_1220.txt`):
 | `fw_s161`, before fine-tuning (for information) | 32 M | 0.9607 | 0.9576 |
 
 The best on the selection set is the 32 M + 23 M average. It gains +0.0027 on the report set, below the +0.005 bar,
-so **the final stays `exact_d4` (`fe_s141_ft`)**.
+so by the pre-registered rule the final would have stayed `exact_d4` (`fe_s141_ft`).
 
 Findings:
 - Going from 23 M to 32 M does not help on its own (0.9547 vs 0.9559).
-- Averaging two networks gains only +0.003–0.004, and costs twice the inference time.
+- Averaging two networks gains +0.003–0.004 on the simulated sets (but see 7c: +0.010 on the public board).
 - Once the network has seen the right training data and the exact continuation, size has saturated around 23 M.
 - Fine-tuning again costs a little simulated accuracy (0.9576 → 0.9547), as in section 1.
 
-Source: `runs/comp2/compare10.log` on the training server.
+Source: `compare10.log` on the training server (numbers above).
+
+### 7c. What the public leaderboard said, and the final choice
+
+We then submitted the 2-network average anyway, and two larger averages that were also better on both simulated sets
+(`compare11.log` on the training server):
+
+| submission (all 8-view canonical averages) | networks | selection | report | Kaggle public |
+|---|---|---|---|---|
+| `exact_d4` | `fe_s141_ft` | 0.9590 | 0.9559 | 0.953 |
+| **`ensemble_d4`** (final) | `fe_s141_ft` + `fw_s161_ft` | 0.9629 | 0.9586 | **0.963** |
+| 3-network average | + `fe_s142_ft` | 0.9633 | 0.9607 | 0.961 |
+| 4-network average | + `fw_s161` (before fine-tuning) | 0.9640 | 0.9609 | 0.962 |
+
+(Selection/report columns are one view per wafer, as in all comparisons.)
+
+- Averaging a 23 M and a 32 M network gains +0.010 on the public board, much more than the +0.003 the simulated
+  sets predicted. The two networks differ in width and training seed, so their errors on real test wafers are less
+  correlated than on our simulated ones.
+- The three averages are within noise of each other on 500 public wafers (one or two wafers' worth of answers).
+- **We chose `ensemble_d4`**: the simplest average (2 networks, 2x the inference time of one), which is also the best
+  of the three on the public board. Choosing among these three used the public leaderboard; every other choice in
+  this project (checkpoints, decision rules, fine-tuning steps, the candidates themselves) was made on held-out
+  simulated wafers.

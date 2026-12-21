@@ -1,0 +1,19 @@
+{
+ "networks": [
+  {
+   "weights": "fe_s141_ft.pt",
+   "weights_sha256": "6d6b412e333de22aa78f22de2c3d8918d2c65697bb5394c59f6ec183eb71fdb4",
+   "weights_url": "https://github.com/StevenIndrawan10/WaferMapVQA/raw/main/runs/comp2/fe_s141_ft/best.pt"
+  },
+  {
+   "weights": "fw_s161_ft.pt",
+   "weights_sha256": "d08ef5fcd7f6de7506d27fe2060d86b8faec9035f757338360b16caf6271522b",
+   "weights_url": [
+    "https://github.com/StevenIndrawan10/WaferMapVQA/raw/main/runs/comp2/fw_s161_ft/best.pt.part0",
+    "https://github.com/StevenIndrawan10/WaferMapVQA/raw/main/runs/comp2/fw_s161_ft/best.pt.part1"
+   ]
+  }
+ ],
+ "views": "canon8",
+ "priors": "priors.json"
+}

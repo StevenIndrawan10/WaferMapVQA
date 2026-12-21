@@ -7,7 +7,8 @@ its 40x40 die grid, the network outputs one posterior over the 44 admissible def
 and share heads), and each question's letter is chosen by a balanced-accuracy rule from that posterior.
 Nothing is looked up: no test image is compared, hashed or matched against WM-811K or any other data.
 
-method.json "views":
+method.json "networks" (or a single "weights"): one network, or several whose posteriors are averaged (an ensemble of
+independently trained networks). method.json "views":
   "canon8": the network sees the 8 rotations/flips of each wafer in a canonical order and averages its posteriors,
             so rotating or flipping a test image changes no answer (bit-identical output).
   "single": one forward pass per wafer.
@@ -54,12 +55,20 @@ def main():
     with open(os.path.join(HERE, cfg["priors"])) as f:
         priors = {k: np.asarray(v) for k, v in json.load(f).items()}
     priors["sheet"] = sheet
-    print(f"[data] {len(test)} test wafers; network {cfg['weights']}; views {views}", flush=True)
+    nets = [n["weights"] for n in cfg.get("networks", [cfg])]
+    print(f"[data] {len(test)} test wafers; network(s) {', '.join(nets)}; views {views}", flush=True)
 
-    model, ck = E.load(os.path.join(HERE, "assets", cfg["weights"]))
-    npar = sum(p.numel() for p in model.parameters()) / 1e6
-    P = E.posterior([model], [w.grid for w in test], bs=16, views=views)   # 2 wafers x 8 views per batch: < 1 GB GPU (larger batches make cuDNN in torch 2.7 reserve up to 8 GB of workspace)
-    print(f"[network] {npar:.2f} M parameters, step {ck.get('step')}, posterior done", flush=True)
+    models = []
+    for n in nets:
+        model, ck = E.load(os.path.join(HERE, "assets", n))
+        models.append(model)
+        print(f"[network] {n}: {sum(p.numel() for p in model.parameters()) / 1e6:.2f} M parameters, "
+              f"step {ck.get('step')}", flush=True)
+    # mean posterior of the networks. canon8: 1 wafer x 8 views per batch, about 1 GB GPU (larger batches make cuDNN
+    # in torch 2.7 pick convolution algorithms with a large workspace: 10 GB for the 32 M network at 2 wafers x 8
+    # views). single: 16 wafers per batch, the batch size the submitted files were made with (mixed precision).
+    P = E.posterior(models, [w.grid for w in test], bs=8 if views == "canon8" else 16, views=views)
+    print(f"[network] posterior done ({len(models)} network(s))", flush=True)
 
     out = []
     for i, w in enumerate(test):
