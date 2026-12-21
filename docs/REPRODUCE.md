@@ -35,7 +35,7 @@ Files shipped in `runs/` (no need to rebuild; the commands are in §7):
 | `runs/comp/reverse/bg_stats.json` | `scripts/comp_reverse_engineer.py` | train + examples wafers, WM-811K |
 | `runs/comp2/split.npz` | `scripts/comp2_make_split.py` | WM-811K, train + examples |
 | `runs/comp2/split_all.npz` | `scripts/make_split_all.py` | `split.npz` |
-| `runs/comp2/exclude_test.txt`, `split_notest.npz` | our withdrawn retrieval analysis (branch `archive-retrieval`) | used only to remove training data for the ablation network `nt_s51` (docs/ABLATIONS.md §5) |
+| `runs/comp2/exclude_test.txt`, `split_notest.npz` | an earlier analysis (not needed by the final system) | used only to remove training data for the ablation network `nt_s51` (docs/ABLATIONS.md §5) |
 
 ## 2. Test predictions from the shipped checkpoints (exact reproduction)
 

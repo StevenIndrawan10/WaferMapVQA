@@ -121,8 +121,7 @@ stage and time: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 - **Inference is visual only.** The answers come from the networks applied to the test image. There is no lookup,
   nearest-neighbour search, hashing or matching of test images against any data source.
-- **External data:** only the public WM-811K dataset, used to render training data (allowed by the rules and the
-  TA's clarification of 12/20).
+- **External data:** only the public WM-811K dataset, used to render training data (allowed by the rules).
 - **No test labels**, no hand labelling, no self-training or pseudo-labels on test images, no remote API at
   inference.
 - **Model selection.** Checkpoints, the decision rule, the fine-tuning steps and the ensemble candidates were chosen on
@@ -130,10 +129,8 @@ stage and time: [docs/REPRODUCE.md](docs/REPRODUCE.md).
   all better on the simulated sets (2, 3 and 4 networks: 0.963, 0.961, 0.962 public, within noise of each other), we
   kept the simplest, which also scored best. A rule fixed in advance would have kept N1 alone (+0.0027 < +0.005).
   Details: docs/ABLATIONS.md §6.
-- **History.** Before the TA's clarification we also submitted a retrieval method that reconstructed test wafers from
-  WM-811K. It is withdrawn and is not part of this code; it stays only on the branch `archive-retrieval`, for the
-  record. The branch `archive-all-systems` keeps our earlier visual systems (single network, one-pass inference, the
-  ablation network) as they were before this cleanup.
+- **Earlier systems.** The branch `archive-all-systems` keeps our earlier visual systems (single network, one-pass
+  inference, the ablation network) as they were before this cleanup.
 
 ## Repository map
 

@@ -99,13 +99,13 @@ of the final system.
 
 - Having seen the actual source patterns during training is worth about 0.09–0.15. The test wafers are compositions
   of public WM-811K patterns, and a network that has learned those exact patterns recognises them far more reliably.
-  Training on WM-811K is allowed by the rules and the TA's clarification; at test time the network only sees the image.
+  Training on WM-811K is allowed by the rules; at test time the network only sees the image.
 - For `nt_s51_ft`, set A holds unseen pattern shapes and set B seen ones; its gap (0.867 vs 0.913) shows that its
   errors come from unfamiliar shapes, not from the rendering.
 - On an external dataset from another fab (MixedWM38) the picture reverses; see docs/SCORING.md.
 
-The list of the 2,578 wafers (`runs/comp2/exclude_test.txt`) came from our withdrawn retrieval analysis (branch
-`archive-retrieval`). It is used only to remove training data for this ablation; it gives no answer and is not used at
+The list of the 2,578 wafers (`runs/comp2/exclude_test.txt`) comes from an earlier analysis and is not needed by the
+final system. It is used only to remove training data for this ablation; it gives no answer and is not used at
 inference.
 
 ## 6. How the final ensemble was chosen

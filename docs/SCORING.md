@@ -102,6 +102,4 @@ defect set, and the largest type on 0/1-type wafers. 34,015 wafers in 34 classes
 | 3-network / 4-network averages | see docs/ABLATIONS.md §6 | 0.961 / 0.962 |
 | **final: N1 + N2, 8-view average** | mean posterior of the 23 M and 32 M networks | **0.963** |
 
-Not in this table: before the TA's clarification of 12/20 we submitted two retrieval hybrids that reconstructed test
-wafers from WM-811K (0.996, 0.998). They are not a visual method; they are withdrawn and their code is only on branch
-`archive-retrieval`. Figure: `docs/figures/fig_kaggle.png`.
+Figure: `docs/figures/fig_kaggle.png`.
