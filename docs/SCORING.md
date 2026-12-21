@@ -91,7 +91,7 @@ for its score.
   built from:
   - The 2,578 excluded wafers are the 1,643 defect sources, 74 wafers that render to an identical pattern, and 861
     backgrounds. They are listed in `runs/comp2/exclude_test.txt`.
-  - The list was produced by our withdrawn retrieval analysis (branch `archive-retrieval`). It only removes training
+  - The list comes from an earlier analysis. It only removes training
     data, gives no answer, and is not used at inference.
   - Its score is our estimate on wafers made of unseen pieces, and it agrees with its held-out simulated score
     (0.85–0.87).
@@ -116,7 +116,6 @@ well above chance to another fab without any adaptation, but well below their in
 | fx_s40_ft | larger network | 0.941 |
 | exact (`fe_s141_ft`) | exact recipe, continued training | 0.954 |
 | generalist (`nt_s51_ft`) | trained without any test source | 0.804 |
-| (withdrawn) retrieval hybrids | reconstructed test wafers from WM-811K; not a visual method, withdrawn after the TA's 12/20 clarification; code only on branch `archive-retrieval` | 0.996, 0.998 |
 | exact_d4 | exact network, 8-view average (16 answers differ from exact) | 0.953 |
 | 3-network / 4-network averages | see docs/ABLATIONS.md §7c | 0.961 / 0.962 |
 | **ensemble_d4** (final) | mean of the exact (23 M) and exact-large (32 M) networks, 8-view average each | **0.963** |

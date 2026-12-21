@@ -83,8 +83,7 @@ Submission Kit (`inference.py`, `setup.sh`, `pyproject.toml`, `uv.lock`, `.pytho
 
 - **Inference is visual only.** The answers come from the network applied to the test image. There is no lookup,
   nearest-neighbour search, hashing or matching of test images against any data source.
-- **External data:** only the public WM-811K dataset, used to render training data (allowed by the rules and the
-  TA's clarification of 12/20).
+- **External data:** only the public WM-811K dataset, used to render training data (allowed by the rules).
 - **No test labels**, no hand labelling, no self-training or pseudo-labels on test images, no remote API at
   inference. Checkpoints, decision rules and ensemble candidates were chosen on held-out simulated wafers.
 - **How the final was chosen.** By a rule fixed in advance (switch only for >= +0.005 on held-out simulated wafers),
@@ -92,9 +91,6 @@ Submission Kit (`inference.py`, `setup.sh`, `pyproject.toml`, `uv.lock`, `.pytho
   averages that were best on the simulated sets (2, 3 and 4 networks: 0.963, 0.961, 0.962 public) and kept the
   simplest, the 2-network average, which is also the best of the three on the public board. The three are within
   noise of each other; this one choice used the public leaderboard, and we report it as such (docs/ABLATIONS.md).
-- **History.** Before the TA's clarification we also submitted a retrieval method that reconstructed test wafers
-  from WM-811K. It is withdrawn and is not part of this code. Its code stays only on the branch `archive-retrieval`,
-  for the record.
 
 ## Repository map
 

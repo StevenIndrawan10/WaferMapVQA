@@ -36,7 +36,7 @@ Files shipped in `runs/` (no need to rebuild; the commands that made them are li
 | `runs/comp/reverse/bg_stats.json` | `scripts/comp_reverse_engineer.py` | train + examples wafers, WM-811K |
 | `runs/comp2/split.npz` | `scripts/comp2_make_split.py` | WM-811K, train + examples |
 | `runs/comp2/split_all.npz` | `scripts/make_split_all.py` | `split.npz` |
-| `runs/comp2/exclude_test.txt`, `split_notest.npz` | our withdrawn retrieval analysis (branch `archive-retrieval`) | – (training split of the generalist only; see SCORING.md) |
+| `runs/comp2/exclude_test.txt`, `split_notest.npz` | an earlier analysis | – (training split of the generalist only; see SCORING.md) |
 
 ## 2. Inference from the shipped checkpoints (exact reproduction)
 

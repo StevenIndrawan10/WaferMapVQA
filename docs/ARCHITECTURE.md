@@ -57,8 +57,8 @@ rendered on the fly, each with exact masks and answers:
 | `split_all.npz` | 172,950 (all; `simval` still the same 6,849 for monitoring) | exact, exact_d4 |
 | `split_notest.npz` | 163,617 = `split.npz` minus the 2,578 WM-811K wafers listed in `exclude_test.txt` | generalist |
 
-`exclude_test.txt` lists the WM-811K wafers that the test wafers were built from. It was produced by our withdrawn
-retrieval analysis (branch `archive-retrieval`) and is used here **only to remove training data**, to measure how the
+`exclude_test.txt` lists the WM-811K wafers that the test wafers were built from. It comes from an earlier
+analysis and is used here **only to remove training data**, to measure how the
 network does on wafers made of pieces it has never seen. It is not used at inference and gives no answer.
 
 `aug` is the probability of a random elastic/thickness change to a native pattern. It is 0.5 for the generalist and

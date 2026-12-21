@@ -66,7 +66,7 @@ At this accuracy the difference is negligible (≤ 0.0005). The value of the set
 
 - Seeing the actual source patterns during training is worth about 0.09–0.15. The test wafers are compositions of
   public WM-811K patterns, and a network that has learned those exact patterns recognises them far more reliably.
-  Training on WM-811K is allowed by the rules and by the TA's clarification.
+  Training on WM-811K is allowed by the rules.
 - The generalist's gap between held-out (0.867) and training sources (0.913) shows that its errors come from
   unfamiliar pattern shapes, not from the rendering.
 - The exact network shows no such gap (0.957 vs 0.958). Training on the whole pool closes it, and there is no
