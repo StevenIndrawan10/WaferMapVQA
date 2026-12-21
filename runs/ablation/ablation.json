@@ -791,5 +791,441 @@
     }
    }
   }
+ },
+ "fw_s161_ft|single": {
+  "desc": "network 2 (fields 48, 32 M), full recipe",
+  "held-out sources": {
+   "Q1": 0.9776365380415633,
+   "Q2": 0.9826249298054126,
+   "Q3": 0.9284998955996734,
+   "Q4": 0.9192392386927671,
+   "Q5": 0.9678375652102704,
+   "set_acc": 0.945068359375,
+   "score": 0.9534399155053463,
+   "score_argmax_rule": 0.9530380283981962,
+   "score_independent_q2": 0.9534607427416991,
+   "type_errors": {
+    "Center": {
+     "missed": 12,
+     "false": 21,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 1,
+     "false": 0,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 52,
+     "false": 44,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 37,
+     "false": 28,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 42,
+     "false": 25,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 143
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 49,
+     "false": 26,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.9756217377630911,
+   "Q2": 0.9793791491886923,
+   "Q3": 0.9313891933512525,
+   "Q4": 0.9208268017774052,
+   "Q5": 0.9755728336795119,
+   "set_acc": 0.94677734375,
+   "score": 0.9539650035346012,
+   "score_argmax_rule": 0.9494504996583514,
+   "score_independent_q2": 0.9539025659721636,
+   "type_errors": {
+    "Center": {
+     "missed": 20,
+     "false": 17,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 1,
+     "false": 0,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 47,
+     "false": 35,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 24,
+     "false": 11,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 49,
+     "false": 41,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 0,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 38,
+     "false": 22,
+     "present": 1097
+    }
+   }
+  }
+ },
+ "fw_s161_ft|canon8": {
+  "desc": "network 2 (fields 48, 32 M), full recipe",
+  "held-out sources": {
+   "Q1": 0.9772219307885807,
+   "Q2": 0.9829030165684827,
+   "Q3": 0.9286905897262941,
+   "Q4": 0.9207713096240286,
+   "Q5": 0.9681072523731614,
+   "set_acc": 0.945068359375,
+   "score": 0.9538249426492387,
+   "score_argmax_rule": 0.9531994303639605,
+   "score_independent_q2": 0.9538039302818963,
+   "type_errors": {
+    "Center": {
+     "missed": 12,
+     "false": 22,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 1,
+     "false": 0,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 50,
+     "false": 43,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 37,
+     "false": 27,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 38,
+     "false": 26,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 143
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 51,
+     "false": 25,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.9749975756181821,
+   "Q2": 0.9791074100582575,
+   "Q3": 0.9299617297104289,
+   "Q4": 0.9219209620734767,
+   "Q5": 0.9751156020502317,
+   "set_acc": 0.947265625,
+   "score": 0.9536440723364632,
+   "score_argmax_rule": 0.950050838248547,
+   "score_independent_q2": 0.9535823134431826,
+   "type_errors": {
+    "Center": {
+     "missed": 19,
+     "false": 16,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 1,
+     "false": 0,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 46,
+     "false": 36,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 24,
+     "false": 11,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 48,
+     "false": 40,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 0,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 38,
+     "false": 24,
+     "present": 1097
+    }
+   }
+  }
+ },
+ "fe_s141_ft+fw_s161_ft|single": {
+  "desc": "final: mean of network 1 and network 2",
+  "held-out sources": {
+   "Q1": 0.9803971765327051,
+   "Q2": 0.9849939064619369,
+   "Q3": 0.9400153108690438,
+   "Q4": 0.9234219049619736,
+   "Q5": 0.9733678809927488,
+   "set_acc": 0.953125,
+   "score": 0.9586762389142633,
+   "score_argmax_rule": 0.9576300063101717,
+   "score_independent_q2": 0.9584876830011498,
+   "type_errors": {
+    "Center": {
+     "missed": 12,
+     "false": 21,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 3,
+     "false": 0,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 48,
+     "false": 42,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 31,
+     "false": 22,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 32,
+     "false": 15,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 143
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 35,
+     "false": 18,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.9792348880982332,
+   "Q2": 0.9848084264126842,
+   "Q3": 0.9436999203603499,
+   "Q4": 0.9311914527569548,
+   "Q5": 0.9786683862881402,
+   "set_acc": 0.958251953125,
+   "score": 0.9614550095780631,
+   "score_argmax_rule": 0.9559621216857039,
+   "score_independent_q2": 0.9614353567910912,
+   "type_errors": {
+    "Center": {
+     "missed": 14,
+     "false": 18,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 1,
+     "false": 0,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 37,
+     "false": 28,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 22,
+     "false": 6,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 37,
+     "false": 29,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 0,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 31,
+     "false": 15,
+     "present": 1097
+    }
+   }
+  }
+ },
+ "fe_s141_ft+fw_s161_ft|canon8": {
+  "desc": "final: mean of network 1 and network 2",
+  "held-out sources": {
+   "Q1": 0.9802438022995762,
+   "Q2": 0.9849847374685149,
+   "Q3": 0.9407566839209905,
+   "Q4": 0.9238132344822282,
+   "Q5": 0.9730666246811297,
+   "set_acc": 0.95263671875,
+   "score": 0.9588693427372185,
+   "score_argmax_rule": 0.9583083476962503,
+   "score_independent_q2": 0.9587436387951428,
+   "type_errors": {
+    "Center": {
+     "missed": 12,
+     "false": 20,
+     "present": 1365
+    },
+    "Donut": {
+     "missed": 3,
+     "false": 0,
+     "present": 1351
+    },
+    "Edge-Loc": {
+     "missed": 49,
+     "false": 41,
+     "present": 1131
+    },
+    "Edge-Ring": {
+     "missed": 30,
+     "false": 21,
+     "present": 1146
+    },
+    "Loc": {
+     "missed": 33,
+     "false": 17,
+     "present": 1425
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 143
+    },
+    "Random": {
+     "missed": 0,
+     "false": 1,
+     "present": 130
+    },
+    "Scratch": {
+     "missed": 36,
+     "false": 17,
+     "present": 1212
+    }
+   }
+  },
+  "training sources": {
+   "Q1": 0.9801667425508346,
+   "Q2": 0.9848166271671536,
+   "Q3": 0.9443091635992387,
+   "Q4": 0.9326062233225101,
+   "Q5": 0.9792330098976421,
+   "set_acc": 0.957763671875,
+   "score": 0.9621799910451804,
+   "score_argmax_rule": 0.9558253575435561,
+   "score_independent_q2": 0.9621175534827429,
+   "type_errors": {
+    "Center": {
+     "missed": 14,
+     "false": 19,
+     "present": 1315
+    },
+    "Donut": {
+     "missed": 1,
+     "false": 0,
+     "present": 1397
+    },
+    "Edge-Loc": {
+     "missed": 38,
+     "false": 29,
+     "present": 1237
+    },
+    "Edge-Ring": {
+     "missed": 22,
+     "false": 7,
+     "present": 1163
+    },
+    "Loc": {
+     "missed": 38,
+     "false": 28,
+     "present": 1383
+    },
+    "Near-full": {
+     "missed": 0,
+     "false": 0,
+     "present": 160
+    },
+    "Random": {
+     "missed": 0,
+     "false": 0,
+     "present": 139
+    },
+    "Scratch": {
+     "missed": 30,
+     "false": 15,
+     "present": 1097
+    }
+   }
+  }
  }
 }

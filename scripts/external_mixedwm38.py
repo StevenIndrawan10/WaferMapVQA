@@ -2,9 +2,9 @@
 fab (partly GAN-balanced), never used for training or model selection.
 
 python scripts/external_mixedwm38.py convert   # 52x52 maps -> 40x40 grids (same resize40 as WM-811K) + labels
-python scripts/external_mixedwm38.py net --config CFG --tags fe_s141_ft --priors runs/comp2/out_exact/eval.json \
-       --out runs/ext/mixed_net_fe.npz                                                            # network posteriors
-python scripts/external_mixedwm38.py score --net runs/ext/mixed_net_fe.npz
+python scripts/external_mixedwm38.py net --config configs/comp2_5090.yaml --tags fe_s141_ft fw_s161_ft --priors runs/comp2/out_ensemble_d4/eval.json \
+       --out runs/ext/mixed_fe_s141_ft+fw_s161_ft.npz                                                            # network posteriors
+python scripts/external_mixedwm38.py score --net runs/ext/mixed_fe_s141_ft+fw_s161_ft.npz
 
 Only questions whose answer follows from MixedWM38's image-level labels are scored: Q1 (number of pattern types),
 Q2 (competition-style: three listed types, which one is present / none), the exact defect set, and the largest pattern

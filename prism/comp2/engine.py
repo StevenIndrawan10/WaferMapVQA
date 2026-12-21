@@ -96,7 +96,9 @@ def posterior(models, grids, bs=256, views=None) -> Dict[str, np.ndarray]:
     for m in models:
         m.eval()
         parts = []
-        step = max(1, bs // 8) if views == "canon8" else bs
+        # canon8: one wafer (8 views) per batch. Larger batches make cuDNN (torch 2.7) pick convolution algorithms
+        # with a large workspace (10 GB for the 32 M network at 2 wafers); the answers do not depend on it.
+        step = 1 if views == "canon8" else bs
         for s in range(0, len(grids), step):
             g = torch.from_numpy(grids[s:s + step].astype(np.int64)).to(dev)
             if views == "canon8":

@@ -1,7 +1,0 @@
-{
- "weights": "nt_s51_ft.pt",
- "weights_sha256": "1d6c35b6caa89593fc6ad4275bc390654040195f65063fb4750b6ce1f383db15",
- "weights_url": "https://github.com/StevenIndrawan10/WaferMapVQA/raw/main/runs/comp2/nt_s51_ft/best.pt",
- "views": "single",
- "priors": "priors.json"
-}

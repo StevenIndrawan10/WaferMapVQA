@@ -1,174 +1,196 @@
-# Ablations
+# Ablations of the final system
 
-All numbers come from evaluating the shipped checkpoints: no retraining, no test images, no leaderboard. Script:
-`scripts/ablate.py`; raw results: `runs/ablation/ablation.json`.
+The final system averages two SetProgramNets over the 8 canonical views of each wafer: **N1** = `fe_s141_ft`
+(23.25 M parameters) and **N2** = `fw_s161_ft` (32.10 M). See docs/ARCHITECTURE.md.
 
-**Evaluation sets**
-- **Held-out sources**: 4,096 wafers rendered by our inverse generator from WM-811K wafers that no network trained on
-  (seed 777).
-- **Training sources**: 4,096 new wafers rendered from WM-811K training wafers (seed 4242). The test set was built this
-  way, from pieces in the public pool.
-- **520 real**: the answered competition wafers (`train.csv` + `examples.csv`). Only meaningful for networks that
-  were not fine-tuned on them.
+All numbers below come from evaluating shipped checkpoints: no retraining, no test images, no leaderboard (except
+the Kaggle column, which only reports submissions we made). Script: `scripts/ablate.py`; raw results:
+`runs/ablation/ablation.json`; figure: `docs/figures/fig_ablation.png`.
+
+**Evaluation sets** (`scripts/ablate.py`)
+- **Set A**: 4,096 wafers rendered by our inverse generator (seed 777) from the 6,849 WM-811K wafers of the `simval`
+  part of `split.npz`.
+- **Set B**: 4,096 wafers rendered (seed 4242) from the training part of `split.npz`. The test was built like this,
+  from pieces of the public pool.
+- **520 real**: the answered competition wafers (`train.csv` + `examples.csv`). Only meaningful for networks that were
+  not fine-tuned on them.
+
+N1 and N2 were trained on all of WM-811K (`split_all.npz`), so for them both A and B are built from wafers they have
+seen, rendered into new compositions. Only the ablation network `nt_s51` (§5) never saw the set-A sources.
 
 The score is the competition metric: (mean balanced accuracy Q1–Q4 + 0.1·Q5) / 1.1.
 
-## 1. Training pipeline, stage by stage
+## 1. Components of the final system
 
-| stage | network | held-out sources | training sources | 520 real | Kaggle public |
-|---|---|---|---|---|---|
-| base: 150k steps, all WM-811K, augmentation 0.5 | `fz_s41` | 0.9480 | 0.9489 | 0.9654 | – |
-| + exact continuation: 25k steps, no augmentation, checkpoint chosen on training-source wafers | `fe_s141` | **0.9594** | **0.9607** | **0.9695** | – |
-| + answer fine-tuning on the 520 real wafers | `fe_s141_ft` | 0.9565 | 0.9584 | (training data) | 0.954 |
-| + 8-view canonical average (final) | `fe_s141_ft`, canon8 | 0.9569 | 0.9582 | (training data) | 0.953 |
-
-- The exact continuation is the largest single gain (+0.011 simulated, +0.004 on real wafers). Rendering patterns
-  exactly as the host does, without augmentation, matches the test distribution better.
-- Answer fine-tuning costs 0.002–0.003 on simulated wafers. In exchange it adapts the network to the real wafers. Its
-  step count was chosen by 4-fold cross-validation on the 520 wafers (+0.0037 in that CV).
-- The 8-view average changes the score by at most ±0.0004 but makes the answers exactly rotation/flip invariant
-  (section 5).
-
-## 2. Decision rule: balanced-accuracy optimal vs plain argmax
-
-The metric is balanced accuracy, so we choose argmax P(y|x)/P(y) instead of argmax P(y|x).
-
-| network | rule | held-out sources | training sources |
+| system | set A | set B | Kaggle public |
 |---|---|---|---|
-| exact `fe_s141_ft` (canon8) | BA-optimal (ours) | **0.9569** | **0.9582** |
+| N1, one view | 0.9565 | 0.9584 | 0.954 |
+| N1, 8-view average | 0.9569 | 0.9582 | 0.953 |
+| N2, one view | 0.9534 | 0.9540 | – |
+| N2, 8-view average | 0.9538 | 0.9536 | – |
+| N1 + N2, one view | 0.9587 | 0.9615 | – |
+| **N1 + N2, 8-view average (final)** | **0.9589** | **0.9622** | **0.963** |
+
+- Averaging the two networks is the largest gain at inference: +0.002 / +0.004 over N1 on the simulated sets, +0.010
+  on the public board (§6).
+- N2 alone is slightly weaker than N1 on simulated wafers, yet the pair beats either network: their errors differ.
+- The 8-view average changes the score by at most ±0.0007. It is there for exact rotation/flip invariance (§7), not
+  for accuracy.
+
+## 2. Training pipeline, stage by stage (N1)
+
+| stage | network | set A | set B | 520 real |
+|---|---|---|---|---|
+| A: 150k steps, all WM-811K, augmentation 0.5 | `fz_s41` | 0.9480 | 0.9489 | 0.9654 |
+| B: + exact continuation, 25k steps, no augmentation, checkpoint chosen on seen-source wafers | `fe_s141` | **0.9594** | **0.9607** | **0.9695** |
+| C: + answer fine-tuning on the 520 real wafers, 4,000 steps | `fe_s141_ft` (N1) | 0.9565 | 0.9584 | (training data) |
+
+N2 follows the same stages (`runs/comp2/<tag>/val_log.csv`, best rows of the monitoring set): `fw_s61` 0.9455 →
+`fw_s161` 0.9564 → `fw_s161_ft`. Its comparison with N1 is in §6. Training curves: `docs/figures/fig_training.png`.
+
+- **The exact continuation is the largest training gain**: +0.011 simulated, +0.004 on the real wafers. Rendering
+  patterns exactly as the host does, without augmentation, matches the test distribution better.
+- **Answer fine-tuning** costs 0.002–0.003 on simulated wafers, as it adapts the network to the real wafers. Its step
+  count was chosen once by 4-fold cross-validation on the 520 wafers (`runs/comp2/sp_s0/ft_cv.json`): real-wafer CV
+  score 0.8621 without fine-tuning, 0.8604 / 0.8611 / 0.8633 / **0.8658** after 500 / 1,000 / 2,000 / **4,000**
+  steps (+0.0037). The same 4,000 steps were used for both networks.
+
+## 3. Decision rule: balanced-accuracy optimal vs plain argmax
+
+The metric is balanced accuracy, so every answer is argmax P(y|x)/P(y) instead of argmax P(y|x).
+
+| system | rule | set A | set B |
+|---|---|---|---|
+| final (N1 + N2, 8 views) | BA-optimal (ours) | **0.9589** | **0.9622** |
+| | plain argmax | 0.9583 | 0.9558 |
+| N1, 8 views | BA-optimal (ours) | **0.9569** | **0.9582** |
 | | plain argmax | 0.9542 | 0.9542 |
-| generalist `nt_s51_ft` | BA-optimal (ours) | **0.8666** | **0.9128** |
+| `nt_s51_ft` (§5), 8 views | BA-optimal (ours) | **0.8666** | **0.9128** |
 | | plain argmax | 0.8560 | 0.9064 |
 
-The rule gains +0.003 to +0.004 for the strong network and +0.006 to +0.011 for the weaker one: the less certain
-the network, the more the prior correction matters. It is free, since it needs no training.
+The rule gains up to +0.006 for the final system and up to +0.011 for the weaker network: the less certain the
+network, the more the prior correction matters. It needs no training.
 
-## 3. Q2 from the exact set posterior vs independent per-type probabilities
+## 4. Q2 from the exact set posterior vs independent per-type probabilities
 
-Q2 ("which of these three types is present") is answered by summing the posterior over the 44 admissible defect
-sets. The ablation uses each type's own marginal probability, treated as independent.
+Q2 ("which of these three types is present") is answered by summing the posterior over the 44 admissible defect sets.
+The ablation uses each type's own marginal probability instead, treated as independent.
 
-| network | set posterior (ours) | independent marginals |
+| system | set posterior (ours) | independent marginals |
 |---|---|---|
-| exact, held-out / training sources | 0.9569 / 0.9582 | 0.9569 / 0.9583 |
-| generalist, held-out / training sources | 0.8666 / 0.9128 | 0.8661 / 0.9127 |
+| final, set A / set B | 0.9589 / 0.9622 | 0.9587 / 0.9621 |
+| `nt_s51_ft`, set A / set B | 0.8666 / 0.9128 | 0.8661 / 0.9127 |
 
-At this accuracy the difference is negligible (≤ 0.0005). The value of the set program lies elsewhere:
-- all five answers come from one joint distribution, so they never contradict each other;
-- it encodes the generator's constraints (at most 3 types; Near-full and Random always alone).
+The score difference is negligible (≤ 0.0005). The value of the set program is elsewhere:
+- all five answers are marginals of one joint distribution, so they never contradict each other;
+- it encodes the generator's constraints (at most 3 types; Near-full and Random always alone);
+- it lets answer fine-tuning learn from the 520 wafers, which have answers but no masks.
 
-## 4. Training data: does the network need to have seen the test's pieces?
+## 5. Training data: does the network need to have seen the test's pieces?
 
-| network | trained on | held-out sources | training sources | 520 real (before fine-tuning) | Kaggle public |
+`nt_s51_ft` is N1's architecture and recipe, trained on WM-811K **minus the 2,578 wafers the test was built from**
+(`split_notest.npz`; built by `pipelines/ablation/train_no_test_sources.sh`). It is an ablation only and is not part
+of the final system.
+
+| network | trained on | set A | set B | 520 real (before fine-tuning) | Kaggle public |
 |---|---|---|---|---|---|
-| exact `fe_s141_ft` | all 172,950 labelled WM-811K | 0.957 | 0.958 | 0.969 (`fe_s141`) | **0.954** |
-| generalist `nt_s51_ft` | WM-811K minus the 2,578 wafers the test was built from | 0.867 | 0.913 | 0.867 (`nt_s51`) | 0.804 |
+| N1 `fe_s141_ft` | all 172,950 labelled WM-811K | 0.957 | 0.958 | 0.969 (`fe_s141`) | **0.954** |
+| `nt_s51_ft` | WM-811K minus the test's 2,578 source wafers | 0.867 | 0.913 | 0.867 (`nt_s51`) | 0.804 |
 
-- Seeing the actual source patterns during training is worth about 0.09–0.15. The test wafers are compositions of
-  public WM-811K patterns, and a network that has learned those exact patterns recognises them far more reliably.
-  Training on WM-811K is allowed by the rules and by the TA's clarification.
-- The generalist's gap between held-out (0.867) and training sources (0.913) shows that its errors come from
-  unfamiliar pattern shapes, not from the rendering.
-- The exact network shows no such gap (0.957 vs 0.958). Training on the whole pool closes it, and there is no
-  memorisation penalty on held-out shapes.
+- Having seen the actual source patterns during training is worth about 0.09–0.15. The test wafers are compositions
+  of public WM-811K patterns, and a network that has learned those exact patterns recognises them far more reliably.
+  Training on WM-811K is allowed by the rules and the TA's clarification; at test time the network only sees the image.
+- For `nt_s51_ft`, set A holds unseen pattern shapes and set B seen ones; its gap (0.867 vs 0.913) shows that its
+  errors come from unfamiliar shapes, not from the rendering.
+- On an external dataset from another fab (MixedWM38) the picture reverses; see docs/SCORING.md.
 
-## 5. Rotation and flip robustness
+The list of the 2,578 wafers (`runs/comp2/exclude_test.txt`) came from our withdrawn retrieval analysis (branch
+`archive-retrieval`). It is used only to remove training data for this ablation; it gives no answer and is not used at
+inference.
 
-Answers changed (out of 5,000) when every test image is rotated or flipped:
+## 6. How the final ensemble was chosen
 
-| inference | rot 90 | rot 180 | rot 270 | flip H | flip V | transpose | anti-transpose |
-|---|---|---|---|---|---|---|---|
-| single pass, fp16 | 26 | 29 | 28 | 29 | 26 | 28 | 27 |
-| single pass, fp32 | 24 | 30 | 30 | 31 | 25 | 28 | 27 |
-| **8-view canonical average (final)** | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
+**Model size.** Kaggle public scores with the same data and recipe family: 8 M parameters 0.924, 16 M 0.941, 23 M
+(N1) 0.954.
 
-**Why.** The p4m network is exactly equivariant at initialisation. Training makes the per-channel GroupNorm scale and
-shift differ between the 8 group copies (9–16 % of |w| on average), so a trained network is only approximately
-invariant. Numerical precision is not the cause: fp32 changes as many answers as fp16.
+**A pre-registered rule for going bigger.** N2 (32 M) was trained with N1's recipe, wider (fields 48), with 100k
+instead of 150k base steps. Its answer fine-tuning ran out of memory on a 32 GB GPU, so it backpropagates the
+simulated and real halves of each batch one after the other (`ft_split_backward`); the gradient is the same.
 
-## 6. Where the remaining errors are
-
-On held-out-source wafers, `fe_s141_ft` with the 8-view average. A "missed" type is present but absent from the most
-likely set; a "false" type is in that set but not present.
-
-| type | present | missed | false |
-|---|---|---|---|
-| Edge-Loc | 1,131 | 47 | 49 |
-| Scratch | 1,212 | 40 | 14 |
-| Loc | 1,425 | 38 | 32 |
-| Edge-Ring | 1,146 | 31 | 17 |
-| Center | 1,365 | 17 | 20 |
-| Donut | 1,351 | 4 | 0 |
-| Near-full | 143 | 0 | 0 |
-| Random | 130 | 0 | 1 |
-
-- The exact defect set is right on 94.7 % of wafers.
-- Errors concentrate on the localised, shape-ambiguous types: Edge-Loc vs Loc vs Edge-Ring, and thin Scratches
-  hidden by other patterns. These are also the classes with the most label noise in WM-811K.
-- Global types (Near-full, Random, Donut) are essentially solved.
-- By question, Q3 (patterns in the edge zone, 0.937) and Q4 (share of the largest pattern, 0.924) are the hardest.
-  Both depend on the exact extent of overlapping patterns.
-
-## 7. Model size
-
-### 7a. Kaggle public, same data and recipe family
-
-| network | parameters | Kaggle public |
-|---|---|---|
-| fb_s30 | 8 M | 0.924 |
-| fx_s40 | 16 M | 0.941 |
-| fz/fe (final) | 23 M | 0.954 |
-
-### 7b. Going to 32 M parameters (no Kaggle submission; decided on simulated wafers only)
-
-A 32 M network was trained with the same recipe: `fw_s61` (wider fields, 100k steps), then `fw_s161` (exact-recipe
-continuation, 25k steps), then `fw_s161_ft` (answer fine-tuning, 4000 steps). Fine-tuning this size ran out of
-memory on a 32 GB GPU, so it backpropagates the simulated and real parts of each batch one after the other
-(`ft_split_backward`). The gradient is the same; only the memory use changes.
-
-The rule was written before any result existed (`DECISION_RULE_1220.txt`):
-- pick the candidate that scores best on the selection set (seed 4242);
-- it replaces `fe_s141_ft` only if it is at least +0.005 better on an independent report set (seed 999);
-- single view, the same sets as all earlier comparisons.
+The rule was written before any result existed (`runs/comp2/DECISION_RULE_1220.txt`): pick the best candidate on a
+selection set (training sources, seed 4242); it replaces N1 only if it is at least +0.005 better on an independent
+report set (seed 999). Single view (`runs/comp2/compare10.log`):
 
 | candidate | parameters | selection | report |
 |---|---|---|---|
-| `fe_s141_ft` (final) | 23 M | 0.9590 | 0.9559 |
-| `fw_s161_ft` | 32 M | 0.9584 | 0.9547 |
-| `fw_s161_ft` + `fe_s141_ft` (average) | 55 M | **0.9629** | 0.9586 |
-| `fe_s141_ft` + `fe_s142_ft` (average) | 46 M | 0.9619 | 0.9600 |
-| `fw_s161`, before fine-tuning (for information) | 32 M | 0.9607 | 0.9576 |
+| N1 `fe_s141_ft` | 23 M | 0.9590 | 0.9559 |
+| N2 `fw_s161_ft` | 32 M | 0.9584 | 0.9547 |
+| N2 before fine-tuning `fw_s161` | 32 M | 0.9607 | 0.9576 |
+| **N1 + N2 (average)** | 55 M | **0.9629** | 0.9586 |
 
-The best on the selection set is the 32 M + 23 M average. It gains +0.0027 on the report set, below the +0.005 bar,
-so by the pre-registered rule the final would have stayed `exact_d4` (`fe_s141_ft`).
+The best on the selection set is N1 + N2, but it gains only +0.0027 on the report set, below the +0.005 bar. By the
+pre-registered rule the final would have stayed N1 (Kaggle 0.953).
 
-Findings:
-- Going from 23 M to 32 M does not help on its own (0.9547 vs 0.9559).
-- Averaging two networks gains +0.003–0.004 on the simulated sets (but see 7c: +0.010 on the public board).
-- Once the network has seen the right training data and the exact continuation, size has saturated around 23 M.
-- Fine-tuning again costs a little simulated accuracy (0.9576 → 0.9547), as in section 1.
+**What the public leaderboard said.** We then submitted the N1 + N2 average anyway, and two larger averages that were
+also better on both simulated sets (`runs/comp2/compare11.log`):
 
-Source: `compare10.log` on the training server (numbers above).
-
-### 7c. What the public leaderboard said, and the final choice
-
-We then submitted the 2-network average anyway, and two larger averages that were also better on both simulated sets
-(`compare11.log` on the training server):
-
-| submission (all 8-view canonical averages) | networks | selection | report | Kaggle public |
+| submission (8-view averages) | networks | selection | report | Kaggle public |
 |---|---|---|---|---|
-| `exact_d4` | `fe_s141_ft` | 0.9590 | 0.9559 | 0.953 |
-| **`ensemble_d4`** (final) | `fe_s141_ft` + `fw_s161_ft` | 0.9629 | 0.9586 | **0.963** |
-| 3-network average | + `fe_s142_ft` | 0.9633 | 0.9607 | 0.961 |
-| 4-network average | + `fw_s161` (before fine-tuning) | 0.9640 | 0.9609 | 0.962 |
+| N1 only | N1 | 0.9590 | 0.9559 | 0.953 |
+| **final** | N1 + N2 | 0.9629 | 0.9586 | **0.963** |
+| 3-network average | + `fe_s142_ft` (N1's recipe, second seed) | 0.9633 | 0.9607 | 0.961 |
+| 4-network average | + `fw_s161` | 0.9640 | 0.9609 | 0.962 |
 
 (Selection/report columns are one view per wafer, as in all comparisons.)
 
-- Averaging a 23 M and a 32 M network gains +0.010 on the public board, much more than the +0.003 the simulated
-  sets predicted. The two networks differ in width and training seed, so their errors on real test wafers are less
-  correlated than on our simulated ones.
+- Averaging N1 and N2 gains +0.010 on the public board, far more than the +0.003 the simulated sets predicted. The two
+  networks differ in width and seed, so their errors on real test wafers are less correlated than on our simulated
+  ones.
 - The three averages are within noise of each other on 500 public wafers (one or two wafers' worth of answers).
-- **We chose `ensemble_d4`**: the simplest average (2 networks, 2x the inference time of one), which is also the best
-  of the three on the public board. Choosing among these three used the public leaderboard; every other choice in
-  this project (checkpoints, decision rules, fine-tuning steps, the candidates themselves) was made on held-out
-  simulated wafers.
+- **We chose N1 + N2**: the simplest average, also the best of the three on the public board.
+- **Honest note:** choosing among these three averages used the public leaderboard. Every other choice (checkpoints,
+  decision rule, fine-tuning steps, the candidates themselves) was made on simulated wafers or the 520 answered wafers.
+
+## 7. Rotation and flip invariance
+
+Answers changed (out of 5,000) when every test image is rotated or flipped, then re-predicted:
+
+| inference | rot 90 | rot 180 | rot 270 | flip H | flip V | transpose | anti-transpose |
+|---|---|---|---|---|---|---|---|
+| N1, one pass, fp16 | 26 | 29 | 28 | 29 | 26 | 28 | 27 |
+| N1, one pass, fp32 | 24 | 30 | 30 | 31 | 25 | 28 | 27 |
+| **final, TA kit (`inference.py`)** | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
+
+The final kit output is byte-identical for all 8 orientations (md5 `d0b71cdba6ba5d05264959605689c792`, the submitted
+file).
+
+**Why one pass is not invariant.** The p4m network is exactly equivariant at initialisation. Training makes the
+per-channel GroupNorm scale and shift differ between the 8 group copies (9–16 % of |w| on average), so a trained
+network is only approximately invariant. Numerical precision is not the cause: fp32 changes as many answers as fp16.
+The 8 canonical views, averaged in a fixed order in float64, make the output exactly invariant.
+
+## 8. Where the remaining errors are
+
+Set A, 8-view average. A "missed" type is present but absent from the most likely set; a "false" type is in that set
+but not present.
+
+| type | present | N1 missed / false | N2 missed / false | **final missed / false** |
+|---|---|---|---|---|
+| Edge-Loc | 1,131 | 47 / 49 | 50 / 43 | **49 / 41** |
+| Scratch | 1,212 | 40 / 14 | 51 / 25 | **36 / 17** |
+| Loc | 1,425 | 38 / 32 | 38 / 26 | **33 / 17** |
+| Edge-Ring | 1,146 | 31 / 17 | 37 / 27 | **30 / 21** |
+| Center | 1,365 | 17 / 20 | 12 / 22 | **12 / 20** |
+| Donut | 1,351 | 4 / 0 | 1 / 0 | **3 / 0** |
+| Near-full | 143 | 0 / 0 | 0 / 0 | **0 / 0** |
+| Random | 130 | 0 / 1 | 0 / 1 | **0 / 1** |
+| **total errors** | | 310 | 333 | **280** |
+
+- The exact defect set is right on 95.3 % of wafers for the final system (N1 94.7 %, N2 94.5 %).
+- The ensemble cuts errors mainly on Loc (−20 vs N1) and Scratch: where the two networks disagree, the average is
+  more often right.
+- Errors concentrate on localised, shape-ambiguous types: Edge-Loc vs Loc vs Edge-Ring, and thin Scratches hidden by
+  other patterns. These are also the WM-811K classes with the most label noise.
+- Global types (Near-full, Random, Donut) are essentially solved.
+- By question (final, set A): Q1 0.980, Q2 0.985, Q3 0.941, Q4 0.924, Q5 0.973. Q3 (patterns in the edge zone) and Q4
+  (share of the largest pattern) are the hardest; both depend on the exact extent of overlapping patterns.

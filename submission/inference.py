@@ -64,10 +64,8 @@ def main():
         models.append(model)
         print(f"[network] {n}: {sum(p.numel() for p in model.parameters()) / 1e6:.2f} M parameters, "
               f"step {ck.get('step')}", flush=True)
-    # mean posterior of the networks. canon8: 1 wafer x 8 views per batch, about 1 GB GPU (larger batches make cuDNN
-    # in torch 2.7 pick convolution algorithms with a large workspace: 10 GB for the 32 M network at 2 wafers x 8
-    # views). single: 16 wafers per batch, the batch size the submitted files were made with (mixed precision).
-    P = E.posterior(models, [w.grid for w in test], bs=8 if views == "canon8" else 16, views=views)
+    # mean posterior of the networks; canon8 runs one wafer (8 views) per batch: 0.7 GB peak GPU memory
+    P = E.posterior(models, [w.grid for w in test], bs=16, views=views)
     print(f"[network] posterior done ({len(models)} network(s))", flush=True)
 
     out = []

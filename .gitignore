@@ -7,3 +7,5 @@ __pycache__/
 /runs/comp2/re_*
 /.venv/
 /runs/comp2/fw_s161_ft/best.pt
+/runs/ext/*.npz
+/runs/ablation/partial.json

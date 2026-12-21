@@ -1,7 +1,0 @@
-{
- "weights": "fe_s141_ft.pt",
- "weights_sha256": "6d6b412e333de22aa78f22de2c3d8918d2c65697bb5394c59f6ec183eb71fdb4",
- "weights_url": "https://github.com/StevenIndrawan10/WaferMapVQA/raw/main/runs/comp2/fe_s141_ft/best.pt",
- "views": "single",
- "priors": "priors.json"
-}

@@ -1,11 +1,10 @@
-"""Second-generation driver.
+"""SetProgramNet driver: train, fine-tune, evaluate, predict.
 
-python scripts/comp2_run.py train   --config configs/comp2_5090.yaml --tag sp_s0 [--set seed=0 steps=40000]
-python scripts/comp2_run.py eval    --config configs/comp2_5090.yaml --tags sp_s0 sp_s1 sp_s2
-python scripts/comp2_run.py predict --config configs/comp2_5090.yaml --tags sp_s0 sp_s1 sp_s2 --out runs/comp2/final [--views canon8]
-python scripts/comp2_run.py finetune --config configs/comp2_5090.yaml --tag sp_s0 --tags sp_s0 sp_s1 sp_s2
-`eval` / `predict` average the posteriors of all given runs (ensemble); --gen1 runs/comp/w96/best.pt adds the
-first-generation network to the ensemble. `finetune` cross-validates answer fine-tuning on --tag, then (only if it
+python scripts/comp2_run.py train    --config configs/comp2_5090_fullxxl.yaml --tag fz_s41 [--set seed=41 ...]
+python scripts/comp2_run.py finetune --config configs/comp2_5090_exact.yaml --tag fe_s141 --tags fe_s141 --steps 4000
+python scripts/comp2_run.py eval     --config configs/comp2_5090.yaml --tags fe_s141_ft fw_s161_ft --views canon8
+python scripts/comp2_run.py predict  --config configs/comp2_5090.yaml --tags fe_s141_ft fw_s161_ft --views canon8 --out runs/comp2/out_ensemble_d4
+`eval` / `predict` average the posteriors of all given runs (ensemble). `finetune` cross-validates answer fine-tuning on --tag, then (only if it
 helps) fine-tunes every run in --tags on all labelled wafers and saves them as <tag>_ft.
 """
 import argparse
@@ -26,11 +25,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["train", "eval", "predict", "finetune"])
     ap.add_argument("--config", required=True)
-    ap.add_argument("--tag", default="sp_s0")
+    ap.add_argument("--tag", default="run")
     ap.add_argument("--tags", nargs="*")
     ap.add_argument("--out", default="runs/comp2/final")
     ap.add_argument("--set", nargs="*", default=[])
-    ap.add_argument("--gen1", default=None, help="first-generation best.pt to add to the ensemble")
     ap.add_argument("--steps", type=int, default=None, help="finetune: skip CV and use this many steps")
     ap.add_argument("--views", default="single", choices=["single", "canon8"],
                     help="eval/predict: one pass per wafer, or the average over its 8 rotations/flips in a canonical order "
@@ -53,11 +51,6 @@ def main():
     tags = a.tags or [a.tag]
     L = [E.load(os.path.join(work, t, "best.pt")) for t in tags]
     models = [m for m, _ in L]
-    if a.gen1:
-        from prism.comp2.gen1 import Gen1
-        g1 = Gen1(a.gen1).eval()
-        models.append(g1)
-        print(f"[eval] + first-generation network {a.gen1} (step {g1.ck.get('step')})")
     if any(os.path.exists(os.path.join(work, t, "finetuned.json")) for t in tags):
         print("[note] fine-tuned networks have seen the labelled wafers: their 'real' scores are in-sample; "
               "the honest estimate is in ft_cv.json")

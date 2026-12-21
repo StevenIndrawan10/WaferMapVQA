@@ -1,8 +1,8 @@
-"""Build the TA Submission-Kit zips (one per system) from this repository.
+"""Build the TA Submission-Kit zip of the final system from this repository.
 
-    python submission/build_zips.py            -> dist/ensemble_d4.zip, dist/exact_d4.zip, dist/exact.zip, dist/generalist.zip
+    python submission/build_zips.py            -> dist/ensemble_d4.zip
 
-Each zip holds README.md, inference.py, setup.sh, pyproject.toml, uv.lock, .python-version, method.json, priors.json
+The zip holds README.md, inference.py, setup.sh, pyproject.toml, uv.lock, .python-version, method.json, priors.json
 and prism/ (the network and the answer rules). No weights: setup.sh downloads them from this repository (raw GitHub
 link in method.json) and checks their SHA-256. Check a zip with the TA's runner:
     uv run run_submission.py dist/ensemble_d4.zip --data_dir data --reference reference/ensemble_d4_submission.csv
@@ -15,15 +15,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUB = os.path.join(ROOT, "submission")
 KIT = ["inference.py", "setup.sh", "pyproject.toml", "uv.lock", ".python-version", "priors.json"]
 SYSTEMS = {
-    "ensemble_d4": ("SetProgramNet ensemble: the mean posterior of SetProgramNet-Exact (fe_s141_ft, 23.25 M parameters) "
-                    "and SetProgramNet-Exact-Large (fw_s161_ft, 32.1 M parameters), each averaged over the 8 "
+    "ensemble_d4": ("SetProgramNet ensemble: the mean posterior of two SetProgramNets, N1 (fe_s141_ft, 23.25 M parameters) "
+                    "and N2 (fw_s161_ft, 32.10 M parameters), each averaged over the 8 "
                     "rotations/flips of each wafer in a canonical order, so rotating or flipping a test image changes "
                     "no answer", "0.963 (final submission)"),
-    "exact_d4": ("SetProgramNet-Exact (fe_s141_ft), posteriors averaged over the 8 rotations/flips of each wafer in a "
-                 "canonical order, so rotating or flipping a test image changes no answer", "0.953"),
-    "exact": ("SetProgramNet-Exact (fe_s141_ft), one forward pass per wafer", "0.954"),
-    "generalist": ("SetProgramNet-Generalist (nt_s51_ft), trained without any WM-811K wafer the test set was built "
-                   "from; one forward pass per wafer", "0.804"),
 }
 README = """# WaferMapVQA submission: {name}
 
