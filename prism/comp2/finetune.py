@@ -104,11 +104,19 @@ def run(model0, cfg, T, train_idx, checkpoints, sim_iter, evaluate, seed=0):
         sb = {k: v.to(dev, non_blocking=True) for k, v in next(sim_iter).items()}
         sb["grid"] = sb["grid"].long()
         rb = real_batch(T, train_idx, rbs, r, dev)
-        with torch.autocast(dev.type, dtype=dtype, enabled=amp):
-            os_, or_ = model(sb["grid"]), model(rb["grid"])
-        loss = sum(model.losses(os_, sb).values()) + lam * answer_loss(model, or_, rb)
         opt.zero_grad(set_to_none=True)
-        loss.backward()
+        if cfg.get("ft_split_backward"):   # same gradient (loss is a sum, GroupNorm is per sample), less memory
+            with torch.autocast(dev.type, dtype=dtype, enabled=amp):
+                ls = sum(model.losses(model(sb["grid"]), sb).values())
+            ls.backward()
+            with torch.autocast(dev.type, dtype=dtype, enabled=amp):
+                lr_ = lam * answer_loss(model, model(rb["grid"]), rb)
+            lr_.backward()
+        else:
+            with torch.autocast(dev.type, dtype=dtype, enabled=amp):
+                os_, or_ = model(sb["grid"]), model(rb["grid"])
+            loss = sum(model.losses(os_, sb).values()) + lam * answer_loss(model, or_, rb)
+            loss.backward()
         gn = torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
         if torch.isfinite(gn):
             opt.step()

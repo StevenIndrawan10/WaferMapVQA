@@ -109,7 +109,9 @@ likely set; a "false" type is in that set but not present.
 - By question, Q3 (patterns in the edge zone, 0.937) and Q4 (share of the largest pattern, 0.924) are the hardest.
   Both depend on the exact extent of overlapping patterns.
 
-## 7. Model size (Kaggle public, same data and recipe family)
+## 7. Model size
+
+### 7a. Kaggle public, same data and recipe family
 
 | network | parameters | Kaggle public |
 |---|---|---|
@@ -117,5 +119,33 @@ likely set; a "false" type is in that set but not present.
 | fx_s40 | 16 M | 0.941 |
 | fz/fe (final) | 23 M | 0.954 |
 
-A 32 M network (`fw_s161_ft`) is being trained with the same recipe. Whether it replaces the final is decided by the
-rule fixed in `runs/comp2/DECISION_RULE_1220.txt` on the server, before any result existed.
+### 7b. Going to 32 M parameters (no Kaggle submission; decided on simulated wafers only)
+
+A 32 M network was trained with the same recipe: `fw_s61` (wider fields, 100k steps), then `fw_s161` (exact-recipe
+continuation, 25k steps), then `fw_s161_ft` (answer fine-tuning, 4000 steps). Fine-tuning this size ran out of
+memory on a 32 GB GPU, so it backpropagates the simulated and real parts of each batch one after the other
+(`ft_split_backward`). The gradient is the same; only the memory use changes.
+
+The rule was written before any result existed (`DECISION_RULE_1220.txt`):
+- pick the candidate that scores best on the selection set (seed 4242);
+- it replaces `fe_s141_ft` only if it is at least +0.005 better on an independent report set (seed 999);
+- single view, the same sets as all earlier comparisons.
+
+| candidate | parameters | selection | report |
+|---|---|---|---|
+| `fe_s141_ft` (final) | 23 M | 0.9590 | 0.9559 |
+| `fw_s161_ft` | 32 M | 0.9584 | 0.9547 |
+| `fw_s161_ft` + `fe_s141_ft` (average) | 55 M | **0.9629** | 0.9586 |
+| `fe_s141_ft` + `fe_s142_ft` (average) | 46 M | 0.9619 | 0.9600 |
+| `fw_s161`, before fine-tuning (for information) | 32 M | 0.9607 | 0.9576 |
+
+The best on the selection set is the 32 M + 23 M average. It gains +0.0027 on the report set, below the +0.005 bar,
+so **the final stays `exact_d4` (`fe_s141_ft`)**.
+
+Findings:
+- Going from 23 M to 32 M does not help on its own (0.9547 vs 0.9559).
+- Averaging two networks gains only +0.003–0.004, and costs twice the inference time.
+- Once the network has seen the right training data and the exact continuation, size has saturated around 23 M.
+- Fine-tuning again costs a little simulated accuracy (0.9576 → 0.9547), as in section 1.
+
+Source: `runs/comp2/compare10.log` on the training server.
