@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ABLATION ONLY (docs/ABLATIONS.md section 4), not part of the submission. Rebuild nt_s51_ft: the same
+# ABLATION ONLY (docs/ABLATIONS.md section 5), not part of the submission. Rebuild nt_s51_ft: the same
 # architecture as fe_s141_ft, trained WITHOUT any WM-811K wafer that the test wafers were built from. Tags get the
 # prefix re_. One GPU with >= 24 GB (peak 22.0 GB); ~17 h on an RTX 5090.
 #   bash pipelines/ablation/train_no_test_sources.sh

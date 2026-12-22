@@ -4,10 +4,10 @@
 
 | line of work | recent papers | what they do | what SetProgramNet adds |
 |---|---|---|---|
-| wafer VLMs (multimodal LLMs) | WaferMapVQA method: Lin, Hwang & Lai, ASMC 2026; WaferSAGE (Xu & Lian, arXiv 2604.27629, 2026); WamGLM; FabGPT (arXiv 2407.10810, 2024) | a 3–7 B-parameter VLM fine-tuned with SFT and RL; each question answered on its own; WaferSAGE's training answers are written by LLMs (Gemini, DeepSeek) | one joint posterior over defect sets, so the five answers agree with each other on 99.9% of simulated wafers; 55 M parameters; with the same generator and test wafers, 0.867 vs 0.649 (§3) |
-| mixed-type classifiers (MixedWM38) | lightweight CNN (Deng & Wang, Micromachines 2024); tiny ViT (Mohammad & Ryu, arXiv 2504.02494, 2025) | name the defect types present, for example with 8 independent yes/no outputs (Deng & Wang); no location or size answers | a score for every admissible set built from per-type and pairwise terms, so the types are judged together, including combinations never seen in training; per-type masks answer the edge and share questions |
+| wafer VLMs (multimodal LLMs) | WaferMapVQA method: Lin, Hwang & Lai, ASMC 2026; WaferSAGE (Xu & Lian, arXiv 2604.27629, 2026); WamGLM; FabGPT (arXiv 2407.10810, 2024) | a 3–7 B-parameter VLM fine-tuned with SFT and RL; each question answered on its own; WaferSAGE's training answers are written by LLMs (Gemini, DeepSeek) | one joint posterior over defect sets, so the five answers agree with each other on 99.9% of simulated wafers; 55 M parameters; on the same test wafers, 0.867 vs 0.649 (§3; the VLM saw fewer training wafers) |
+| mixed-type classifiers (MixedWM38) | lightweight CNN (Deng & Wang, Micromachines 2024); tiny ViT (Mohammad & Ryu, arXiv 2504.02494, 2025) | name the defect types present, for example with 8 independent yes/no outputs (Deng & Wang); no location or size answers | a score for every admissible set built from per-type and pairwise terms, so the types are judged together; per-type masks answer the edge and share questions |
 | rotation / flip handling | Kang, IEEE Access 2020 (rotation-augmented CNN); Jeong et al., Sci. Rep. 2023 (Radon features + kernel flip); DECOR, arXiv 2510.03328, 2025 (equivariant clustering) | invariant labels for classification or clustering | p4m-equivariant U-Net plus the canonical 8-view average: identical answers for a rotated or flipped wafer, including the geometric questions |
-| synthetic training data | copy-paste augmentation for wafer maps (2017–2021); LLM-written QA (WaferSAGE, 2026) | generic pasting, or labels that can be wrong | the benchmark's generation and answer rules, recovered and checked on all 424 checkable labelled wafers, so every generated answer is exact |
+| synthetic training data | copy-paste augmentation for general images (Dwibedi et al., ICCV 2017; Ghiasi et al., CVPR 2021); LLM-written QA (WaferSAGE, 2026) | generic pasting, or labels that can be wrong | the benchmark's generation and answer rules, recovered and checked on all 424 checkable labelled wafers, so the generated answers are exact under those rules |
 
 ## 2. Can the paper's own numbers be compared with ours? No.
 
@@ -29,15 +29,15 @@ wafers with 0 / 1 / 2 / 3 defect types.
 
 | model | parameters | training data | score | by count 0 / 1 / 2 / 3 |
 |---|---|---|---|---|
-| VLM (Qwen2.5-VL-3B), SFT only | 3 B | our generated wafers (same as ours) | 0.641 | .954 / .799 / .583 / .666 |
-| VLM (Qwen2.5-VL-3B), SFT + GRPO | 3 B | our generated wafers (same as ours) | 0.649 | .981 / .798 / .594 / .652 |
+| VLM (Qwen2.5-VL-3B), SFT only | 3 B | 8,000 of our generated wafers + 500 answered | 0.641 | .954 / .799 / .583 / .666 |
+| VLM (Qwen2.5-VL-3B), SFT + GRPO | 3 B | 8,000 of our generated wafers + 500 answered | 0.649 | .981 / .798 / .594 / .652 |
 | VLM (Qwen2.5-VL-3B), SFT + GRPO | 3 B | the 500 real answered wafers only | 0.524 | .897 / .682 / .580 / .347 |
-| **SetProgramNet** (`nt_s51_ft`, canonical 8 views) | 23 M | our generated wafers + answer fine-tuning | **0.867** | .999 / .917 / .808 / .828 |
+| **SetProgramNet** (`nt_s51_ft`, canonical 8 views) | 23 M | continuous stream of our generated wafers + answer fine-tuning | **0.867** | .999 / .917 / .808 / .828 |
 
 The VLM was trained with the paper's recipe (supervised fine-tuning, then GRPO with a per-question correctness
 reward) by `scripts/repro_lin2026.py`. The SFT-only row isolates what reinforcement learning adds (+0.008).
-"Our generated wafers" for the VLM means 8,000 generated wafers plus the 500 answered ones, the most our compute allowed;
-the small networks see a continuous stream from the same generator, so the VLM saw far fewer wafers.
+The VLM saw 8,500 wafers, the most our compute allowed; SetProgramNet sees a continuous stream from the same generator,
+so the VLM saw far fewer wafers. The gap is therefore not due to the architecture alone.
 
 ## 4. Same data, standard vision backbones
 

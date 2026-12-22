@@ -20,7 +20,10 @@ The Kaggle public leaderboard uses 500 of the test wafers and the private leader
 Because the metric is balanced accuracy, the system picks the letter that maximises `P(y|x) / P(y)`, not `P(y|x)`
 (docs/ARCHITECTURE.md §7; ablation in docs/ABLATIONS.md §3).
 
-## How we validated without the leaderboard
+## How we validated
+
+All choices were made on the data below, except one: the choice among three network averages used the public
+leaderboard (docs/ABLATIONS.md §6).
 
 - **Simulated wafers** (`SimVal`, `prism/comp2/engine.py`): wafers rendered by our inverse generator from WM-811K,
   with exact answers, scored with the competition metric.
@@ -40,7 +43,7 @@ Because the metric is balanced accuracy, the system picks the letter that maximi
 |---|---|
 | networks | N1 `fe_s141_ft` (23.25 M) + N2 `fw_s161_ft` (32.10 M) |
 | checkpoint selection score (`train_info.json` `best_sim`, seen-source monitoring set) | N1 0.962 (step 22k), N2 0.964 (step 25k) |
-| simulated set A / set B (4,096 wafers each) | 0.9589 / 0.9622 |
+| simulated set A / set B (4,096 wafers each; sources seen in training, new mixes) | 0.9589 / 0.9622 |
 | per question, set A | Q1 0.980, Q2 0.985, Q3 0.941, Q4 0.924, Q5 0.973 |
 | exact defect set correct, set A | 95.3 % |
 | 520 answered wafers (seen in fine-tuning, so not a test) | 1.000 |
@@ -82,13 +85,15 @@ defect set, and the largest type on 0/1-type wafers. 34,015 wafers in 34 classes
 | `nt_s51_ft` (ablation network, docs/ABLATIONS.md §5) | **0.753** | **0.663** | **0.416** | **0.694** |
 
 - Chance is 0.25 for Q1 and Q2. Q3 and Q4 cannot be scored (no per-pattern masks).
+- For comparison, the final system scores 0.979 (Q1) and 0.985 (Q2) on 4,096 simulated WM-811K wafers (set B, one
+  view).
 - All networks transfer well above chance to another fab without any adaptation, but well below their in-domain
   scores.
-- The ablation network trained without the test's pieces transfers best: training on the whole pool specialises the
-  final networks to WM-811K's pattern shapes. This is the price of the 0.15 they gain on the competition (§5 of the
-  ablations).
+- The ablation network trained without the test's pieces transfers best. A likely reason is that the final networks,
+  trained on the whole pool and for longer, are more specialised to WM-811K's pattern shapes. That helps on the
+  competition and hurts on another fab.
 
-## Submission history (Kaggle public, visual methods)
+## Kaggle public scores of our networks
 
 | submission | what | Kaggle public |
 |---|---|---|

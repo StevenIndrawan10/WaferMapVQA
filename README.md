@@ -15,7 +15,8 @@ We answer them **from the image itself** with **SetProgramNet**, a rotation/flip
 exact probability distribution over all 44 admissible defect sets. All five answers are computed from that
 distribution.
 
-**Final submission: Kaggle public 0.963.** The output is byte-identical for every rotation and flip of the test images.
+**Final submission: Kaggle public 0.963.** The output is byte-identical for every 90° rotation and flip
+of the test images.
 
 This repository holds the complete code, the trained checkpoints, the training logs, the ablations and the TA
 Submission Kit for that one system.
@@ -41,19 +42,37 @@ The networks are trained on wafers **rendered by our inverse generator** from th
 unlimited supply of competition-style wafers with exact masks and answers. They are then fine-tuned on the 520
 answered competition wafers.
 
-**Nothing is looked up.** No test image is compared, hashed or matched against WM-811K or any other data; WM-811K is
-used only to render training wafers.
+**Visual inference only.** The final system never compares, hashes or matches a test image against WM-811K or any
+other data; it uses WM-811K only to render training wafers.
 
 ## Results
 
 | | |
 |---|---|
 | **Kaggle public (500 wafers)** | **0.963** (N1 alone: 0.954) |
-| simulated wafers, 4,096 each (set A / set B) | 0.9589 / 0.9622 |
+| simulated wafers, 4,096 each (set A / set B; new mixes of WM-811K patterns the networks trained on) | 0.9589 / 0.9622 |
 | exact defect set correct (simulated set A) | 95.3 % |
 | rotated or flipped test images (7 transforms) | **0 of 5,000 answers change** |
+| different fab without retraining (MixedWM38, Q1 / Q2 only; guessing = 0.25) | 0.673 / 0.657 |
 | inference, TA kit on an RTX 4060 | 331 s for 1,000 wafers, 0.69 GB peak GPU memory |
 | parameters | 55.35 M in total (vs. ≈ 3 B for a VLM; fine-tuned 4–9 B VLMs score 0.55–0.56 on this test) |
+
+**Comparison with other models.** All models are scored on the same 4,096 simulated wafers (set A), whose defect sources
+were held out from every one of them. Our row is therefore a separate 23 M network trained without those sources, not
+the final system.
+
+| model | parameters | score |
+|---|---|---|
+| VLM (Qwen2.5-VL-3B, SFT + GRPO), real answered wafers only | 3 B | 0.524 |
+| VLM (Qwen2.5-VL-3B, SFT + GRPO), with our generated wafers | 3 B | 0.649 |
+| ViT-Tiny | 5.4 M | 0.800 |
+| ResNet-18 | 11.2 M | 0.843 |
+| SetProgramNet, before answer fine-tuning | 23 M | 0.850 |
+| **SetProgramNet, after answer fine-tuning** | 23 M | **0.867** |
+
+The VLM saw 8,500 wafers (our compute limit); the small networks saw a continuous stream from the same generator.
+ViT-Tiny and ResNet-18 got no answer fine-tuning, so their like-for-like row is 0.850. Details:
+[docs/paper_comparison.md](docs/paper_comparison.md).
 
 Ablations (every component, from the shipped checkpoints): [docs/ABLATIONS.md](docs/ABLATIONS.md). Figures for the
 report: [docs/figures/](docs/figures/).
@@ -128,8 +147,6 @@ stage and time: [docs/REPRODUCE.md](docs/REPRODUCE.md).
   all better on the simulated sets (2, 3 and 4 networks: 0.963, 0.961, 0.962 public, within noise of each other), we
   kept the simplest, which also scored best. A rule fixed in advance would have kept N1 alone (+0.0027 < +0.005).
   Details: docs/ABLATIONS.md §6.
-- **Earlier systems.** The branch `archive-all-systems` keeps our earlier visual systems (single network, one-pass
-  inference, the ablation network) as they were before this cleanup.
 
 ## Repository map
 

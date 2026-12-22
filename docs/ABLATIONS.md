@@ -48,8 +48,16 @@ The score is the competition metric: (mean balanced accuracy Q1–Q4 + 0.1·Q5) 
 N2 follows the same stages (`runs/comp2/<tag>/val_log.csv`, best rows of the monitoring set): `fw_s61` 0.9455 →
 `fw_s161` 0.9564 → `fw_s161_ft`. Its comparison with N1 is in §6. Training curves: `docs/figures/fig_training.png`.
 
-- **The exact continuation is the largest training gain**: +0.011 simulated, +0.004 on the real wafers. Rendering
-  patterns exactly as the host does, without augmentation, matches the test distribution better.
+- **The exact continuation** gains +0.011 on simulated wafers and +0.004 on the real wafers. Part of that comes from
+  the extra 25k steps, so we trained a control: the same start (`fz_s41`), the same 25k extra steps and the same
+  fine-tuning, but with augmentation left on (`runs/comp2/compare8.log`; 4,096 wafers per set, one view):
+
+  | 25k extra steps with | selection | report |
+  |---|---|---|
+  | changed defect shapes (augmentation on, `fc_s141_ft`) | 0.9491 | 0.9469 |
+  | **exact style (augmentation off, `fe_s141_ft`)** | **0.9591** | **0.9559** |
+
+  The exact style itself is therefore worth about **+0.009**.
 - **Answer fine-tuning** costs 0.002–0.003 on simulated wafers, as it adapts the network to the real wafers. Its step
   count was chosen once by 4-fold cross-validation on the 520 wafers (`runs/comp2/sp_s0/ft_cv.json`): real-wafer CV
   score 0.8621 without fine-tuning, 0.8604 / 0.8611 / 0.8633 / **0.8658** after 500 / 1,000 / 2,000 / **4,000**
@@ -91,17 +99,22 @@ The score difference is negligible (≤ 0.0005). The value of the set program is
 
 ## 5. Training data: does the network need to have seen the test's pieces?
 
-`nt_s51_ft` is N1's architecture and recipe, trained on WM-811K **minus the 2,578 wafers the test was built from**
-(`split_notest.npz`; built by `pipelines/ablation/train_no_test_sources.sh`). It is an ablation only and is not part
-of the final system.
+`nt_s51_ft` has N1's architecture and is trained on WM-811K **minus the 2,578 wafers the test was built from** and
+minus the 6,849 `simval` wafers of set A (`split_notest.npz`; built by `pipelines/ablation/train_no_test_sources.sh`).
+Its recipe is shorter than N1's: stage A only, without the exact continuation (stage B), and 500 instead of 4,000
+fine-tuning steps. It is an ablation only and is not part of the final system.
 
 | network | trained on | set A | set B | 520 real (before fine-tuning) | Kaggle public |
 |---|---|---|---|---|---|
 | N1 `fe_s141_ft` | all 172,950 labelled WM-811K | 0.957 | 0.958 | 0.969 (`fe_s141`) | **0.954** |
 | `nt_s51_ft` | WM-811K minus the test's 2,578 source wafers | 0.867 | 0.913 | 0.867 (`nt_s51`) | 0.804 |
 
-- Having seen the actual source patterns during training is worth about 0.09–0.15. The test wafers are compositions
-  of public WM-811K patterns, and a network that has learned those exact patterns recognises them far more reliably.
+- N1 is 0.09 better on set A and 0.15 better on Kaggle. Most of this gap comes from having seen the source patterns
+  during training: the test wafers are compositions of public WM-811K patterns, and a network that has learned those
+  patterns recognises them far more reliably. The gap also contains N1's longer recipe, so it is an upper bound for
+  the effect of the sources alone.
+- This is also a limitation: on defect shapes it has never seen, a score near 0.87 is a more realistic expectation
+  than 0.96.
   Training on WM-811K is allowed by the rules; at test time the network only sees the image.
 - For `nt_s51_ft`, set A holds unseen pattern shapes and set B seen ones; its gap (0.867 vs 0.913) shows that its
   errors come from unfamiliar shapes, not from the rendering.
@@ -113,8 +126,9 @@ inference.
 
 ## 6. How the final ensemble was chosen
 
-**Model size.** Kaggle public scores with the same data and recipe family: 8 M parameters 0.924, 16 M 0.941, 23 M
-(N1) 0.954.
+**Model size.** Kaggle public scores: 8 M parameters 0.924, 16 M 0.941, 23 M (N1) 0.954. This is a history of our
+systems, not a controlled test of size: the larger networks were also trained longer, and N1 adds the exact
+continuation.
 
 **A pre-registered rule for going bigger.** N2 (32 M) was trained with N1's recipe, wider (fields 48), with 100k
 instead of 150k base steps. Its answer fine-tuning ran out of memory on a 32 GB GPU, so it backpropagates the
@@ -146,12 +160,12 @@ also better on both simulated sets (`runs/comp2/compare11.log`):
 
 (Selection/report columns are one view per wafer, as in all comparisons.)
 
-- Averaging N1 and N2 gains +0.010 on the public board, far more than the +0.003 the simulated sets predicted. The two
-  networks differ in width and seed, so their errors on real test wafers are less correlated than on our simulated
-  ones.
+- Averaging N1 and N2 gains +0.010 on the public board, more than the +0.003 the simulated sets predicted. Part of it may be
+  noise (500 wafers). A possible reason is that the two networks, which differ in width and seed, make less correlated
+  errors on the test wafers than on our simulated ones; we have not tested this.
 - The three averages are within noise of each other on 500 public wafers (one or two wafers' worth of answers).
 - **We chose N1 + N2**: the simplest average, also the best of the three on the public board.
-- **Honest note:** choosing among these three averages used the public leaderboard. Every other choice (checkpoints,
+- **Use of the leaderboard:** choosing among these three averages used the public leaderboard. Every other choice (checkpoints,
   decision rule, fine-tuning steps, the candidates themselves) was made on simulated wafers or the 520 answered wafers.
 
 ## 7. Rotation and flip invariance

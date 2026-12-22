@@ -18,7 +18,7 @@ test PNG ─► 40x40 die grid ─┬─► N1 = SetProgramNet fe_s141_ft (23.25
 | 5. Two-network average | inference | mean of the posteriors of N1 and N2 | `prism/comp2/engine.py:posterior` |
 | 6. Decision rule | inference | the letter that maximises P(y\|x)/P(y), optimal for balanced accuracy | `prism/comp2/engine.py:decide` |
 
-At inference nothing is compared, hashed or matched against WM-811K or any other data. WM-811K is only used to
+At inference no test image is compared, hashed or matched against WM-811K or any other data. WM-811K is only used to
 render training wafers.
 
 ## 1. Input
@@ -95,8 +95,8 @@ Every answer is an exact marginal of this one joint posterior:
 - Q4: Σ_t P(L = t)·P(bin | t);
 - Q5: P(L = t) mapped through the cause sheet.
 
-The five answers therefore rarely contradict each other (0.07% of simulated wafers, docs/ABLATIONS.md §4), and the pairwise terms let the network score three-type sets
-it has rarely seen.
+The five answers therefore rarely contradict each other (0.07% of simulated wafers, docs/ABLATIONS.md §4), and the 44 sets are scored
+from a few shared terms (8 per type, 15 allowed pairs, 4 counts) instead of 44 separate classes.
 
 **Training loss** (`losses`): mask BCE + Dice on the failing dies, cross-entropy over the 44 sets, largest-type
 cross-entropy, per-type edge BCE and share cross-entropy, and the NLL of the Q3 and Q4 marginals.
@@ -137,7 +137,7 @@ rotating or flipping the test images changes about 28 of the 5,000 answers.
    that fixed order.
 
 A rotated or flipped test image then gives a byte-identical output file (docs/SCORING.md). The average leaves the
-simulated score unchanged (docs/ABLATIONS.md §3): it is a robustness guarantee, not an accuracy trick.
+simulated score almost unchanged (within ±0.0007, docs/ABLATIONS.md §1): it is a robustness guarantee, not an accuracy trick.
 
 ## 6. Two-network average
 
