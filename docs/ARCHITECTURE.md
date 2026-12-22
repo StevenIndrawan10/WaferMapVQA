@@ -95,7 +95,7 @@ Every answer is an exact marginal of this one joint posterior:
 - Q4: Σ_t P(L = t)·P(bin | t);
 - Q5: P(L = t) mapped through the cause sheet.
 
-The five answers therefore never contradict each other, and the pairwise terms let the network score three-type sets
+The five answers therefore rarely contradict each other (0.07% of simulated wafers, docs/ABLATIONS.md §4), and the pairwise terms let the network score three-type sets
 it has rarely seen.
 
 **Training loss** (`losses`): mask BCE + Dice on the failing dies, cross-entropy over the 44 sets, largest-type

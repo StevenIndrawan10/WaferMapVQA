@@ -4,7 +4,7 @@
 
 | line of work | recent papers | what they do | what SetProgramNet adds |
 |---|---|---|---|
-| wafer VLMs (multimodal LLMs) | WaferMapVQA method: Lin, Hwang & Lai, ASMC 2026; WaferSAGE (Xu & Lian, arXiv 2604.27629, 2026); WamGLM; FabGPT (arXiv 2407.10810, 2024) | a 3–7 B-parameter VLM fine-tuned with SFT and RL; each question answered on its own; WaferSAGE's training answers are written by LLMs (Gemini, DeepSeek) | one joint posterior over defect sets, so the five answers can never contradict each other; 55 M parameters; on identical training data and test wafers, 0.867 vs 0.649 (§3) |
+| wafer VLMs (multimodal LLMs) | WaferMapVQA method: Lin, Hwang & Lai, ASMC 2026; WaferSAGE (Xu & Lian, arXiv 2604.27629, 2026); WamGLM; FabGPT (arXiv 2407.10810, 2024) | a 3–7 B-parameter VLM fine-tuned with SFT and RL; each question answered on its own; WaferSAGE's training answers are written by LLMs (Gemini, DeepSeek) | one joint posterior over defect sets, so the five answers agree with each other on 99.9% of simulated wafers; 55 M parameters; with the same generator and test wafers, 0.867 vs 0.649 (§3) |
 | mixed-type classifiers (MixedWM38) | deformable convolutional Transformer (arXiv 2303.13827, 2023); knowledge distillation for low-memory devices (arXiv 2303.13974, 2023); lightweight networks (2024); tiny ViTs (arXiv 2504.02494, 2025) | a fixed list of 38 classes or 8 independent yes/no labels; no location or size answers | a score for every admissible set built from per-type and pairwise terms, so three-type combinations never seen in training still get a score; per-type masks answer the edge and share questions |
 | rotation / flip handling | Kang, IEEE Access 2020 (rotation-augmented CNN); Jeong et al., Sci. Rep. 2023 (Radon features + kernel flip); DECOR, arXiv 2510.03328, 2025 (equivariant clustering) | invariant labels for classification or clustering | p4m-equivariant U-Net plus the canonical 8-view average: identical answers for a rotated or flipped wafer, including the geometric questions |
 | synthetic training data | copy-paste augmentation for wafer maps (2017–2021); LLM-written QA (WaferSAGE, 2026) | generic pasting, or labels that can be wrong | the benchmark's generation and answer rules, recovered and checked on all 424 checkable labelled wafers, so every generated answer is exact |
@@ -21,7 +21,7 @@
 
 Different data, questions and metric, so we retrained the method on our task instead (§3).
 
-## 3. Head-to-head on identical data
+## 3. Head-to-head on the same test wafers
 
 All numbers on **set A**: 4,096 simulated competition wafers (seed 777) whose WM-811K defect sources were held out of
 training for every model below. Score = competition formula; "by count" = mean accuracy over the five questions for
@@ -35,7 +35,9 @@ wafers with 0 / 1 / 2 / 3 defect types.
 | **SetProgramNet** (`nt_s51_ft`, canonical 8 views) | 23 M | our generated wafers + answer fine-tuning | **0.867** | .999 / .917 / .808 / .828 |
 
 The VLM was trained with the paper's recipe (supervised fine-tuning, then GRPO with a per-question correctness
-reward) by `scripts/repro_lin2026.py`. The SFT-only rows isolate what reinforcement learning adds (+0.008).
+reward) by `scripts/repro_lin2026.py`. The SFT-only row isolates what reinforcement learning adds (+0.008).
+"Our generated wafers" for the VLM means 8,000 generated wafers plus the 500 answered ones, the most our compute allowed;
+the small networks see a continuous stream from the same generator, so the VLM saw far fewer wafers.
 
 ## 4. Same data, standard vision backbones
 
@@ -52,15 +54,20 @@ fine-tuning, so the like-for-like row is `nt_s51` before fine-tuning. All rows u
 | **SetProgramNet** (`nt_s51`, before fine-tuning) | 23 M | **0.850** | .999 / .891 / .779 / .820 |
 | **SetProgramNet** (`nt_s51_ft`, after answer fine-tuning) | 23 M | **0.867** | .999 / .917 / .808 / .828 |
 
-Reading: most of the gain over the VLM (0.65 → 0.80–0.84) comes from the exact-label generator and the decision
-rules, which any backbone can use. The SetProgramNet architecture adds a smaller, consistent margin on top
-(+0.007 over ResNet-18, +0.050 over ViT-Tiny, largest on 3-defect wafers), its set posterior guarantees mutually
-consistent answers, and answer fine-tuning adds a further +0.017. Results: `runs/baseline/*/result.json`
+Reading: from the VLM trained on real wafers only (0.524) to our network (0.867),
+
+- our generated wafers add +0.125 (0.524 → 0.649, same VLM);
+- replacing the VLM with a small vision network adds +0.194 (0.649 → 0.843, ResNet-18). This step also includes the
+  larger number of generated wafers and the balanced-accuracy decision rule, so it is not the architecture alone;
+- SetProgramNet adds +0.007 over ResNet-18 (+0.050 over ViT-Tiny) and answer fine-tuning a further +0.017.
+
+Its set posterior also makes the answers more consistent (ABLATIONS.md §4). Results: `runs/baseline/*/result.json`
 (the ResNet-18 run is summarised in `runs/baseline/resnet18_server/summary.json`).
 
 ## 5. What we take from the WaferMapVQA paper
 
 - Its domain-logic reward (penalising defect answers on normal wafers) motivated our emphasis on **answer
-  consistency**: our five answers are marginals of one joint distribution, so they can always be true at once.
+  consistency**: our five answers are marginals of one joint distribution, and on 99.9% of simulated
+  wafers they can all be true at once.
 - Like its SFT stage, we learn from the answered wafers themselves (answer fine-tuning), but as the exact marginal
   likelihood of a latent set program rather than as next-token prediction.

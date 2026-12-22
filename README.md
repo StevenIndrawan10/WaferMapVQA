@@ -34,7 +34,7 @@ test PNG ─decode─► 40×40 die grid ─► N1 (23 M) and N2 (32 M) SetProgr
    posterior, and edge, largest-pattern and share heads complete it.
 3. **Two networks, eight views.** N1 = `fe_s141_ft` (23.25 M parameters) and N2 = `fw_s161_ft` (32.10 M) each see the
    8 rotations/flips of the wafer in a canonical order. All 16 posteriors are averaged.
-4. **Answers** are marginals of that posterior (so they never contradict each other). Each letter maximises
+4. **Answers** are marginals of that posterior (so they agree with each other on 99.9% of simulated wafers). Each letter maximises
    P(answer | image) / P(answer), which is optimal for the balanced-accuracy metric.
 
 The networks are trained on wafers **rendered by our inverse generator** from the public WM-811K dataset: an

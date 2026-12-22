@@ -82,7 +82,10 @@ The ablation uses each type's own marginal probability instead, treated as indep
 | `nt_s51_ft`, set A / set B | 0.8666 / 0.9128 | 0.8661 / 0.9127 |
 
 The score difference is negligible (≤ 0.0005). The value of the set program is elsewhere:
-- all five answers are marginals of one joint distribution, so they never contradict each other;
+- all five answers are marginals of one joint distribution, so they rarely contradict each other. The answers are still
+  chosen one question at a time, so this is measured, not guaranteed: on set A (one view) no admissible defect set fits
+  the answers of 0.07% of the wafers for the final ensemble, 0.9% for `nt_s51_ft`, 1.3% for `nt_s51` and 2.3% for a
+  ViT-Tiny with five independent answer heads;
 - it encodes the generator's constraints (at most 3 types; Near-full and Random always alone);
 - it lets answer fine-tuning learn from the 520 wafers, which have answers but no masks.
 
