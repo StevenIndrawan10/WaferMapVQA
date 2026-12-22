@@ -107,7 +107,6 @@ stage and time: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 | [docs/SCORING.md](docs/SCORING.md) | the metric, how we validated without the leaderboard, results, external test, submission history |
 | [docs/REPRODUCE.md](docs/REPRODUCE.md) | every command, from data preparation to retraining and the TA kit |
 | [docs/paper_comparison.md](docs/paper_comparison.md) | related work (2023–2026) and fair comparisons: the WaferMapVQA VLM method, ResNet-18 and ViT-Tiny retrained on our data |
-| [docs/REPORT_GUIDE.md](docs/REPORT_GUIDE.md) | key claims with their evidence, report structure, tables, figures, presentation outline |
 | [docs/figures/](docs/figures/) | report figures, made by `python scripts/make_figures.py` |
 
 ## Data (not in this repository)
