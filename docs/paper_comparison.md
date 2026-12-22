@@ -37,7 +37,28 @@ wafers with 0 / 1 / 2 / 3 defect types.
 The VLM was trained with the paper's recipe (supervised fine-tuning, then GRPO with a per-question correctness
 reward) by `scripts/repro_lin2026.py`. The SFT-only rows isolate what reinforcement learning adds (+0.008).
 
-## 4. What we take from the WaferMapVQA paper
+## 4. Same data, standard vision backbones
+
+To separate the network from the data, two standard backbones are trained on exactly SetProgramNet's training
+stream (same generator, same held-out sources, 150k steps, same optimiser, same decision rules), each with five
+independent answer heads: `scripts/baseline_cnn_vit.py` (`ARCH=resnet18` or `ARCH=vit_tiny`). They get no answer
+fine-tuning, so the like-for-like row is `nt_s51` before fine-tuning. All rows use set A (4,096 wafers, 8-view average).
+
+| model | parameters | score (set A) | by count 0 / 1 / 2 / 3 |
+|---|---|---|---|
+| VLM (Qwen2.5-VL-3B), SFT + GRPO (§3) | 3 B | 0.649 | .981 / .798 / .594 / .652 |
+| ViT-Tiny (as in the tiny-ViT wafer classifiers) | 5.4 M | 0.800 | .988 / .856 / .730 / .767 |
+| ResNet-18 (CNN) | 11.2 M | 0.843 | .995 / .894 / .776 / .805 |
+| **SetProgramNet** (`nt_s51`, before fine-tuning) | 23 M | **0.850** | .999 / .891 / .779 / .820 |
+| **SetProgramNet** (`nt_s51_ft`, after answer fine-tuning) | 23 M | **0.867** | .999 / .917 / .808 / .828 |
+
+Reading: most of the gain over the VLM (0.65 → 0.80–0.84) comes from the exact-label generator and the decision
+rules, which any backbone can use. The SetProgramNet architecture adds a smaller, consistent margin on top
+(+0.007 over ResNet-18, +0.050 over ViT-Tiny, largest on 3-defect wafers), its set posterior guarantees mutually
+consistent answers, and answer fine-tuning adds a further +0.017. Results: `runs/baseline/*/result.json`
+(the ResNet-18 run is summarised in `runs/baseline/resnet18_server/summary.json`).
+
+## 5. What we take from the WaferMapVQA paper
 
 - Its domain-logic reward (penalising defect answers on normal wafers) motivated our emphasis on **answer
   consistency**: our five answers are marginals of one joint distribution, so they can always be true at once.
