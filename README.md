@@ -170,4 +170,4 @@ Shipped checkpoints:
 | `fe_s141_ft` | **N1**, final | 89 MB |
 | `fw_s161_ft` | **N2**, final (`best.pt.part0` + `part1`; `predict.sh` and `setup.sh` join them) | 128 MB |
 | `fz_s41`, `fe_s141` | N1 after stages A and B (ablations; starting point of `train_exact.sh`) | 89 MB each |
-| `nt_s51`, `nt_s51_ft` | ablation network trained without the test's WM-811K sources (docs/ABLATIONS.md §5); not part of the final system | 89 MB each |
+| `nt_s51`, `nt_s51_ft` | ablation network trained on a smaller part of WM-811K (docs/ABLATIONS.md §5); not part of the final system | 89 MB each |

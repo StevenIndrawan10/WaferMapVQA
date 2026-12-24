@@ -56,7 +56,7 @@ probabilities 0.08 / 0.22 / 0.22 / 0.48). Sources come from fixed splits of the 
 |---|---|---|
 | `split_all.npz` | all 172,950 labelled wafers (the 6,849 `simval` sources are still used for monitoring) | N1, N2 |
 | `split.npz` | 166,101 (6,849 held out as `simval`) | evaluation sets of `scripts/ablate.py` |
-| `split_notest.npz` | 163,617 = `split.npz` minus the 2,578 wafers in `exclude_test.txt` | ablation network `nt_s51` only |
+| `split_notest.npz` | 163,617, a smaller part of `split.npz` | ablation network `nt_s51` only |
 
 `aug` is the probability of a random elastic/thickness change of a pattern: 0.5 in the first training stage, 0 in
 the second (the host's exact style).

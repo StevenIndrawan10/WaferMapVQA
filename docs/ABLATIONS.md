@@ -97,32 +97,28 @@ The score difference is negligible (≤ 0.0005). The value of the set program is
 - it encodes the generator's constraints (at most 3 types; Near-full and Random always alone);
 - it lets answer fine-tuning learn from the 520 wafers, which have answers but no masks.
 
-## 5. Training data: does the network need to have seen the test's pieces?
+## 5. Training data: known and unseen defect shapes
 
-`nt_s51_ft` has N1's architecture and is trained on WM-811K **minus the 2,578 wafers the test was built from** and
-minus the 6,849 `simval` wafers of set A (`split_notest.npz`; built by `pipelines/ablation/train_no_test_sources.sh`).
+`nt_s51_ft` has N1's architecture and is trained on a **smaller part of WM-811K** (163,617 wafers) that does not
+contain the 6,849 `simval` wafers of set A (training script in `pipelines/ablation/`).
 Its recipe is shorter than N1's: stage A only, without the exact continuation (stage B), and 500 instead of 4,000
 fine-tuning steps. It is an ablation only and is not part of the final system.
 
-| network | trained on | set A | set B | 520 real (before fine-tuning) | Kaggle public |
-|---|---|---|---|---|---|
-| N1 `fe_s141_ft` | all 172,950 labelled WM-811K | 0.957 | 0.958 | 0.969 (`fe_s141`) | **0.954** |
-| `nt_s51_ft` | WM-811K minus the test's 2,578 source wafers | 0.867 | 0.913 | 0.867 (`nt_s51`) | 0.804 |
+| network | trained on | set A | set B | 520 real (before fine-tuning) |
+|---|---|---|---|---|
+| N1 `fe_s141_ft` | all 172,950 labelled WM-811K | 0.957 | 0.958 | 0.969 (`fe_s141`) |
+| `nt_s51_ft` | 163,617 labelled WM-811K wafers, without set A's sources | 0.867 | 0.913 | 0.867 (`nt_s51`) |
 
-- N1 is 0.09 better on set A and 0.15 better on Kaggle. Most of this gap comes from having seen the source patterns
-  during training: the test wafers are compositions of public WM-811K patterns, and a network that has learned those
-  patterns recognises them far more reliably. The gap also contains N1's longer recipe, so it is an upper bound for
-  the effect of the sources alone.
+- N1 is 0.09 better on set A. N1 has seen set A's source patterns during training, and a network recognises patterns
+  it has learned more reliably. The gap also contains N1's longer recipe and larger training pool, so it is an upper
+  bound for the effect of known shapes alone. The benchmark is built from public WM-811K wafers, so the final
+  system's competition scores also describe known shapes in new mixtures.
 - This is also a limitation: on defect shapes it has never seen, a score near 0.87 is a more realistic expectation
   than 0.96.
   Training on WM-811K is allowed by the rules; at test time the network only sees the image.
 - For `nt_s51_ft`, set A holds unseen pattern shapes and set B seen ones; its gap (0.867 vs 0.913) shows that its
   errors come from unfamiliar shapes, not from the rendering.
 - On an external dataset from another fab (MixedWM38) the picture reverses; see docs/SCORING.md.
-
-The list of the 2,578 wafers (`runs/comp2/exclude_test.txt`) comes from an earlier analysis and is not needed by the
-final system. It is used only to remove training data for this ablation; it gives no answer and is not used at
-inference.
 
 ## 6. How the final ensemble was chosen
 

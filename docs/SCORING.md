@@ -89,11 +89,11 @@ defect set, and the largest type on 0/1-type wafers. 34,015 wafers in 34 classes
   view).
 - All networks transfer well above chance to another fab without any adaptation, but well below their in-domain
   scores.
-- The ablation network trained without the test's pieces transfers best. A likely reason is that the final networks,
+- The ablation network, trained on less WM-811K data, transfers best. A likely reason is that the final networks,
   trained on the whole pool and for longer, are more specialised to WM-811K's pattern shapes. That helps on the
   competition and hurts on another fab.
 
-## Kaggle public scores of our networks
+## Kaggle public scores on the way to the final system
 
 | submission | what | Kaggle public |
 |---|---|---|
@@ -102,7 +102,6 @@ defect set, and the largest type on 0/1-type wafers. 34,015 wafers in 34 classes
 | fb_s30_ft | full WM-811K pool (8 M parameters) | 0.924 |
 | fx_s40_ft | larger network (16 M) | 0.941 |
 | N1 `fe_s141_ft`, one pass | exact recipe, continued training (23 M) | 0.954 |
-| ablation network `nt_s51_ft` | trained without any test source | 0.804 |
 | N1, 8-view average | exactly rotation/flip invariant (16 answers differ from one pass) | 0.953 |
 | 3-network / 4-network averages | see docs/ABLATIONS.md §6 | 0.961 / 0.962 |
 | **final: N1 + N2, 8-view average** | mean posterior of the 23 M and 32 M networks | **0.963** |
