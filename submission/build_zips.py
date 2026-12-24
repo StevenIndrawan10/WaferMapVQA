@@ -25,6 +25,9 @@ README = """# WaferMapVQA submission: {name}
 {desc}. Kaggle public leaderboard: {score}. Full code, training and documentation:
 https://github.com/StevenIndrawan10/WaferMapVQA
 
+- Model: SetProgramNet, two networks (23.25 M + 32.10 M). Parameter count: 55.35 M in total.
+- Peak GPU memory at inference: 0.7 GB allocated by PyTorch (limit 24 GB). Time: about 5.5 minutes for the 1,000 test
+  wafers on an RTX 4060 laptop GPU.
 - Visual method: every answer is predicted from the test image itself. The image is decoded into its 40x40 die
   grid; SetProgramNet (a p4m group-equivariant U-Net) outputs one posterior over the 44
   admissible defect sets, and each letter is chosen by a balanced-accuracy rule. No lookup, matching or hashing
