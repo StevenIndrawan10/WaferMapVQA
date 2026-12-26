@@ -37,8 +37,8 @@ The leaderboard scores (0.963 public, 0.951 private) come from Kaggle and can on
 ## Notes
 
 - **Drift of the normalization weights (Section VI).** For a scale or shift with 8 orientation copies we take the range
-  over the copies divided by the mean absolute value. The report's 9–16 % is the range over the first five
-  normalization layers of N1 (scales). Over all 23 layers the scales differ by 15 % on average and the shifts by 45 %.
+  over the copies divided by the mean absolute value. The report's 15 % is the mean over
+  all layers of N1 for the scales; the shifts drift by 45 % on average.
 - **Training time (Table VII).** Stages A and B are in the logs. Stage C was timed by hand: about 10 minutes for N1 and
   2 hours for N2.
 - **Interval ends** are bootstrap estimates and can move by 0.001 with another random seed.

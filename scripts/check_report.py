@@ -58,7 +58,7 @@ def set_a():
     W500 = r.multinomial(500, np.ones(n) / n, 4000).astype(float)
     src = "runs/predictions/set_a (scripts/predict_set_a.py, vlm_baseline.py)"
     table = {"VLM, real wafers only": ("vlm_real_grpo", 0.524, 0.517, 0.531),
-             "VLM, SFT": ("vlm_gen_sft", 0.641, 0.635, 0.648),
+             "VLM, SFT": ("vlm_gen_sft", 0.641, 0.634, 0.648),
              "VLM, SFT + GRPO": ("vlm_gen_grpo", 0.649, 0.642, 0.656),
              "ViT-Tiny": ("vit_tiny", 0.800, 0.792, 0.807),
              "ResNet-18": ("resnet18", 0.843, 0.837, 0.849),
@@ -173,8 +173,7 @@ def rotation_and_external():
     check("Sec. V-E", "N1, one view: most answers changed", 31, max(one), 0, src)
     check("Sec. VI", "N1, one view: mean answers changed", 28, np.mean(one), 0, src)
     scale = J["group_norm_drift_N1 (one value per layer)"]["scale"]
-    check("Sec. VI", "drift of the normalization scale (%), lowest of the first five layers", 9, 100 * min(scale[:5]), 0, src)
-    check("Sec. VI", "drift of the normalization scale (%), highest of the first five layers", 16, 100 * max(scale[:5]), 0, src)
+    check("Sec. VI", "drift of the normalization scale (%), mean over all layers of N1", 15, 100 * np.mean(scale), 0, src)
     fin = J["final, 8 fixed views"]
     check("Sec. V-E", "final system: most answers changed", 0, max(v["changed"] for v in fin.values()), 0, src)
     check("Sec. V-E", "final system: different output files", 1, len({v["md5"] for v in fin.values()}), 0, src)

@@ -8,7 +8,7 @@ Made by `python scripts/check_report.py --markdown docs/PAPER_NUMBERS.md`.
 | Table II | VLM, real wafers only, interval low | 0.517 | 0.51677 | runs/predictions/set_a (scripts/predict_set_a.py, vlm_baseline.py) |
 | Table II | VLM, real wafers only, interval high | 0.531 | 0.53074 | runs/predictions/set_a (scripts/predict_set_a.py, vlm_baseline.py) |
 | Table II | VLM, SFT, score | 0.641 | 0.64113 | runs/predictions/set_a (scripts/predict_set_a.py, vlm_baseline.py) |
-| Table II | VLM, SFT, interval low | 0.635 | 0.63449 | runs/predictions/set_a (scripts/predict_set_a.py, vlm_baseline.py) |
+| Table II | VLM, SFT, interval low | 0.634 | 0.63449 | runs/predictions/set_a (scripts/predict_set_a.py, vlm_baseline.py) |
 | Table II | VLM, SFT, interval high | 0.648 | 0.64772 | runs/predictions/set_a (scripts/predict_set_a.py, vlm_baseline.py) |
 | Table II | VLM, SFT + GRPO, score | 0.649 | 0.64907 | runs/predictions/set_a (scripts/predict_set_a.py, vlm_baseline.py) |
 | Table II | VLM, SFT + GRPO, interval low | 0.642 | 0.64201 | runs/predictions/set_a (scripts/predict_set_a.py, vlm_baseline.py) |
@@ -139,8 +139,7 @@ Made by `python scripts/check_report.py --markdown docs/PAPER_NUMBERS.md`.
 | Sec. V-E | N1, one view: fewest answers changed | 24 | 24 | runs/ablation/rotation.json (scripts/rotation_test.py) |
 | Sec. V-E | N1, one view: most answers changed | 31 | 31 | runs/ablation/rotation.json (scripts/rotation_test.py) |
 | Sec. VI | N1, one view: mean answers changed | 28 | 28 | runs/ablation/rotation.json (scripts/rotation_test.py) |
-| Sec. VI | drift of the normalization scale (%), lowest of the first five layers | 9 | 9 | runs/ablation/rotation.json (scripts/rotation_test.py) |
-| Sec. VI | drift of the normalization scale (%), highest of the first five layers | 16 | 16 | runs/ablation/rotation.json (scripts/rotation_test.py) |
+| Sec. VI | drift of the normalization scale (%), mean over all layers of N1 | 15 | 15 | runs/ablation/rotation.json (scripts/rotation_test.py) |
 | Sec. V-E | final system: most answers changed | 0 | 0 | runs/ablation/rotation.json (scripts/rotation_test.py) |
 | Sec. V-E | final system: different output files | 1 | 1 | runs/ablation/rotation.json (scripts/rotation_test.py) |
 | Table VI | N1, Q1 | 0.652 | 0.65188 | runs/ext/mixed_fe_s141_ft.json (pipelines/external_test.sh) |
