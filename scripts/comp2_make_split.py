@@ -1,14 +1,8 @@
-"""Leak-free protocol. Finds the WM-811K wafers that the LABELLED competition wafers (train + examples) were
-built from and removes them from the training pool. Test images are never read here.
-
-pools written to runs/comp2/split.npz (index arrays into wm811k.npz):
-  train    used to generate training wafers
-  simval   wafers never used in training (sources of labelled wafers + random whole lots): generates the simulated
-           validation set used for checkpoint selection and decision priors
-The 520 real labelled wafers are then only used for reporting.
+"""Recover the construction of the answered wafers, check the Q3 / Q4 rules on them (report Section III-C) and
+write runs/comp2/split.npz: "train" and the held-out "simval" WM-811K wafers. Test images are never read.
 """
 import argparse, json, os
-import _bootstrap  # noqa: F401
+import _bootstrap
 import numpy as np
 import torch
 from prism.comp import rules as RL
@@ -31,10 +25,10 @@ L = [w.label(sheet) for w in W]
 z = np.load(a.wm, allow_pickle=True)
 grids, label, lot = z["grids"], z["label"], z["lot"]
 none_i, def_i = np.nonzero(label == "none")[0], np.nonzero(label != "none")[0]
-ok_dim = np.array([max(g.shape) <= 52 for g in grids])      # no source or background is larger
+ok_dim = np.array([max(g.shape) <= 52 for g in grids])
 none_i, def_i = none_i[ok_dim[none_i]], def_i[ok_dim[def_i]]
 
-# backgrounds: same on-die mask, failing dies a subset; keep the largest (ties kept)
+# backgrounds: same wafer outline, failing dies a subset
 by = {}
 for i, w in enumerate(W):
     for t in D4:
@@ -54,7 +48,7 @@ for k in none_i:
 bg = set(int(k) for n, ks in best.values() for k in ks[:20])
 print(f"[split] backgrounds found for {len(best)}/{len(W)} labelled wafers")
 
-# defect sources: extracted pattern (clipped to the dies) fully inside the failing dies
+# patterns: all their dies must fail on the wafer
 R = np.stack([R2.native_pattern40(grids[k], str(label[k])) for k in def_i])
 P = torch.from_numpy(R).to(dev).float()
 cls = np.array([TYPES.index(str(label[k])) for k in def_i])
@@ -95,7 +89,7 @@ for i, (w, l) in enumerate(zip(W, L)):
     fails = (w.grid == 2).flatten()
     bgm = np.zeros_like(fails)
     g40 = RL.resize40(grids[best[i][1][0]])
-    for t in D4:                               # orientation in which the background is a subset
+    for t in D4:
         m = apply_grid(g40, t)
         if ((m > 0) == (w.grid > 0)).all() and not ((m == 2).flatten() & ~fails).any():
             bgm = (m == 2).flatten(); break
@@ -107,10 +101,9 @@ for i, (w, l) in enumerate(zip(W, L)):
     for t in D4:
         v = apply_torch(P, t).reshape(len(P), -1)
         tot, hitn = v @ on, v @ fl
-        # pieces under 8 dies may be dropped by the clip filter, so allow some misses, then check exactly
         ok = (tot - hitn < np_tol) & (hitn >= 8)
         if l["count"] == 1:
-            ok &= v @ resid > resid.sum() - 0.5      # one pattern must explain everything
+            ok &= v @ resid > resid.sum() - 0.5
         ok &= ~(torch.from_numpy(np.isin(cls, absent)).to(dev))
         h = torch.nonzero(ok).flatten().cpu().numpy()
         for j in h:
@@ -124,7 +117,7 @@ for i, (w, l) in enumerate(zip(W, L)):
     if cv:
         n_exact += 1
         dec[w.image_id] = [[(int(def_i[ids[j]]), C[j].reshape(40, 40)) for j in c] for c in cv[:30]]
-        if len(cv) > 30:   # ambiguous: keep the covers with the largest patterns
+        if len(cv) > 30:
             cv = sorted(cv, key=lambda c: -min(C[j].sum() for j in c))[:30]
         src |= {int(def_i[ids[j]]) for c in cv for j in c}
     else:

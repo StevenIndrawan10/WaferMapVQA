@@ -50,14 +50,15 @@ leaderboard (docs/ABLATIONS.md §6).
 | answers changed when every test image is rotated or flipped (7 transforms) | **0 / 5,000** |
 | **Kaggle public (500 wafers)** | **0.963** |
 | reference file | `reference/ensemble_d4_submission.csv`, md5 `d0b71cdba6ba5d05264959605689c792` |
-| TA kit, RTX 4060, torch 2.7.1 | 331 s, 0.69 GB peak GPU memory (torch), agreement 1.0 |
+| **Kaggle private (the other 500 wafers)** | **0.951** (1st place) |
+| TA kit, RTX 4060, torch 2.7.1 | 277 s, 0.69 GB peak GPU memory (torch), 1,310 MiB for the whole process, agreement 1.0 |
 
 How each component contributes, and how the ensemble was chosen: docs/ABLATIONS.md.
 
 ## Rotation and flip invariance
 
 The TA may re-run `inference.py` on rotated or flipped test images, which changes no true answer. We ran exactly this
-with the built kit (`dist/ensemble_d4.zip`, the TA's `run_submission.py` setup) for all 7 non-identity transforms
+with the built kit (`dist/submission.zip`, the TA's `run_submission.py` setup) for all 7 non-identity transforms
 (90/180/270° rotations, horizontal and vertical flips, both diagonal flips), on pixel-exact transformed copies of the
 1,000 test PNGs:
 
@@ -72,7 +73,7 @@ exact rotations of the originals.
 ## External test: MixedWM38
 
 MixedWM38 (Wang et al., IEEE TSM 2020) is a public mixed-type wafer dataset from a **different fab** (partly
-GAN-balanced), never used for training or model selection (`scripts/external_mixedwm38.py`; results in `runs/ext/`).
+GAN-balanced; 38,015 wafers, 38 labels: 1 normal, 8 single types, 13 pairs, 12 triples, 4 with four types), never used for training or model selection (`scripts/external_mixedwm38.py`; results in `runs/ext/`).
 Only questions whose answer follows from its image-level labels can be scored: Q1, Q2 (competition-style), the exact
 defect set, and the largest type on 0/1-type wafers. 34,015 wafers in 34 classes within the competition's set space
 (per-class mean, so every class counts equally; one view per wafer):

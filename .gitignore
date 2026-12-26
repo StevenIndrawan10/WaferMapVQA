@@ -3,9 +3,17 @@
 /dist/
 __pycache__/
 *.pyc
+/.venv/
+/runs/re_*
 /runs/comp2/out_*/
 /runs/comp2/re_*
-/.venv/
-/runs/comp2/fw_s161_ft/best.pt
+/runs/baseline/re_*
 /runs/ext/*.npz
-/runs/ablation/partial.json
+# joined from parts or downloaded by get_extra_weights.sh
+/runs/comp2/fw_s161_ft/best.pt
+/runs/comp2/fw_s161/best.pt*
+/runs/comp2/fc_s141_ft/best.pt
+/runs/comp2/fe_s142_ft/best.pt
+/runs/comp2/sp_s0/best.pt
+/runs/baseline/*/best.pt
+/runs/extra_weights.sha256

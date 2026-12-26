@@ -1,17 +1,7 @@
-"""Baselines: a standard ResNet-18 (CNN) or a tiny Vision Transformer with five answer heads, trained on exactly the
-data SetProgramNet trains on. ARCH=resnet18 (default) or ARCH=vit_tiny (ViT-Tiny: 4x4 patches -> 100 tokens, width
-192, 12 layers, 3 heads, ~5.5 M parameters, as in the tiny-ViT wafer classifiers).
+"""ResNet-18 / ViT-Tiny with five answer heads, trained on SetProgramNet's data stream (report Table II).
 
-Purpose: separate the contribution of the network (equivariant U-Net + set program) from that of the generated data.
-Same as the ablation network nt_s51 (docs/ABLATIONS.md §5): generator, training sources (configs/comp2_5090_notest40.yaml:
-split_notest.npz, so set A's sources are never seen), augmentation, 4-channel input (prism.comp2.net.encode), batch
-256, AdamW, learning rate, weight decay, EMA, and the decision rules (prism.comp2.evalsim). Differences: the network
-(ResNet-18, CIFAR-style stem for 40x40 inputs, ~11 M parameters) and its outputs (independent heads instead of a set
-posterior; Q2 from independent per-type presence probabilities), and no answer fine-tuning on the 520 real wafers, so
-compare it with nt_s51 before fine-tuning (set A 0.8497).
-
-  [ARCH=vit_tiny] python scripts/baseline_cnn_vit.py runs/baseline/<name> [steps]
-Writes ckpt.pt (resumable), log.txt and result.json (set A: one view and 8-view average)."""
+ARCH=resnet18|vit_tiny python scripts/baseline_cnn_vit.py runs/baseline/<name> 150000
+"""
 import json
 import math
 import os
@@ -19,25 +9,20 @@ import sys
 import time
 
 sys.path.insert(0, ".")
-import numpy as np  # noqa: E402
-import torch  # noqa: E402
-import torch.nn as nn  # noqa: E402
-import torch.nn.functional as F  # noqa: E402
-import torchvision  # noqa: E402
-import yaml  # noqa: E402
-from torch.utils.data import DataLoader  # noqa: E402
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import torchvision
+import yaml
+from torch.utils.data import DataLoader
 
-from prism.comp2 import engine as E  # noqa: E402
-from prism.comp2.evalsim import report  # noqa: E402
-from prism.comp2.gen import Stream  # noqa: E402
-from prism.comp2.net import encode  # noqa: E402
-from prism.geometry import D4, apply_torch  # noqa: E402
+from prism.comp2 import engine as E
+from prism.comp2.evalsim import report
+from prism.comp2.gen import Stream
+from prism.comp2.net import encode
+from prism.geometry import D4, apply_torch
 
-OUT = sys.argv[1]
-STEPS = int(sys.argv[2]) if len(sys.argv) > 2 else 60000
-os.makedirs(OUT, exist_ok=True)
-cfg = yaml.safe_load(open("configs/comp2_5090_notest40.yaml"))
-cfg.update(shared_pool=True, num_workers=int(os.environ.get("WORKERS", 5)))
 HEADS = {"count": 4, "edge": 3, "share": 4, "largest": 9, "presence": 8}
 
 
@@ -60,14 +45,14 @@ class ViTTiny(nn.Module):
         return self.head(self.norm(self.enc(z)[:, 0]))
 
 
-class ResNetVQA(nn.Module):
-    def __init__(self):
+class FiveHeads(nn.Module):
+    def __init__(self, arch):
         super().__init__()
-        if os.environ.get("ARCH", "resnet18") == "vit_tiny":
+        if arch == "vit_tiny":
             self.m = ViTTiny()
         else:
             m = torchvision.models.resnet18(num_classes=sum(HEADS.values()))
-            m.conv1 = nn.Conv2d(4, 64, 3, 1, 1, bias=False)   # 40x40 input: no stride-2 stem, no max-pool
+            m.conv1 = nn.Conv2d(4, 64, 3, 1, 1, bias=False)  # small input: no stride-2 stem, no max-pool
             m.maxpool = nn.Identity()
             self.m = m
 
@@ -101,28 +86,33 @@ def posterior(model, grids, views):
 
 
 def main():
+    out, steps = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 150000
+    arch = os.environ.get("ARCH", "resnet18")
+    os.makedirs(out, exist_ok=True)
+    cfg = yaml.safe_load(open("configs/comp2_5090_notest40.yaml"))
+    cfg.update(shared_pool=True, num_workers=int(os.environ.get("WORKERS", 5)))
     torch.manual_seed(0)
     dev = torch.device("cuda")
-    model = ResNetVQA().to(dev)
+    model = FiveHeads(arch).to(dev)
     ema = torch.optim.swa_utils.AveragedModel(model, multi_avg_fn=torch.optim.swa_utils.get_ema_multi_avg_fn(cfg["ema"]))
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     warm = 1000
     sched = torch.optim.lr_scheduler.LambdaLR(
-        opt, lambda s: min(1, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(s, STEPS) / STEPS)))
+        opt, lambda s: min(1, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(s, steps) / steps)))
     step = 0
-    ck = f"{OUT}/ckpt.pt"
+    ck = f"{out}/ckpt.pt"
     if os.path.exists(ck):
         st = torch.load(ck, map_location=dev)
         model.load_state_dict(st["model"]); ema.load_state_dict(st["ema"]); opt.load_state_dict(st["opt"])
         sched.load_state_dict(st["sched"]); step = st["step"]
-    log = open(f"{OUT}/log.txt", "a")
-    print(f"[{os.environ.get('ARCH', 'resnet18')}] {sum(p.numel() for p in model.parameters()) / 1e6:.2f} M parameters, steps {step}->{STEPS}",
+    log = open(f"{out}/log.txt", "a")
+    print(f"[{arch}] {sum(p.numel() for p in model.parameters()) / 1e6:.2f} M parameters, steps {step}->{steps}",
           file=log, flush=True)
     dl = DataLoader(Stream(cfg, seed=7, start=step), batch_size=None, num_workers=cfg["num_workers"],
                     persistent_workers=True, prefetch_factor=2)
     t0, run = time.time(), {}
     for b in dl:
-        if step >= STEPS:
+        if step >= steps:
             break
         g = b["grid"].to(dev, non_blocking=True).long()
         with torch.autocast("cuda", dtype=torch.bfloat16):
@@ -137,20 +127,20 @@ def main():
         step += 1
         run["loss"] = 0.98 * run.get("loss", loss.item()) + 0.02 * loss.item()
         if step % 500 == 0:
-            print(f"step {step}/{STEPS} loss {run['loss']:.4f} {time.time() - t0:.0f}s", file=log, flush=True)
-        if step % 5000 == 0 or step == STEPS:
+            print(f"step {step}/{steps} loss {run['loss']:.4f} {time.time() - t0:.0f}s", file=log, flush=True)
+        if step % 5000 == 0 or step == steps:
             torch.save({"model": model.state_dict(), "ema": ema.state_dict(), "opt": opt.state_dict(),
                         "sched": sched.state_dict(), "step": step}, ck)
-    # evaluation on set A (sources never seen in training), EMA weights as for SetProgramNet
     ecfg = {**yaml.safe_load(open("configs/comp2_5090.yaml")), "split": "runs/comp2/split.npz"}
     sv = E.SimVal(ecfg, 4096, 777, "simval")
     net = ema.module
+    torch.save({"state_dict": net.state_dict(), "arch": arch, "step": step}, f"{out}/best.pt")
     res = {"steps": step, "params_M": sum(p.numel() for p in net.parameters()) / 1e6}
     for v in ("single", "d4"):
         res[v] = report(posterior(net, sv.grids, v), sv)
         print(f"set A [{v}] score {res[v]['score']:.4f} "
               f"by count {[round(res[v]['by_count'][str(c)]['mean5'], 3) for c in range(4)]}", file=log, flush=True)
-    json.dump(res, open(f"{OUT}/result.json", "w"), indent=1, default=float)
+    json.dump(res, open(f"{out}/result.json", "w"), indent=1, default=float)
 
 
 if __name__ == "__main__":

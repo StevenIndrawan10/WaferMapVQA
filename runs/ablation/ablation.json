@@ -1,6 +1,6 @@
 {
  "fz_s41|single": {
-  "desc": "base network (150k steps, aug 0.5)",
+  "desc": "N1 after stage A",
   "held-out sources": {
    "Q1": 0.965535523195266,
    "Q2": 0.976516509816568,
@@ -119,7 +119,7 @@
   }
  },
  "fe_s141|single": {
-  "desc": "+ exact continuation (25k, aug 0, 'seen' selection)",
+  "desc": "N1 after stage B",
   "held-out sources": {
    "Q1": 0.9764265674808039,
    "Q2": 0.9831650584619674,
@@ -238,7 +238,7 @@
   }
  },
  "fe_s141_ft|single": {
-  "desc": "+ answer fine-tuning (= exact)",
+  "desc": "N1",
   "held-out sources": {
    "Q1": 0.9755401732802194,
    "Q2": 0.9826394680971007,
@@ -347,7 +347,7 @@
   }
  },
  "fe_s141_ft|canon8": {
-  "desc": "+ answer fine-tuning (= exact)",
+  "desc": "N1",
   "held-out sources": {
    "Q1": 0.975755890853669,
    "Q2": 0.9832682199622003,
@@ -456,7 +456,7 @@
   }
  },
  "nt_s51|single": {
-  "desc": "generalist before fine-tuning",
+  "desc": "held-out network, before fine-tuning",
   "held-out sources": {
    "Q1": 0.8725527488622892,
    "Q2": 0.8871262568842756,
@@ -575,7 +575,7 @@
   }
  },
  "nt_s51_ft|single": {
-  "desc": "generalist",
+  "desc": "held-out network",
   "held-out sources": {
    "Q1": 0.8908257743895488,
    "Q2": 0.9043210325177596,
@@ -684,7 +684,7 @@
   }
  },
  "nt_s51_ft|canon8": {
-  "desc": "generalist",
+  "desc": "held-out network",
   "held-out sources": {
    "Q1": 0.8921942828291382,
    "Q2": 0.904405132517,
@@ -793,7 +793,7 @@
   }
  },
  "fw_s161_ft|single": {
-  "desc": "network 2 (fields 48, 32 M), full recipe",
+  "desc": "N2",
   "held-out sources": {
    "Q1": 0.9776365380415633,
    "Q2": 0.9826249298054126,
@@ -902,7 +902,7 @@
   }
  },
  "fw_s161_ft|canon8": {
-  "desc": "network 2 (fields 48, 32 M), full recipe",
+  "desc": "N2",
   "held-out sources": {
    "Q1": 0.9772219307885807,
    "Q2": 0.9829030165684827,
@@ -1011,7 +1011,7 @@
   }
  },
  "fe_s141_ft+fw_s161_ft|single": {
-  "desc": "final: mean of network 1 and network 2",
+  "desc": "final: mean of N1 and N2",
   "held-out sources": {
    "Q1": 0.9803971765327051,
    "Q2": 0.9849939064619369,
@@ -1120,7 +1120,7 @@
   }
  },
  "fe_s141_ft+fw_s161_ft|canon8": {
-  "desc": "final: mean of network 1 and network 2",
+  "desc": "final: mean of N1 and N2",
   "held-out sources": {
    "Q1": 0.9802438022995762,
    "Q2": 0.9849847374685149,

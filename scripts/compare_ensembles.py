@@ -1,19 +1,13 @@
-"""Compare a few candidate ensembles (plain averaging) on simulated wafers built like the test:
-the host synthesised the test from WM-811K, so the wafers here are generated from the FULL WM-811K pool
-(runs/comp2/split_all.npz), with the test-like defect-count mix. No labelled or test wafer is used.
+"""Compare network averages on generated wafers: choose on seed 4242, report on seed 999.
 
-The winner is chosen on one simulated set (seed 4242) and reported on an independent one (seed 999).
-
-python scripts/compare_ensembles.py --group run3=sp_s0_ft,sp_s1_ft,sp_s2_ft --group full=fp_s20_ft,fb_s30_ft \
-       [--split runs/comp2/split_all.npz] [--n 4096] [--out runs/comp2/compare5]
-Writes <out>/compare.json ("best": name and tags).
+python scripts/compare_ensembles.py --group name=tag1,tag2 [--group ...] --out runs/comp2/compare
 """
 import argparse
 import json
 import os
 import time
 
-import _bootstrap  # noqa: F401
+import _bootstrap
 import numpy as np
 
 from prism.comp2 import engine as E

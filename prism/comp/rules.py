@@ -1,18 +1,7 @@
-"""Question definitions (kickoff slide 5) and the defect-extraction rule of the generator.
-
-All constants here were recovered from the training data (scripts/comp_reverse_engineer.py):
-  * maps are WM-811K wafers resized to 40x40 with centre-sampled nearest neighbour, then a random
-    rotation / flip (49/50 train normals match a WM-811K 'none' wafer exactly);
-  * a defect type is a real WM-811K defect wafer of that class, resized + transformed the same way,
-    whose failing dies are denoised (8-connected clusters >= CC_MIN dies; Near-full and Random keep
-    all failing dies) and OR-ed onto the normal wafer;
-  * Q3 judges each type by its largest 8-connected region: rings / very large regions by the median
-    distance of their dies, other regions by their centre; edge zone = beyond 0.75 R, R = sqrt(area/pi).
-"""
+"""Question texts, image resizing and the Q5 cause sheet."""
 import numpy as np
 from scipy import ndimage
 
-from ..constants import TYPES
 
 S8 = ndimage.generate_binary_structure(2, 2)
 
@@ -22,7 +11,7 @@ RING_TYPES = ("Donut", "Edge-Ring")
 LARGE_FRAC = 0.3
 EDGE_R = 0.75
 
-SHARE_BINS = [0.38, 0.49, 0.64]          # Q4 option boundaries
+SHARE_BINS = [0.38, 0.49, 0.64]  # Q4 option boundaries
 SHARE_TEXT = ["Less than 38%", "38% to less than 49%", "49% to less than 64%", "64% or more"]
 EDGE_TEXT = ["0", "1", "2 or more"]
 COUNT_TEXT = ["0", "1", "2", "3"]
@@ -38,7 +27,6 @@ def resize40(a: np.ndarray, n: int = 40) -> np.ndarray:
 
 
 def extract_pattern(fail40: np.ndarray, cls: str, cc_min: int = CC_MIN) -> np.ndarray:
-    """Defect dies of a (resized) defect wafer."""
     if cls in KEEP_ALL:
         return fail40.copy()
     lab, n = ndimage.label(fail40, structure=S8)
@@ -86,17 +74,6 @@ def answers_from_latent(grid: np.ndarray, masks: dict) -> dict:
         "largest": largest,
     }
 
-
-def type_vector(types):
-    v = np.zeros(len(TYPES), np.float32)
-    for t in types:
-        v[TYPES.index(t)] = 1
-    return v
-
-
-# ----------------------------------------------------------------------------------------------
-# Q5: cause reference sheet
-# ----------------------------------------------------------------------------------------------
 
 def load_cause_sheet(path):
     import csv

@@ -1,29 +1,22 @@
-"""Figures for the report, from files shipped in this repository (no test images: the competition data may not be
-redistributed). Run from the repository root:  python scripts/make_figures.py   -> docs/figures/*.png
-
-  fig_generator.png      wafers rendered by the inverse generator from public WM-811K, with each pattern's mask
-  fig_training.png       held-out simulated score during training, both networks of the final system
-  fig_kaggle.png         Kaggle public score of our visual submissions
-  fig_ablation.png       the final system's components on the simulated evaluation sets (runs/ablation/ablation.json)
-"""
+"""Figures of the documentation (docs/figures)."""
 import csv
 import json
 import os
 import sys
 
 sys.path.insert(0, ".")
-import matplotlib  # noqa: E402
+import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import yaml  # noqa: E402
-from matplotlib.colors import ListedColormap  # noqa: E402
-from matplotlib.patches import Patch  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+import yaml
+from matplotlib.colors import ListedColormap
+from matplotlib.patches import Patch
 
 OUT = "docs/figures"
 os.makedirs(OUT, exist_ok=True)
-S1, S2, S3 = "#257de0", "#f47230", "#00b894"     # categorical slots 1-3 (validated all-pairs, light surface)
+S1, S2, S3 = "#257de0", "#f47230", "#00b894"
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
                      "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,

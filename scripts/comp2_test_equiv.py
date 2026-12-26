@@ -1,5 +1,5 @@
-"""Numerical check that every answer of the network is invariant under the 8 rotations / reflections."""
-import _bootstrap  # noqa: F401
+"""Check that an untrained network is invariant to the 8 rotations / flips."""
+import _bootstrap
 import torch
 
 from prism.comp2.net import SetProgramNet

@@ -1,4 +1,4 @@
-"""Exact wafer generator (rules.py) with deterministic seeds and a leak-free source split."""
+"""Generator of training wafers from WM-811K, with exact masks and answers."""
 import itertools
 import json
 
@@ -12,13 +12,10 @@ from ..geometry import D4, apply_grid
 from .rules import filter_cc, labels, native_pattern, place
 
 SOLO = ("Near-full", "Random")
-# Sampling weights of sets with k types. All 15 pairs / 20 triples of the six mixable types are admissible, so any
-# unseen combination can be predicted; two kinds are down-weighted:
-#   * Edge-Loc with Edge-Ring (never seen together in the labelled wafers, hard to tell apart by definition)
-#   * the four triples that do occur in the labelled data (the kickoff slides say test triples are unseen ones)
+# expected to be rare in the test: Edge-Loc with Edge-Ring, and the four triples already in the answered wafers
 RARE = 0.3
-MAX_DIM = 52  # no recovered source or background is larger
-MIN_AREA, MIN_EXCL = 15, 0.5  # every labelled multi-type wafer that decomposes exactly satisfies both
+MAX_DIM = 52
+MIN_AREA, MIN_EXCL = 15, 0.5  # min. dies per pattern, min. share of dies not hidden by other patterns
 SEEN_TRIPLES = (("Center", "Donut", "Scratch"), ("Edge-Loc", "Loc", "Scratch"), ("Center", "Edge-Ring", "Scratch"),
                 ("Donut", "Edge-Ring", "Scratch"))
 
@@ -44,8 +41,6 @@ def set_weight(s):
 
 
 class Pool:
-    """Pre-computed 40x40 normals and native-filtered defect patterns."""
-
     def __init__(self, wm, split=None, part="train", bg_stats=None, max_normals=60000, seed=0):
         z = np.load(wm, allow_pickle=True)
         grids, label = z["grids"], z["label"]
@@ -82,11 +77,7 @@ AUG_DEFAULT = {"scale": 0.06, "shift": 0.02, "drop": 0.08, "elastic": 0.0, "morp
 
 
 def augment_native(m, r, p=None):
-    """New plausible pattern from a real one: any-angle rotation (wafers are round, defect angle is arbitrary), mild
-    scaling and shift in wafer-normalised coordinates, sampled on the source's own die grid (keeps die texture),
-    plus a few random die losses. Optional (p['elastic'] > 0): a smooth random deformation field, and
-    (p['morph'] > 0): with that probability, grow or shrink the pattern by one die, so the network cannot memorise
-    the exact outline of each source pattern."""
+    """Vary a pattern: any-angle rotation, small scale and shift, random die loss."""
     p = {**AUG_DEFAULT, **(p or {})}
     h, w = m.shape
     y, x = np.mgrid[0:h, 0:w]
@@ -95,7 +86,7 @@ def augment_native(m, r, p=None):
     dy, dx = r.normal(0, p["shift"], 2)
     c, s = np.cos(a) / sc, np.sin(a) / sc
     yy, xx = c * y - s * x + dy, s * y + c * x + dx
-    if p["elastic"] > 0:  # low-frequency displacement: 4x4 random offsets, bilinear upsampling
+    if p["elastic"] > 0:
         from scipy.ndimage import zoom
         for arr in (yy, xx):
             arr += zoom(r.normal(0, p["elastic"], (4, 4)), (h / 4, w / 4), order=1)[:h, :w]
@@ -143,7 +134,7 @@ class Generator:
                 if m.sum() < MIN_AREA:
                     break
                 masks[t] = m
-            if len(masks) < len(s) or not self.visible(masks):  # too small / hidden by the others: draw again
+            if len(masks) < len(s) or not self.visible(masks):
                 continue
             for m in masks.values():
                 fail = fail | m
@@ -179,8 +170,7 @@ class Stream(IterableDataset):
 
     def __init__(self, cfg, seed, start=0):
         self.cfg, self.seed, self.start = cfg, seed, start
-        # shared_pool: build the read-only WM-811K pool once in the parent; forked workers share its memory instead of
-        # each building a copy (~700 MB each). The wafers produced are the same; only the RAM use changes.
+        # one read-only pool shared by all workers (saves RAM, same wafers)
         self.pool = None
         if cfg.get("shared_pool"):
             self.pool = Pool(cfg["wm811k"], cfg.get("split"), "train", cfg.get("bg_stats"), cfg.get("max_normals", 60000), seed)

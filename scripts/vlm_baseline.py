@@ -1,24 +1,10 @@
-"""Reproduction of Lin, Hwang & Lai, "A Multimodal Vision-Language Framework for Yield-Oriented and Explainable
-Wafer Defect Reasoning" (ASMC 2026) on the CS6550 WaferMapVQA task, for a fair comparison with SetProgramNet.
+"""The WaferMapVQA VLM recipe (Qwen2.5-VL-3B, LoRA, SFT then GRPO) on this task (report Table II).
 
-Paper recipe kept: Qwen2.5-VL-3B-Instruct; each question is an independent multiple-choice instance; the model
-outputs one option letter; LoRA post-training, SFT first, then GRPO with R = R_fmt + R_acc + R_dom
-(R_fmt = 0.2 * valid letter, R_acc = w(Q) * correct, R_dom = -0.5 * [no defect] * [question > Q1] * wrong);
-GRPO runs on a nested subset of the SFT pool; the answer is the argmax letter.
-
-Arms
-  real : the 500 labelled competition wafers only (2,500 QA)
-  gen  : the 500 labelled wafers + 8,000 wafers from OUR inverse generator (training sources only) = same data
-         SetProgramNet learns from, so the comparison isolates the model.
-Evaluation: simulated set A (4,096 wafers, seed 777) from the 'simval' sources of split.npz, which neither arm saw.
-The fair SetProgramNet counterpart is the ablation network nt_s51 (docs/ABLATIONS.md §5), which also never saw them;
-the final networks were trained on all of WM-811K. Also writes a Kaggle submission file for the real test set.
-Score = (mean balanced accuracy of Q1-Q4 + 0.1 * balanced accuracy of Q5) / 1.1, as in the competition.
-
-usage (from the repository root; outputs go to ~/paperrepro):
-  python scripts/repro_lin2026.py data
-  python scripts/repro_lin2026.py train --arm gen --gpu 0
-  python scripts/repro_lin2026.py eval  --arm gen --gpu 0 [--stage sft|grpo]
+python scripts/vlm_baseline.py data
+python scripts/vlm_baseline.py train --arm gen|real
+python scripts/vlm_baseline.py eval  --arm gen|real --stage sft|grpo
+eval also writes vlm_<arm>_<stage>.npz, the answers stored in runs/predictions/set_a/.
+Arms: real = 500 answered wafers; gen = the same + 8,000 generated wafers.
 """
 import argparse, csv, json, math, os, random, sys, time
 
@@ -34,10 +20,9 @@ COL = np.array([[0, 0, 0], [128, 128, 128], [200, 0, 0]], np.uint8)
 
 
 def render(grid):
-    return np.kron(COL[grid.astype(np.int64)], np.ones((8, 8, 1), np.uint8))  # 40x40 -> 320x320, exact test style
+    return np.kron(COL[grid.astype(np.int64)], np.ones((8, 8, 1), np.uint8))
 
 
-# ------------------------------------------------------------------------------------------------ data
 def make_data():
     import yaml
     from prism.comp2 import engine as E
@@ -56,7 +41,7 @@ def make_data():
     opt["Q4"] = [opt["Q4"][L] for L in LET]
 
     def qa(grid_id, count, edge, share, q2, largest, r):
-        o2 = [TYPES[s] for s in q2[0]] + [NONE_Q2]   # make_q2: index 3 = none; the competition shuffles positions
+        o2 = [TYPES[s] for s in q2[0]] + [NONE_Q2]
         a2 = o2[int(q2[1])]
         r.shuffle(o2)
         out = [dict(g=grid_id, q="Q1", o=opt["Q1"], a=int(count)),
@@ -79,7 +64,6 @@ def make_data():
 
     cfg = {**yaml.safe_load(open("configs/comp2_5090.yaml")), "split": "runs/comp2/split.npz"}
     grids, items = {}, {}
-    # labelled competition wafers
     real = load_split("data", "train")
     items["real"] = []
     for w in real:
@@ -88,7 +72,6 @@ def make_data():
             o = [Q.options[L] for L in LET if L in Q.options]
             n = {"A": 0, "B": 1, "C": 2, "D": 3}[w.qs["Q1"].answer]
             items["real"].append(dict(g=w.image_id, q=qt, o=o, a=LET.index(Q.answer), n=n))
-    # generated wafers from training sources (same generator SetProgramNet trains on)
     r = np.random.default_rng(123)
     pool = Pool(cfg["wm811k"], cfg["split"], "train", cfg.get("bg_stats"), 20000, 123)
     gen = Generator(pool, cfg.get("count_probs", (0.08, 0.22, 0.22, 0.48)), seed=123)
@@ -101,14 +84,12 @@ def make_data():
             grids[gid] = b["grid"][i].numpy().astype(np.int8)
             items["gen"] += qa(gid, b["count"][i], b["edge"][i], b["share_bin"][i],
                                E.make_q2(b["present"][i].numpy() > 0.5, r), int(b["largest"][i]), r)
-    # set A: identical wafers / Q2 to SetProgramNet's report (scripts by_count.py)
     sv = E.SimVal(cfg, 4096, 777, "simval")
     items["setA"] = []
     for i in range(len(sv.grids)):
         gid = f"setA{i:05d}"
         grids[gid] = sv.grids[i].astype(np.int8)
         items["setA"] += qa(gid, sv.y["count"][i], sv.y["edge"][i], sv.y["share"][i], sv.q2[i], int(sv.largest[i]), r)
-    # test
     items["test"] = []
     for w in load_split("data", "test"):
         grids[w.image_id] = w.grid
@@ -120,7 +101,6 @@ def make_data():
     print({k: len(v) for k, v in items.items()}, "grids", len(grids))
 
 
-# ------------------------------------------------------------------------------------------------ model
 def load_model(gpu, adapter=None, trainable=False):
     import torch
     from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
@@ -134,7 +114,7 @@ def load_model(gpu, adapter=None, trainable=False):
     elif trainable:
         tgt = r"model\.language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
         m = get_peft_model(m, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, target_modules=tgt))
-    if trainable:  # non-reentrant gradient checkpointing, as in the paper's GRPO stage
+    if trainable:
         m.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         m.enable_input_require_grads()
     return m, proc
@@ -170,7 +150,6 @@ def letter_ids(proc):
     return ids
 
 
-# ------------------------------------------------------------------------------------------------ train
 def train(arm, gpu, sft_epochs, grpo_n):
     import torch
     torch.manual_seed(0); random.seed(0)
@@ -183,7 +162,7 @@ def train(arm, gpu, sft_epochs, grpo_n):
         s = " ".join(str(x) for x in a); print(s, flush=True); log.write(s + "\n"); log.flush()
 
     dev = f"cuda:{gpu}"
-    # ---- stage 1: SFT (cross-entropy on the answer letter and end-of-turn token)
+    # stage 1: supervised fine-tuning
     if not os.path.exists(f"{run}/sft/adapter_config.json"):
         m, proc = load_model(gpu, trainable=True)
         proc.tokenizer.padding_side = "right"
@@ -199,7 +178,7 @@ def train(arm, gpu, sft_epochs, grpo_n):
                 its = [pool[i] for i in order[b0:b0 + bs]]
                 x = batch_inputs(proc, data, its, answers=True, dev=dev)
                 lab = torch.full_like(x["input_ids"], -100)
-                L = x["attention_mask"].sum(1)  # right padding: ..., letter, <|im_end|>, \n
+                L = x["attention_mask"].sum(1)
                 for i in range(len(its)):
                     lab[i, L[i] - 3:L[i] - 1] = x["input_ids"][i, L[i] - 3:L[i] - 1]
                 if st == 0:
@@ -213,7 +192,7 @@ def train(arm, gpu, sft_epochs, grpo_n):
                     P(f"sft step {st}/{steps} loss {loss.item():.4f} {time.time() - t0:.0f}s")
         m.save_pretrained(f"{run}/sft")
         del m, opt; torch.cuda.empty_cache()
-    # ---- stage 2: GRPO on a nested subset of the SFT pool
+    # stage 2: GRPO
     if not os.path.exists(f"{run}/grpo/adapter_config.json"):
         m, proc = load_model(gpu, adapter=f"{run}/sft", trainable=True)
         m.load_adapter(f"{run}/sft", adapter_name="ref")
@@ -238,8 +217,8 @@ def train(arm, gpu, sft_epochs, grpo_n):
                     p.requires_grad = ".default." in n and "lora_" in n
             m.train()
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                lp = torch.log_softmax(m(**x).logits[:, -1].float(), -1)          # one-token completion
-            tok = torch.multinomial(lp.detach().exp(), G, replacement=True)       # G samples per prompt
+                lp = torch.log_softmax(m(**x).logits[:, -1].float(), -1)
+            tok = torch.multinomial(lp.detach().exp(), G, replacement=True)
             R = torch.zeros(len(its), G, device=dev)
             for i, it in enumerate(its):
                 valid = ids[:len(it["o"])]
@@ -252,7 +231,7 @@ def train(arm, gpu, sft_epochs, grpo_n):
                         R[i, g] -= 0.5
             A = (R - R.mean(1, keepdim=True)) / (R.std(1, keepdim=True) + 1e-4)
             lps, lrs = lp.gather(1, tok), lref.gather(1, tok)
-            kl = torch.exp(lrs - lps) - (lrs - lps) - 1                           # k3 estimator, as in GRPO
+            kl = torch.exp(lrs - lps) - (lrs - lps) - 1  # KL to the SFT model
             loss = (-(A * lps) + beta * kl).mean()
             loss.backward()
             torch.nn.utils.clip_grad_norm_([p for p in m.parameters() if p.requires_grad], 1.0)
@@ -263,7 +242,6 @@ def train(arm, gpu, sft_epochs, grpo_n):
     P("done")
 
 
-# ------------------------------------------------------------------------------------------------ eval
 def bal(p, y):
     return float(np.mean([(p[y == c] == c).mean() for c in np.unique(y)]))
 
@@ -288,7 +266,7 @@ def evaluate(arm, gpu, stage):
         pr = np.concatenate(probs)
         for i, it in enumerate(its):
             pr[i, len(it["o"]):] = 0
-        pred = pr.argmax(1)  # paper's rule: the most likely letter
+        pred = pr.argmax(1)
         np.save(f"{OUT}/{arm}/{stage}_{part}_probs.npy", pr)
         if part == "test":
             with open(f"{OUT}/{arm}/submission_{arm}_{stage}.csv", "w", newline="") as f:
@@ -297,6 +275,10 @@ def evaluate(arm, gpu, stage):
                     w.writerow([it["row"], LET[p]])
             continue
         q = np.array([it["q"] for it in its]); a = np.array([it["a"] for it in its]); n = np.array([it["n"] for it in its])
+        if part == "setA":
+            np.savez_compressed(f"{OUT}/{arm}/vlm_{arm}_{stage}.npz",
+                                **{Q: pred[q == Q].astype(np.int8) for Q in ("Q1", "Q2", "Q3", "Q4", "Q5")},
+                                **{"true_" + Q: a[q == Q].astype(np.int8) for Q in ("Q1", "Q2", "Q3", "Q4", "Q5")})
         ba = {Q: bal(pred[q == Q], a[q == Q]) for Q in ("Q1", "Q2", "Q3", "Q4", "Q5")}
         score = ((ba["Q1"] + ba["Q2"] + ba["Q3"] + ba["Q4"]) / 4 + 0.1 * ba["Q5"]) / 1.1
         bycount = {str(c): float((pred[n == c] == a[n == c]).mean()) for c in range(4)}

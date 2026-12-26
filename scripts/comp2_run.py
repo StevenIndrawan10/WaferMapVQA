@@ -1,17 +1,14 @@
-"""SetProgramNet driver: train, fine-tune, evaluate, predict.
+"""Train, fine-tune, evaluate and predict.
 
 python scripts/comp2_run.py train    --config configs/comp2_5090_fullxxl.yaml --tag fz_s41 [--set seed=41 ...]
-python scripts/comp2_run.py finetune --config configs/comp2_5090_exact.yaml --tag fe_s141 --tags fe_s141 --steps 4000
-python scripts/comp2_run.py eval     --config configs/comp2_5090.yaml --tags fe_s141_ft fw_s161_ft --views canon8
-python scripts/comp2_run.py predict  --config configs/comp2_5090.yaml --tags fe_s141_ft fw_s161_ft --views canon8 --out runs/comp2/out_ensemble_d4
-`eval` / `predict` average the posteriors of all given runs (ensemble). `finetune` cross-validates answer fine-tuning on --tag, then (only if it
-helps) fine-tunes every run in --tags on all labelled wafers and saves them as <tag>_ft.
+python scripts/comp2_run.py finetune --config configs/comp2_5090_exact.yaml --tag fe_s141 --steps 4000
+python scripts/comp2_run.py predict  --config configs/comp2_5090.yaml --tags fe_s141_ft fw_s161_ft --views canon8 --out <dir>
 """
 import argparse
 import json
 import os
 
-import _bootstrap  # noqa: F401
+import _bootstrap
 import numpy as np
 import torch
 import yaml

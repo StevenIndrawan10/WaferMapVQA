@@ -13,6 +13,7 @@ another interpreter.
 
 ```bash
 pip install -r requirements.txt
+pip install torchvision matplotlib      # only for the ResNet-18 baseline and the figures
 python scripts/check_env.py
 ```
 
@@ -35,7 +36,7 @@ Files shipped in `runs/` (no need to rebuild; the commands are in §7):
 | `runs/comp/reverse/bg_stats.json` | `scripts/comp_reverse_engineer.py` | train + examples wafers, WM-811K |
 | `runs/comp2/split.npz` | `scripts/comp2_make_split.py` | WM-811K, train + examples |
 | `runs/comp2/split_all.npz` | `scripts/make_split_all.py` | `split.npz` |
-| `runs/comp2/split_notest.npz` | shipped as is (not needed by the final system) | training sources of the ablation network `nt_s51` only (docs/ABLATIONS.md §5) |
+| `runs/comp2/split_notest.npz` | shipped as is (not needed by the final system) | training sources of the held-out network `nt_s51` and of the two baselines (docs/ABLATIONS.md §5) |
 
 ## 2. Test predictions from the shipped checkpoints (exact reproduction)
 
@@ -83,15 +84,10 @@ only, not the data or the gradient.
 Retrained networks get the prefix `re_` and never overwrite the shipped ones. Predict with both retrained networks:
 `PREFIX=re_ bash pipelines/predict.sh`.
 
-## 5. Ablations
+## 5. Results, tables and figures of the report
 
-```bash
-python scripts/ablate.py runs/ablation        # evaluation only, from the shipped checkpoints (~1 h on an RTX 4060)
-```
-
-Writes `runs/ablation/ablation.json` (already shipped; entries already present are skipped, delete the file to
-recompute everything). The ablation network of docs/ABLATIONS.md §5 is rebuilt with
-the script in `pipelines/ablation/` (~17 h). Results: docs/ABLATIONS.md.
+[PAPER_RESULTS.md](PAPER_RESULTS.md) gives the command and the stored result for every table, figure and number.
+`python scripts/check_report.py` compares them all in about 20 seconds.
 
 ## 6. What is bit-identical
 
@@ -106,22 +102,9 @@ The run records shipped for every network allow a step-by-step comparison with a
 `runs/comp2/<tag>/val_log.csv` (simulated and real scores every 2,000 steps), `history.json` (losses),
 `train_info.json` (parameters, peak memory, best score); `runs/comp2/run_big.log` is N2's full training log.
 
-## 7. Exact history of our runs
+## 7. Data preparation from scratch
 
-`pipelines/history/` holds the scripts that produced the shipped runs on our server, with its paths and worker
-counts; they call the same `scripts/comp2_run.py` commands as `pipelines/*.sh`.
-
-| script | what |
-|---|---|
-| `run_all7.sh` | N1 stage A (`fz_s41`) |
-| `run_pilot8.sh`, `run_all9.sh` | N1 stages B and C (`fe_s141`, `fe_s141_ft`), a second seed `fe_s142_ft` for the comparisons |
-| `run_big.sh` | N2 (`fw_s61` → `fw_s161` → `fw_s161_ft`); run with `STEPS=100000` |
-| `run_notest.sh`, `run_pred_nt.sh` | the ablation network `nt_s51_ft` |
-
-Comparison logs and the pre-registered decision rule: `runs/comp2/compare9.log`, `compare10.log`, `compare11.log`,
-`DECISION_RULE_1220.txt` (docs/ABLATIONS.md §6).
-
-Data preparation (already done; outputs shipped):
+Already done; the outputs are shipped.
 
 ```bash
 python scripts/comp_reverse_engineer.py --data data --wm external/wm811k/wm811k.npz --out runs/comp/reverse
@@ -132,7 +115,7 @@ python scripts/make_split_all.py                      # -> runs/comp2/split_all.
 ## 8. TA Submission Kit
 
 ```bash
-python submission/build_zips.py      # -> dist/ensemble_d4.zip
+python submission/build_zips.py      # -> dist/submission.zip
 ```
 
 The zip follows the course kit (`inference.py`, `setup.sh`, `pyproject.toml`, `uv.lock`, `.python-version`,

@@ -1,39 +1,29 @@
-"""External validation on MixedWM38 (Wang et al., IEEE TSM 2020): a public mixed-type wafer dataset from a different
-fab (partly GAN-balanced), never used for training or model selection.
+"""External test on MixedWM38 (report Table VI); steps: convert, net, score.
 
-python scripts/external_mixedwm38.py convert   # 52x52 maps -> 40x40 grids (same resize40 as WM-811K) + labels
-python scripts/external_mixedwm38.py net --config configs/comp2_5090.yaml --tags fe_s141_ft fw_s161_ft --priors runs/comp2/out_ensemble_d4/eval.json \
-       --out runs/ext/mixed_fe_s141_ft+fw_s161_ft.npz                                                            # network posteriors
-python scripts/external_mixedwm38.py score --net runs/ext/mixed_fe_s141_ft+fw_s161_ft.npz
-
-Only questions whose answer follows from MixedWM38's image-level labels are scored: Q1 (number of pattern types),
-Q2 (competition-style: three listed types, which one is present / none), the exact defect set, and the largest pattern
-(what Q5 asks about) on wafers with 0 or 1 pattern. Q3/Q4 need per-pattern die masks, which MixedWM38 does not have.
-Four-type wafers (4 classes) are outside the competition's 0-3 range and are reported separately.
+See pipelines/external_test.sh for the full commands.
 """
 import argparse
 import json
 import os
 import time
 
-import _bootstrap  # noqa: F401
+import _bootstrap
 import numpy as np
 
 from prism.comp.rules import resize40
-from prism.comp2.gen import SET_ID, SETS
+from prism.comp2.gen import SET_ID
 from prism.constants import TYPES
 
 SRC = "external/mixedwm38/Wafer_Map_Datasets.npz"
 GRIDS = "external/mixedwm38/mixed40.npz"
-# MixedWM38 one-hot order (C2..C9, README of github.com/Junliangwangdhu/WaferMap; checked on the data: index 5 is
-# the near-full class, 83 % failing dies, index 7 the random class)
+# label order of the public file (github.com/Junliangwangdhu/WaferMap)
 WM38_ORDER = ["Center", "Donut", "Edge-Loc", "Edge-Ring", "Loc", "Near-full", "Scratch", "Random"]
 
 
 def convert(a):
     z = np.load(SRC)
     X, Y = z["arr_0"], z["arr_1"]
-    X = np.where(X >= 2, 2, X)                      # 105 wafers carry a few dies coded 3: count them as failing
+    X = np.where(X >= 2, 2, X)  # 105 wafers have a few dies coded 3
     grids = np.stack([resize40(x) for x in X]).astype(np.int8)
     present = np.zeros((len(Y), len(TYPES)), bool)
     for j, t in enumerate(WM38_ORDER):
@@ -85,7 +75,7 @@ def score(a):
         if k <= 3:
             qs = {"Q1": Question(0, "Q1", dict(zip("ABCD", COUNT)))}
             sel, ans = make_q2(present[i], r)
-            opts = [TYPES[j] for j in sel] + ["None of these three patterns"]     # decide() ignores option order
+            opts = [TYPES[j] for j in sel] + ["None of these three patterns"]
             qs["Q2"] = Question(0, "Q2", dict(zip("ABCD", opts)))
             d = decide(qs, p, pri)
             row["Q1"] = qs["Q1"].options[d["Q1"]] == COUNT[k]
@@ -100,7 +90,7 @@ def score(a):
         out = {}
         for q in ("Q1", "Q2", "set", "largest"):
             v = [x[q] for x in rs if q in x]
-            # per-class mean, so the 38 classes count equally (MixedWM38 is class-balanced by construction)
+            # mean over classes, so every label counts equally
             byc = {}
             for x in rs:
                 if q in x:

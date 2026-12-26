@@ -1,18 +1,6 @@
-"""SetProgramNet: D4-equivariant residual U-Net + type queries + exact inference over defect sets.
+"""SetProgramNet: D4-equivariant U-Net, type queries and one distribution over the 44 defect sets.
 
-Perception (group=8): every feature map is a regular representation of D4 (p4m group convolutions), the only
-coordinate input is the radius, attention has no absolute positions -> at initialisation all answers are invariant to
-rotation and reflection (scripts/comp2_test_equiv.py checks it). Training makes the per-channel GroupNorm affine
-parameters differ between the 8 copies of a field, so a trained network is only approximately invariant; for exact
-invariance at inference use engine.posterior(views="canon8") (8 views, canonical order, averaged).
-
-Reasoning: a small probabilistic program answered by exact enumeration of all admissible defect sets S:
-   P(S|x)      ~ exp( sum_t u_t + sum_{s<t} v_st + c_|S| )              (composes to unseen combinations)
-   e_t         = P(type t lies in the edge zone | x, t in S)
-   P(L=t|S,x)  = softmax of size scores restricted to S
-   P(bin|L=t)  = share distribution if t is the largest type
-Q1 = marginal of |S|; Q2 = sets restricted by the options; Q3 = Poisson-binomial of e_t over S; Q4 / Q5 = marginals
-over S and L. All five answers are marginals of one joint posterior.
+P(S|x) ~ exp(sum_t u_t + sum_{s<t} v_st + c_|S|); every answer is a marginal of it.
 """
 import math
 
@@ -83,7 +71,7 @@ class Block(nn.Module):
         h = F.silu(self.n1(self.c1(x)))
         h = self.n2(self.c2(h))
         b = h.shape[0]
-        s = torch.sigmoid(self.se(h.reshape(b, self.co, -1).mean(2)) + 2.0)  # squeeze over positions and group
+        s = torch.sigmoid(self.se(h.reshape(b, self.co, -1).mean(2)) + 2.0)  # squeeze-and-excitation
         h = h * s.repeat_interleave(self.G, 1)[:, :, None, None]
         return F.silu(h + self.skip(x))
 
@@ -172,9 +160,9 @@ class SetProgramNet(nn.Module):
     def inv(self, x, c):
         b, _, H, W = x.shape
         x = x.reshape(b, c, self.G, H, W)
-        return torch.cat([x.mean(2), x.amax(2)], 1)  # invariant to the group, equivariant in space
+        return torch.cat([x.mean(2), x.amax(2)], 1)
 
-    def cat(self, a, b, ca, cb):  # field-wise concatenation (keeps the group axis innermost)
+    def cat(self, a, b, ca, cb):
         G = self.G
         return torch.cat([a.reshape(len(a), ca, G, *a.shape[2:]), b.reshape(len(b), cb, G, *b.shape[2:])], 1).flatten(1, 2)
 
@@ -198,7 +186,7 @@ class SetProgramNet(nn.Module):
         q = self.q[None].expand(len(x), -1, -1)
         for l in self.ql:
             q = l(q, mem)
-        with torch.autocast(x.device.type, enabled=False):  # evidence read back from the masks (soft executor)
+        with torch.autocast(x.device.type, enabled=False):  # mask evidence
             p = torch.sigmoid(masks) * fail
             a = p.sum((2, 3))
             nf = fail.sum((2, 3)).clamp(min=1)
@@ -234,7 +222,6 @@ class SetProgramNet(nn.Module):
                 out.update({k + "_l": h(g) for k, h in self.flat.items()})
         return out
 
-    # ------------------------------------------------------------------ exact inference
     def largest_given_set(self, size):
         """P(L=t | S) for every set: [b, n_sets, 8] (0 outside S)."""
         s = size[:, None, :].masked_fill(self.B[None] == 0, -1e4)
@@ -265,13 +252,12 @@ class SetProgramNet(nn.Module):
         return {"sets": ps, "presence": ps @ self.B, "count": cnt, "edge": edge, "share": share,
                 "largest": torch.cat([L, none[:, None]], 1)}
 
-    # ------------------------------------------------------------------ training objective
     def losses(self, o, b):
         M = b["masks"].float()
         fl = (b["grid"] == 2)[:, None].float()
         pres = b["present"]
         bce = F.binary_cross_entropy_with_logits(o["masks"], M, reduction="none")
-        bce = (bce * fl).sum((2, 3)) / fl.sum((2, 3)).clamp(min=1)  # only failing dies can belong to a defect
+        bce = (bce * fl).sum((2, 3)) / fl.sum((2, 3)).clamp(min=1)  # only failing dies can belong to a pattern
         p = torch.sigmoid(o["masks"]) * fl
         dice = 1 - (2 * (p * M).sum((2, 3)) + 1) / (p.sum((2, 3)) + M.sum((2, 3)) + 1)
         npres = pres.sum().clamp(min=1)

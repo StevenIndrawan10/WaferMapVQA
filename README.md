@@ -15,11 +15,15 @@ We answer them **from the image itself** with **SetProgramNet**, a rotation/flip
 exact probability distribution over all 44 admissible defect sets. All five answers are computed from that
 distribution.
 
-**Final submission: Kaggle public 0.963.** The output is byte-identical for every 90° rotation and flip
+**Final submission: Kaggle public 0.963, private 0.951 (1st place).** The output is byte-identical for every 90° rotation and flip
 of the test images.
 
-This repository holds the complete code, the trained checkpoints, the training logs, the ablations and the TA
-Submission Kit for that one system.
+This repository holds the complete code, the trained checkpoints, the training logs, the experiments of the report and
+the TA Submission Kit.
+
+**Check the report:** `python scripts/check_report.py` compares every result in the report with the stored results in
+20 seconds, without a GPU or data. [docs/PAPER_RESULTS.md](docs/PAPER_RESULTS.md) lists the command behind each table and
+figure.
 
 ## The method in one picture
 
@@ -50,11 +54,12 @@ other data; it uses WM-811K only to render training wafers.
 | | |
 |---|---|
 | **Kaggle public (500 wafers)** | **0.963** (N1 alone: 0.954) |
+| **Kaggle private (500 wafers)** | **0.951**, 1st place |
 | simulated wafers, 4,096 each (set A / set B; new mixes of WM-811K patterns the networks trained on) | 0.9589 / 0.9622 |
 | exact defect set correct (simulated set A) | 95.3 % |
 | rotated or flipped test images (7 transforms) | **0 of 5,000 answers change** |
 | different fab without retraining (MixedWM38, Q1 / Q2 only; guessing = 0.25) | 0.673 / 0.657 |
-| inference, TA kit on an RTX 4060 | 331 s for 1,000 wafers, 0.69 GB peak GPU memory |
+| inference, TA kit on an RTX 4060 | 277 s for 1,000 wafers, 0.69 GB peak GPU memory |
 | parameters | 55.35 M in total (vs. ≈ 3 B for a VLM; fine-tuned 4–9 B VLMs score 0.55–0.56 on this test) |
 
 **Comparison with other models.** All models are scored on the same 4,096 simulated wafers (set A), whose defect sources
@@ -74,13 +79,13 @@ The VLM saw 8,500 wafers (our compute limit); the small networks saw a continuou
 ViT-Tiny and ResNet-18 got no answer fine-tuning, so their like-for-like row is 0.850. Details:
 [docs/paper_comparison.md](docs/paper_comparison.md).
 
-Ablations (every component, from the shipped checkpoints): [docs/ABLATIONS.md](docs/ABLATIONS.md). Figures for the
-report: [docs/figures/](docs/figures/).
+Ablations (every component, from the shipped checkpoints): [docs/ABLATIONS.md](docs/ABLATIONS.md). Figures of the
+report: [docs/figures/report/](docs/figures/report/).
 
 ## Quick start: reproduce the submitted file (about 10 minutes)
 
 ```bash
-git clone https://github.com/StevenIndrawan10/WaferMapVQA.git && cd WaferMapVQA
+git clone --depth 1 https://github.com/StevenIndrawan10/WaferMapVQA.git && cd WaferMapVQA
 pip install -r requirements.txt          # Python 3.10–3.12, PyTorch >= 2.5 with CUDA (RTX 50xx: torch >= 2.7, cu128)
 python scripts/check_env.py
 bash pipelines/prepare_data.sh           # competition data -> data/, WM-811K -> external/wm811k/ (training only)
@@ -93,7 +98,7 @@ bash pipelines/predict.sh                # the test predictions from the shipped
 ## TA Submission Kit
 
 ```bash
-python submission/build_zips.py          # -> dist/ensemble_d4.zip
+python submission/build_zips.py          # -> dist/submission.zip
 ```
 
 The zip follows the course kit (`inference.py`, `setup.sh`, `pyproject.toml`, `uv.lock`, `.python-version`,
@@ -121,12 +126,13 @@ stage and time: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 | file | contents |
 |---|---|
+| [docs/PAPER_RESULTS.md](docs/PAPER_RESULTS.md) | every table, figure and number of the report: command and stored result |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | the method: input decoding, inverse generator, SetProgramNet, training recipe, 8-view invariance, decision rule |
 | [docs/ABLATIONS.md](docs/ABLATIONS.md) | ablations of every component, how the ensemble was chosen, error analysis |
 | [docs/SCORING.md](docs/SCORING.md) | the metric, how we validated without the leaderboard, results, external test, submission history |
 | [docs/REPRODUCE.md](docs/REPRODUCE.md) | every command, from data preparation to retraining and the TA kit |
 | [docs/paper_comparison.md](docs/paper_comparison.md) | related work (2023–2026) and fair comparisons: the WaferMapVQA VLM method, ResNet-18 and ViT-Tiny retrained on our data |
-| [docs/figures/](docs/figures/) | report figures, made by `python scripts/make_figures.py` |
+| [docs/figures/](docs/figures/) | figures of these documents (`scripts/make_figures.py`) and of the report (`scripts/report_figures.py`) |
 
 ## Data (not in this repository)
 
@@ -153,12 +159,14 @@ stage and time: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 | path | contents |
 |---|---|
 | `prism/` | the library: `comp2/` (generator, SetProgramNet, training, fine-tuning, inference engine, decisions), `comp/` (image decoding, questions, answer rules, metric), `geometry.py` (D4) |
-| `scripts/` | `comp2_run.py` (train / finetune / eval / predict), `ablate.py`, `make_figures.py`, `external_mixedwm38.py`, `compare_ensembles.py`, data conversion and split building, checks |
-| `configs/` | `comp2_5090_fullxxl.yaml` (stage A), `comp2_5090_exact.yaml` (stages B and C), `comp2_5090.yaml` (prediction), `comp2_5090_notest40.yaml` (ablation network) |
-| `pipelines/` | `predict.sh`, `prepare_data.sh`, `train_exact.sh` (N1), `train_large.sh` (N2); `ablation/` (the ablation network); `history/` (the exact scripts that produced the shipped runs on our server) |
+| `scripts/` | `comp2_run.py` (train / finetune / eval / predict), `check_report.py`, `predict_set_a.py`, `ablate.py`, `consistency.py`, `rotation_test.py`, `external_mixedwm38.py`, `compare_ensembles.py`, `baseline_cnn_vit.py`, `vlm_baseline.py`, figures, data preparation |
+| `configs/` | `comp2_5090_fullxxl.yaml` (stage A), `comp2_5090_exact.yaml` (stages B and C), `comp2_5090.yaml` (prediction), `comp2_5090_notest40.yaml` (held-out network), `comp2_5090_cont.yaml` (style control) |
+| `pipelines/` | `predict.sh`, `prepare_data.sh`, `train_exact.sh` (N1), `train_large.sh` (N2), `external_test.sh`, `get_extra_weights.sh`; `ablation/` (held-out network, controls, baselines) |
 | `runs/comp2/<tag>/` | checkpoints (`best.pt`), training logs (`val_log.csv`, `history.json`, `train_info.json`), fine-tuning records |
 | `runs/comp2/` | WM-811K index splits, comparison logs (`compare*.log`), the pre-registered decision rule, N2's training log |
-| `runs/ablation/`, `runs/ext/` | ablation results; external MixedWM38 test results |
+| `runs/predictions/set_a/` | the answers of every model on set A |
+| `runs/ablation/`, `runs/ext/` | ablation, consistency, rotation and data records; MixedWM38 results |
+| `runs/baseline/`, `runs/vlm/` | results and logs of the comparison models |
 | `reference/` | the submitted `submission.csv` |
 | `submission/` | TA Submission Kit sources and `build_zips.py` |
 | `docs/` | documentation and figures |
@@ -170,4 +178,7 @@ Shipped checkpoints:
 | `fe_s141_ft` | **N1**, final | 89 MB |
 | `fw_s161_ft` | **N2**, final (`best.pt.part0` + `part1`; `predict.sh` and `setup.sh` join them) | 128 MB |
 | `fz_s41`, `fe_s141` | N1 after stages A and B (ablations; starting point of `train_exact.sh`) | 89 MB each |
-| `nt_s51`, `nt_s51_ft` | ablation network trained on a smaller part of WM-811K (docs/ABLATIONS.md §5); not part of the final system | 89 MB each |
+| `nt_s51`, `nt_s51_ft` | held-out network of the model comparison (docs/ABLATIONS.md §5); not part of the final system | 89 MB each |
+
+The checkpoints used only by comparisons and ablations (ResNet-18, ViT-Tiny, the style control, the second seed, N2 before
+fine-tuning, the cross-validation network) are in the branch `extra-weights`: `bash pipelines/get_extra_weights.sh`.

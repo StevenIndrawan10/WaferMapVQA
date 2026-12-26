@@ -1,4 +1,4 @@
-"""Competition data: per-wafer questions, decoded 40x40 grids and partial labels."""
+"""Load the competition files: questions, options and decoded 40x40 grids."""
 import os
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
@@ -10,7 +10,7 @@ from PIL import Image
 
 from ..constants import TYPES
 from ..data.decode import decode_color
-from .rules import COUNT_TEXT, EDGE_TEXT, NONE_Q2, SHARE_TEXT
+from .rules import COUNT_TEXT, EDGE_TEXT, SHARE_TEXT
 
 LETTERS = "ABCD"
 
@@ -34,7 +34,6 @@ class Wafer:
     grid: np.ndarray
     qs: Dict[str, Question] = field(default_factory=dict)
 
-    # ---- partial labels read off the answers (train / examples) ---------------------------
     def label(self, sheet=None) -> Dict:
         lab = {"count": None, "edge": None, "share_bin": None, "present": {}, "largest_cands": None}
         q = self.qs
@@ -48,7 +47,7 @@ class Wafer:
             listed = [t for t in q["Q2"].options.values() if t in TYPES]
             ans = q["Q2"].answer_text
             for t in listed:
-                lab["present"][t] = int(t == ans)  # the other listed types are absent
+                lab["present"][t] = int(t == ans)
         if "Q5" in q and q["Q5"].answer and sheet is not None:
             from .rules import q5_answer_given_largest
             cands = [None] + TYPES

@@ -1,21 +1,4 @@
-"""Learning from the multiple-choice answers themselves ("learning from denotations").
-
-A labelled competition wafer gives five answers, not masks. Under the set program every answer is an exact marginal
-of the network's joint posterior, so the probability of the observed answer is available in closed form:
-
-  Q1  P(count = n)                                  Q3  P(#edge types = e)
-  Q4  P(share bin = b)                              Q2  sum of P(S) over sets S whose overlap with the three listed
-                                                         types is exactly the chosen option
-  Q5  sum_T P(largest = T) * [chosen option is correct if T is the largest] / #correct options for T
-
-The fine-tuning loss is the negative log of these five probabilities (an exact marginal likelihood of the answers),
-mixed with the usual simulator loss so the network keeps the test-like mix of defect sets.
-
-Fairness: only the competition's training answers are used. The number of fine-tuning steps is chosen by K-fold
-cross-validation over the labelled wafers, under the extra condition that the held-out simulated score (test-like
-mix) does not drop; if no step count helps, the network is not fine-tuned at all. The fold scores are the honest
-estimate; after the final fine-tune, the score on the labelled wafers is in-sample and is not reported as a result.
-"""
+"""Answer fine-tuning: maximise the probability of the five given answers (no masks needed)."""
 import copy
 import json
 import os
@@ -34,7 +17,6 @@ from .gen import SETS, Stream
 
 
 def real_targets(wafers, sheet):
-    """Tensors describing the observed answers of each wafer (-1 / zeros where a question is missing)."""
     n = len(wafers)
     y = {k: np.full(n, -1, np.int64) for k in ("count", "edge", "share")}
     q2 = np.zeros((n, len(SETS)), np.float32)
@@ -90,7 +72,7 @@ def run(model0, cfg, T, train_idx, checkpoints, sim_iter, evaluate, seed=0):
     dev = device()
     model = copy.deepcopy(model0).train()
     ema = EMA(model, cfg.get("ft_ema", 0.995))
-    ema.n = 10 ** 6  # start averaging from the loaded weights
+    ema.n = 10 ** 6
     lr = cfg.get("ft_lr", 3e-4)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=cfg.get("weight_decay", 0.02))
     warm = 50
@@ -105,7 +87,7 @@ def run(model0, cfg, T, train_idx, checkpoints, sim_iter, evaluate, seed=0):
         sb["grid"] = sb["grid"].long()
         rb = real_batch(T, train_idx, rbs, r, dev)
         opt.zero_grad(set_to_none=True)
-        if cfg.get("ft_split_backward"):   # same gradient (loss is a sum, GroupNorm is per sample), less memory
+        if cfg.get("ft_split_backward"):  # same gradient as the joint step, less memory
             with torch.autocast(dev.type, dtype=dtype, enabled=amp):
                 ls = sum(model.losses(model(sb["grid"]), sb).values())
             ls.backward()
@@ -128,7 +110,7 @@ def run(model0, cfg, T, train_idx, checkpoints, sim_iter, evaluate, seed=0):
 
 
 def cross_validate(model, cfg, real, sheet, out, folds=4, checkpoints=(250, 500, 1000, 2000)):
-    """K-fold CV of answer fine-tuning on one trained network. Returns (chosen steps or 0, report)."""
+    """K-fold cross-validation of the number of fine-tuning steps."""
     dev = device()
     T = real_targets(real, sheet)
     sv = SimVal(cfg, 2048, 779)
@@ -175,7 +157,6 @@ def cross_validate(model, cfg, real, sheet, out, folds=4, checkpoints=(250, 500,
 
 
 def finetune_all(model, cfg, real, sheet, steps, seed=0):
-    """Final fine-tune on every labelled wafer for the step count chosen by cross-validation."""
     dev = device()
     T = real_targets(real, sheet)
     nw = cfg.get("num_workers", 4)

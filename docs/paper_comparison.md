@@ -35,7 +35,7 @@ wafers with 0 / 1 / 2 / 3 defect types.
 | **SetProgramNet** (`nt_s51_ft`, canonical 8 views) | 23 M | continuous stream of our generated wafers + answer fine-tuning | **0.867** | .999 / .917 / .808 / .828 |
 
 The VLM was trained with the paper's recipe (supervised fine-tuning, then GRPO with a per-question correctness
-reward) by `scripts/repro_lin2026.py`. The SFT-only row isolates what reinforcement learning adds (+0.008).
+reward) by `scripts/vlm_baseline.py`. The SFT-only row isolates what reinforcement learning adds (+0.008).
 The VLM saw 8,500 wafers, the most our compute allowed; SetProgramNet sees a continuous stream from the same generator,
 so the VLM saw far fewer wafers. The gap is therefore not due to the architecture alone.
 
@@ -61,8 +61,8 @@ Reading: from the VLM trained on real wafers only (0.524) to our network (0.867)
   larger number of generated wafers and the balanced-accuracy decision rule, so it is not the architecture alone;
 - SetProgramNet adds +0.007 over ResNet-18 (+0.050 over ViT-Tiny) and answer fine-tuning a further +0.017.
 
-Its set posterior also makes the answers more consistent (ABLATIONS.md §4). Results: `runs/baseline/*/result.json`
-(the ResNet-18 run is summarised in `runs/baseline/resnet18_server/summary.json`).
+Its set posterior also makes the answers more consistent (ABLATIONS.md §4). Results: `runs/baseline/*/result.json`;
+all answers on set A: `runs/predictions/set_a/`.
 
 ## 5. What we take from the WaferMapVQA paper
 

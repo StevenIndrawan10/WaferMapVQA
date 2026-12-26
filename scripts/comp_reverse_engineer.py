@@ -1,12 +1,4 @@
-"""Recover how the competition wafers were generated, using TRAIN wafers only.
-
-1. backgrounds: each train wafer with 0 or 1 defect type is matched to a WM-811K 'none' wafer
-   (centre-sampled nearest resize to 40x40 + one of 8 rotations/flips) whose failing dies are a
-   subset of the wafer's failing dies;
-2. sources: for 1-type wafers, the WM-811K defect wafer (resized, any D4) whose failing dies cover the
-   extra failing dies with the fewest leftovers;
-3. extraction rule: agreement of Q3 / Q4 labels computed from candidate rules with the official answers;
-4. writes background statistics (wafer size, background failure rate) used to re-weight the generator.
+"""Recover how the wafers were generated, from the training wafers only; writes the background statistics.
 
 python scripts/comp_reverse_engineer.py --data data --wm external/wm811k/wm811k.npz --out runs/comp/reverse
 """
@@ -16,7 +8,7 @@ import os
 import pickle
 from collections import Counter
 
-import _bootstrap  # noqa: F401
+import _bootstrap
 import numpy as np
 
 from prism.comp import rules as RL
@@ -40,7 +32,7 @@ def main():
     d = np.load(a.wm, allow_pickle=True)
     grids, labels = d["grids"], d["label"]
 
-    # ---- 1. backgrounds -------------------------------------------------------------------
+    # 1. backgrounds
     cand = [w.image_id for w in wafers if lab[w.image_id]["count"] in (0, 1)]
     byon = {}
     for i in cand:
@@ -59,7 +51,7 @@ def main():
                  (apply_grid(G[i], t) == RL.resize40(grids[k])).all())
     print(f"[bg] matched {len(bg)}/{len(cand)} wafers; exact copies among normals: {exact0}/{n0}")
 
-    # ---- 2. sources for 1-type wafers ---------------------------------------------------------
+    # 2. pattern sources of one-type wafers
     didx = np.nonzero(labels != "none")[0]
     pc = np.array([bin(x).count("1") for x in range(256)], dtype=np.int32)
     F = {t: np.packbits(np.stack([apply_grid(RL.resize40(grids[k]), t) == 2 for k in didx]).reshape(len(didx), -1), axis=1)
@@ -86,7 +78,7 @@ def main():
                          for i in ok])
     print(f"[src] covered sources for {len(ok)}/{len(src)} one-type wafers; class agrees with Q2: {agree_cls:.3f}")
 
-    # ---- 3. extraction rule vs official Q3 / Q4 ----------------------------------------------
+    # 3. candidate rules vs the official Q3 / Q4 answers
     res = {}
     for cc in (6, 8, 10, 12, 15):
         a3, a4 = [], []
@@ -104,7 +96,7 @@ def main():
         res[cc] = (float(np.mean(a3)), float(np.mean(a4)))
         print(f"[rule] cc_min={cc:2d}: Q3 agreement {res[cc][0]:.3f}  Q4 agreement {res[cc][1]:.3f}")
 
-    # ---- 4. background statistics -----------------------------------------------------------
+    # 4. background statistics
     on_c = Counter()
     ffs = []
     for i, (s, k, t) in bg.items():

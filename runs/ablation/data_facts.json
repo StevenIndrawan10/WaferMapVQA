@@ -1,0 +1,29 @@
+{
+ "answered_wafers": 520,
+ "answered_questions": 2600,
+ "answered_by_types": [
+  50,
+  215,
+  215,
+  40
+ ],
+ "constant_letter": {
+  "A": 0.2689393939393939,
+  "B": 0.2689393939393939,
+  "C": 0.2689393939393939,
+  "D": 0.19318181818181815
+ },
+ "constant_letter_score": 0.2689393939393939,
+ "wm811k_labelled": 172950,
+ "wm811k_normal": 147431,
+ "wm811k_defect": 25519,
+ "mixed_wafers": 38015,
+ "mixed_labels": 38,
+ "mixed_labels_by_types": [
+  1,
+  8,
+  13,
+  12,
+  4
+ ]
+}

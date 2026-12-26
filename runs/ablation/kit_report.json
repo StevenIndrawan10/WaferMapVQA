@@ -1,0 +1,7 @@
+{
+ "script": "run_submission.py (course kit), RTX 4060 Laptop, torch 2.7.1, Ubuntu",
+ "seconds": 277,
+ "peak_vram_mib": 1310,
+ "agreement": 1.0,
+ "passed": true
+}

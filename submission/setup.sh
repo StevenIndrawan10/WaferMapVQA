@@ -1,22 +1,18 @@
 #!/usr/bin/env bash
-# Runs once before inference (network access allowed, not timed): downloads the network weights named in method.json
-# from the project repository and checks their SHA-256. Nothing else is downloaded.
-# A file over GitHub's 100 MB limit is stored as parts (weights_url is then a list); they are joined here, and the
-# SHA-256 of the joined file must match.
-# WAFER_LOCAL_ASSETS=<folder> copies the weights from a local folder instead (offline self-test only).
+# Downloads the network weights listed in method.json and checks their SHA-256.
+# A weights_url list holds the parts of one file (GitHub limits files to 100 MB).
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p assets
 
-fetch() {   # fetch <url> <file>
-  for i in 1 2 3 4 5 6; do   # resume and retry if the host stalls
+fetch() {
+  for i in 1 2 3 4 5 6; do
     curl -L --fail -C - --speed-limit 50000 --speed-time 60 -o "$2" "$1" && return 0
     echo "[setup] download attempt $i failed, retrying" >&2; sleep 10
   done
   echo "[setup] could not download $1" >&2; exit 1
 }
 
-# one line per network: <file> <sha256> <url> [<url of part 2> ...]
 python - > assets/.networks <<'PY'
 import json
 cfg = json.load(open("method.json"))

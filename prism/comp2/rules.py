@@ -1,13 +1,4 @@
-"""Exact wafer-formation and answer rules (recovered from TRAIN wafers; scripts/comp2_make_split.py re-checks them).
-
-pattern(source, class, target wafer):
-  1. Near-full / Random: every failing die.   Other classes, on the source's NATIVE grid: 8-connected clusters
-     with size >= max(4, 0.15 * largest cluster)
-  2. centre-sampled nearest resize to 40x40, random D4, clip to the dies of the target wafer
-  3. other classes: drop 8-connected pieces smaller than 8 dies
-wafer = normal wafer OR patterns.   Q3: a type's largest region is judged by the median die distance if it goes
-around at least ~2/3 of the wafer (angular coverage), by its centre otherwise; edge zone = beyond 0.75 R.
-"""
+"""Construction and answer rules of the benchmark (pattern extraction, placement, Q3 / Q4)."""
 import numpy as np
 from scipy import ndimage
 

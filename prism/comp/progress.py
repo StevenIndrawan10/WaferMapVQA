@@ -1,8 +1,4 @@
-"""Dependency-free progress bar for long training runs.
-
-In a terminal: one live line  [#####.....] 12345/40000 31% | 9.8 it/s | ETA 47m | loss 2.31 | best val 0.8373
-In a log file (nohup / redirect): one plain line every `log_every` steps, so logs stay readable.
-"""
+"""Progress bar for training runs."""
 import sys
 import time
 
@@ -46,7 +42,6 @@ class Progress:
             print(self._line(step), flush=True)
 
     def message(self, text):
-        """Print a full line (e.g. a validation result) without breaking the bar."""
         if self.tty:
             sys.stdout.write("\r" + " " * 200 + "\r")
         print(text, flush=True)

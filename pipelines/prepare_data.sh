@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
-# Step 0: put the data in place. Needs internet once. Run from the repository root:  bash pipelines/prepare_data.sh
-#   1. competition data  -> data/        (Kaggle "wafer-map-vqa"; not redistributed here, see README)
-#   2. WM-811K           -> external/wm811k/wm811k.npz   (172,950 labelled wafers; used only to render training data)
-# WM-811K is downloaded from its official release (MIR Lab, Wu, Jang & Chen, IEEE TSM 2015). The Kaggle copy
-# (LSWMD.pkl) gives byte-identical .npz files; to use it instead: WM811K_PKL=path/to/LSWMD.pkl bash pipelines/prepare_data.sh
+# Download the competition data (data/, needs the kaggle CLI or a manual copy) and WM-811K (external/wm811k/).
+# To use the Kaggle copy of WM-811K: WM811K_PKL=path/to/LSWMD.pkl bash pipelines/prepare_data.sh (same result)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-python}
@@ -28,7 +25,7 @@ if [ ! -f external/wm811k/wm811k.npz ]; then
   if [ -z "$PKL" ]; then
     PKL=external/wm811k/WM811K.pkl
     if [ ! -f "$PKL" ]; then
-      for i in 1 2 3 4 5 6; do   # the MIR Lab host can stall: resume and retry
+      for i in 1 2 3 4 5 6; do
         curl -L --fail -C - --speed-limit 50000 --speed-time 60 -o external/wm811k/MIR-WM811K.zip \
           http://mirlab.org/dataSet/public/MIR-WM811K.zip && break
         echo "download attempt $i failed, retrying"; sleep 10

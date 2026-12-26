@@ -1,7 +1,4 @@
-"""Check that this machine can run the training offline.
-
-python scripts/check_env.py
-"""
+"""Check packages, GPU and data files."""
 import importlib
 import os
 import sys
@@ -28,7 +25,7 @@ try:
         p = torch.cuda.get_device_properties(0)
         print(f"  gpu: {p.name}  {p.total_memory / 2**30:.1f} GB  capability {p.major}.{p.minor}")
         x = torch.randn(256, 256, device="cuda")
-        (x @ x).sum().item()  # fails here if the wheel has no kernels for this GPU (RTX 50xx needs torch>=2.7, cu128)
+        (x @ x).sum().item()
         print("  cuda matmul: OK")
     else:
         ok = False

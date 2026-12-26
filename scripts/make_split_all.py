@@ -1,9 +1,4 @@
-"""Full-pool split for run 5: every WM-811K wafer becomes a training source (rule 5 allows the original WM-811K).
-
-runs/comp2/split_all.npz:  train  = old train + old simval (all sources, incl. those of the 520 labelled wafers)
-                           simval = old simval (kept only so the training loop has a monitor set; now in-pool)
-The test images are never read. Clean (held-out) numbers from runs 3-4 stay the honest generalisation estimate.
-"""
+"""Write runs/comp2/split_all.npz: all labelled WM-811K wafers as training sources."""
 import os
 import sys
 

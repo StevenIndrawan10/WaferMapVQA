@@ -1,11 +1,4 @@
-"""Training / evaluation engine.
-
-Fairness protocol
-  train   : generated from WM-811K wafers that are NOT sources of any labelled competition wafer
-  simval  : generated from the held-out wafers; used for checkpoint selection and decision priors
-  real    : the 520 labelled wafers; never used for training, selection or tuning - only reported
-  test    : read only by `predict`
-"""
+"""Decision rule, posterior averaging, simulated evaluation sets and training loop."""
 import copy
 import json
 import math
@@ -37,7 +30,6 @@ def device():
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-# ---------------------------------------------------------------------------------- decisions
 def decide(qs, P, priors):
     """Balanced-accuracy optimal letter for every question: argmax P(y|x) / P(y), priors from the simulator."""
     out = {}
@@ -68,12 +60,11 @@ def decide(qs, P, priors):
     return out
 
 
-VIEWS = "single"   # default of posterior(); scripts/comp2_run.py --views sets it
+VIEWS = "single"
 
 
 def canonical_views(g):
-    """[b,40,40] -> [b,8,40,40]: the 8 rotations/flips of every grid, sorted by their bytes. A rotated or flipped input
-    gives exactly the same tensor, so anything computed from it is bit-identical for all 8 orientations."""
+    """The 8 rotations/flips of every grid in a fixed (byte-sorted) order: [b,40,40] -> [b,8,40,40]."""
     V = torch.stack([apply_torch(g, t) for t in D4], 1)
     key = V.flatten(2).to(torch.int8).cpu().numpy()
     order = np.array([sorted(range(8), key=lambda i: key[b, i].tobytes()) for b in range(len(g))])
@@ -82,13 +73,7 @@ def canonical_views(g):
 
 @torch.no_grad()
 def posterior(models, grids, bs=256, views=None) -> Dict[str, np.ndarray]:
-    """Mean posterior of an ensemble (list of models) over a stack of grids.
-
-    views="single": one forward pass per grid (how the submitted CSVs were made).
-    views="canon8": average over the 8 rotations/flips in a canonical order. The p4m network is equivariant at
-    initialisation, but its trained GroupNorm scales differ between the 8 copies of a field, so a single pass changes
-    ~0.5 % of the answers under rotation; canon8 makes the answers exactly invariant (same held-out score). canon8 runs
-    in strict fp32 (no autocast, no TF32)."""
+    """Mean posterior of the models. views: "single" (one pass) or "canon8" (average of the 8 canonical views)."""
     views = views or VIEWS
     dev = device()
     grids = np.asarray(grids)
@@ -96,8 +81,7 @@ def posterior(models, grids, bs=256, views=None) -> Dict[str, np.ndarray]:
     for m in models:
         m.eval()
         parts = []
-        # canon8: one wafer (8 views) per batch. Larger batches make cuDNN (torch 2.7) pick convolution algorithms
-        # with a large workspace (10 GB for the 32 M network at 2 wafers); the answers do not depend on it.
+        # one wafer (8 views) per batch: larger batches make cuDNN use a 10 GB workspace for N2
         step = 1 if views == "canon8" else bs
         for s in range(0, len(grids), step):
             g = torch.from_numpy(grids[s:s + step].astype(np.int64)).to(dev)
@@ -105,7 +89,7 @@ def posterior(models, grids, bs=256, views=None) -> Dict[str, np.ndarray]:
                 V = canonical_views(g)
                 tf = torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32
                 torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = False
-                try:                                   # strict fp32: the same answers on any GPU, as far as possible
+                try:  # strict fp32
                     o = m(V.flatten(0, 1))
                 finally:
                     torch.backends.cuda.matmul.allow_tf32, torch.backends.cudnn.allow_tf32 = tf
@@ -113,7 +97,7 @@ def posterior(models, grids, bs=256, views=None) -> Dict[str, np.ndarray]:
                 q = {k: v.reshape(len(g), 8, *v.shape[1:]).double().mean(1) for k, v in q.items()}
                 parts.append({k: v.float().cpu().numpy() for k, v in q.items()})
                 continue
-            views_ = [(0, 0)] if m.G == 8 else D4      # ordinary networks get 8-view test-time augmentation
+            views_ = [(0, 0)] if m.G == 8 else D4
             r = None
             for t in views_:
                 with torch.autocast(dev.type, enabled=dev.type == "cuda"):
@@ -131,7 +115,7 @@ def bal(pred, y):
 
 
 def make_q2(present, r):
-    """Q2 like the competition's: three listed types, at most one present; answer = its index or 3 (none)."""
+    """Three listed types, at most one present; answer = its index, or 3 for "none"."""
     yes, no = np.nonzero(present)[0], np.nonzero(~present)[0]
     k = 3 if (len(yes) == 0 or r.random() < 0.25) else 2
     sel = list(r.choice(no, k, replace=False))
@@ -143,8 +127,7 @@ def make_q2(present, r):
 
 
 class SimVal:
-    """part='simval': wafers from sources never used in training; part='train': new wafers from training sources
-    (only a memorisation diagnostic)."""
+    """n generated wafers with answers; part="simval": held-out sources, part="train": training sources."""
 
     def __init__(self, cfg, n=4096, seed=777, part="simval"):
         part = part if cfg.get("split") else "train"
@@ -186,7 +169,6 @@ def real_score(models, wafers, priors):
     return s, per, ans
 
 
-# ---------------------------------------------------------------------------------- training
 class EMA:
     def __init__(self, model, decay):
         self.m = copy.deepcopy(model).eval().requires_grad_(False)
@@ -215,7 +197,6 @@ def train(cfg, real, sheet, out):
     priors = {**sv.priors, "sheet": sheet}
     model = build(cfg).to(dev)
     if cfg.get("init") and not os.path.exists(os.path.join(out, "resume.pt")):
-        # continue from an earlier network's weights (its EMA weights = the saved best.pt)
         model.load_state_dict(torch.load(cfg["init"], map_location=dev, weights_only=False)["state_dict"])
         print(f"[train] initialised from {cfg['init']}", flush=True)
     ema = EMA(model, cfg.get("ema", 0.999))
@@ -267,7 +248,7 @@ def train(cfg, real, sheet, out):
             opt.step()
         sched.step()
         ema.update(model)
-        if step % 20 == 0 or step == steps or run is None:  # read the loss rarely: it blocks the GPU queue
+        if step % 20 == 0 or step == steps or run is None:
             v = float(loss)
             run = v if run is None else 0.8 * run + 0.2 * v
             for k, x in L.items():
@@ -281,8 +262,7 @@ def train(cfg, real, sheet, out):
             sn = seen.score([ema.m])
             hist.append({"step": step, **{k: v / max(n, 1) for k, v in agg.items()}, **{"sim_" + k: v for k, v in s.items()},
                          "real": r, "seen": sn["sim"], **per})
-            # select: "sim" = held-out sources (default); "seen" = sources from the training pool, i.e. drawn like the
-            # test, which the host built from WM-811K wafers
+            # "sim": held-out sources; "seen": sources of the training pool
             crit = sn["sim"] if cfg.get("select", "sim") == "seen" else s["sim"]
             better = crit > best
             best = max(best, crit)

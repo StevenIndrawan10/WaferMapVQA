@@ -100,7 +100,7 @@ The score difference is negligible (≤ 0.0005). The value of the set program is
 ## 5. Training data: known and unseen defect shapes
 
 `nt_s51_ft` has N1's architecture and is trained on a **smaller part of WM-811K** (163,617 wafers) that does not
-contain the 6,849 `simval` wafers of set A (training script in `pipelines/ablation/`).
+contain the 6,849 `simval` wafers of set A (training script: `pipelines/ablation/train_heldout.sh`).
 Its recipe is shorter than N1's: stage A only, without the exact continuation (stage B), and 500 instead of 4,000
 fine-tuning steps. It is an ablation only and is not part of the final system.
 
@@ -166,19 +166,21 @@ also better on both simulated sets (`runs/comp2/compare11.log`):
 
 ## 7. Rotation and flip invariance
 
-Answers changed (out of 5,000) when every test image is rotated or flipped, then re-predicted:
+Answers changed (out of 5,000) when every test image is rotated or flipped, then re-predicted
+(`scripts/rotation_test.py`, `runs/ablation/rotation.json`):
 
 | inference | rot 90 | rot 180 | rot 270 | flip H | flip V | transpose | anti-transpose |
 |---|---|---|---|---|---|---|---|
-| N1, one pass, fp16 | 26 | 29 | 28 | 29 | 26 | 28 | 27 |
-| N1, one pass, fp32 | 24 | 30 | 30 | 31 | 25 | 28 | 27 |
+| N1, one pass, fp16 | 26 | 29 | 28 | 29 | 28 | 27 | 27 |
+| N1, one pass, fp32 | 24 | 30 | 30 | 31 | 28 | 27 | 25 |
 | **final, TA kit (`inference.py`)** | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
 
 The final kit output is byte-identical for all 8 orientations (md5 `d0b71cdba6ba5d05264959605689c792`, the submitted
 file).
 
 **Why one pass is not invariant.** The p4m network is exactly equivariant at initialisation. Training makes the
-per-channel GroupNorm scale and shift differ between the 8 group copies (9–16 % of |w| on average), so a trained
+per-channel GroupNorm scale and shift differ between the 8 group copies (range over the copies / mean |w|: 15 % for
+the scales and 45 % for the shifts, averaged over the 23 layers of N1), so a trained
 network is only approximately invariant. Numerical precision is not the cause: fp32 changes as many answers as fp16.
 The 8 canonical views, averaged in a fixed order in float64, make the output exactly invariant.
 

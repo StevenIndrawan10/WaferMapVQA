@@ -56,7 +56,7 @@ probabilities 0.08 / 0.22 / 0.22 / 0.48). Sources come from fixed splits of the 
 |---|---|---|
 | `split_all.npz` | all 172,950 labelled wafers (the 6,849 `simval` sources are still used for monitoring) | N1, N2 |
 | `split.npz` | 166,101 (6,849 held out as `simval`) | evaluation sets of `scripts/ablate.py` |
-| `split_notest.npz` | 163,617, a smaller part of `split.npz` | ablation network `nt_s51` only |
+| `split_notest.npz` | 163,617, a smaller part of `split.npz` | held-out network `nt_s51`, ResNet-18, ViT-Tiny |
 
 `aug` is the probability of a random elastic/thickness change of a pattern: 0.5 in the first training stage, 0 in
 the second (the host's exact style).
@@ -115,7 +115,7 @@ Checkpoints are scored every 2,000 steps on fixed simulated wafers (`runs/comp2/
 
 **Answer fine-tuning** (`prism/comp2/finetune.py`) is learning from denotations. The 520 answered wafers give answers,
 not masks; since every answer is an exact marginal of the set posterior, the network is fine-tuned on the marginal
-likelihood of the five given answers, mixed 1:1 with simulated batches (lr 3e-4). The step count, 4,000, was chosen
+likelihood of the five given answers, mixed with simulated wafers (64 answered and 256 simulated per step, lr 3e-4). The step count, 4,000, was chosen
 once by 4-fold cross-validation on the 520 wafers over {500, 1000, 2000, 4000} (`runs/comp2/sp_s0/ft_cv.json`) and
 used for both networks. N2 backpropagates the simulated and the real half of each batch one after the other
 (`ft_split_backward`): the same gradient (the loss is a sum and GroupNorm is per sample) in less memory.
@@ -127,7 +127,7 @@ over the 8 rotations/reflections, the attention has no absolute position, and gr
 A freshly initialised network is invariant to 1e-7 (`scripts/comp2_test_equiv.py`).
 
 A trained network is only approximately invariant: each `GroupNorm` has its own learnable scale and shift per channel,
-and training makes them differ between the 8 rotated copies of a field (by 9–16 % on average). With one forward pass,
+and training makes them differ between the 8 rotated copies of a field (docs/ABLATIONS.md §7). With one forward pass,
 rotating or flipping the test images changes about 28 of the 5,000 answers.
 
 `engine.posterior(views="canon8")` removes this:
