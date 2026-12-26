@@ -1,0 +1,14 @@
+sft target check: C<|im_end|> C
+sft step 50/471 loss 0.6596 52s
+sft step 100/471 loss 0.5890 97s
+sft step 150/471 loss 0.5348 142s
+sft step 200/471 loss 0.2755 187s
+sft step 250/471 loss 0.4412 232s
+sft step 300/471 loss 0.2878 278s
+sft step 350/471 loss 0.1575 323s
+sft step 400/471 loss 0.3149 368s
+sft step 450/471 loss 0.1817 414s
+grpo step 20/79 reward 0.993 kl 0.0503 53s
+grpo step 40/79 reward 1.028 kl 0.0390 104s
+grpo step 60/79 reward 0.950 kl 0.0539 156s
+done
