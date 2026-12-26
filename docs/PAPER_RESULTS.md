@@ -24,7 +24,7 @@ unless noted; no command here trains a network.
 | Table VII, inference | the course's `run_submission.py` on `dist/submission.zip` | `runs/ablation/kit_report.json` |
 | Figures 1–4 | `python scripts/report_figures.py` (needs Times New Roman) | `docs/figures/report/` |
 | Section III, data counts | `python scripts/data_facts.py runs/re_data_facts.json` | `runs/ablation/data_facts.json` |
-| Section III-C, 424 decompositions, Q3 / Q4 rules | `python scripts/comp2_make_split.py` | `runs/comp2/split.log` |
+| Section III-C, 424 decompositions, Q3 / Q4 rules | `python scripts/comp2_make_split.py --out runs/re_split` | `runs/comp2/split.log` |
 | Section V-D, cross-validation 0.862 → 0.866 | `bash pipelines/ablation/train_controls.sh cv` (training) | `runs/comp2/sp_s0/ft_cv.json` |
 | Section V-D, contradicting answers | `python scripts/consistency.py runs/re_consistency.json` | `runs/ablation/consistency.json` |
 | Section V-E, rotation and flip test | `python scripts/rotation_test.py runs/re_rotation.json`, then the same with `--final` | `runs/ablation/rotation.json` |

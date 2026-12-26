@@ -52,6 +52,7 @@ leaderboard (docs/ABLATIONS.md §6).
 | reference file | `reference/ensemble_d4_submission.csv`, md5 `d0b71cdba6ba5d05264959605689c792` |
 | **Kaggle private (the other 500 wafers)** | **0.951** (1st place) |
 | TA kit, RTX 4060, torch 2.7.1 | 277 s, 0.69 GB peak GPU memory (torch), 1,310 MiB for the whole process, agreement 1.0 |
+| the same, second run | 304 s, 1,421 MiB for the whole process, agreement 1.0 |
 
 How each component contributes, and how the ensemble was chosen: docs/ABLATIONS.md.
 

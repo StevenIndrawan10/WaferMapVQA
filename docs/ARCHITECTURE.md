@@ -18,8 +18,7 @@ test PNG ─► 40x40 die grid ─┬─► N1 = SetProgramNet fe_s141_ft (23.25
 | 5. Two-network average | inference | mean of the posteriors of N1 and N2 | `prism/comp2/engine.py:posterior` |
 | 6. Decision rule | inference | the letter that maximises P(y\|x)/P(y), optimal for balanced accuracy | `prism/comp2/engine.py:decide` |
 
-At inference no test image is compared, hashed or matched against WM-811K or any other data. WM-811K is only used to
-render training wafers.
+At inference the networks see only the test image. WM-811K is only used to render training wafers.
 
 ## 1. Input
 

@@ -7,8 +7,8 @@ SetProgramNet: two rotation-equivariant networks answer all five questions from 
 |---|---|
 | model | SetProgramNet, networks N1 and N2, each on 8 rotations / flips of the wafer; probabilities averaged |
 | parameter count | 23.25 M + 32.10 M = 55.35 M |
-| peak GPU memory | 1,310 MiB for the whole process (`nvidia-smi`), 0.69 GB allocated by PyTorch |
-| time | 277 s for the 1,000 test wafers on an RTX 4060 laptop GPU |
+| peak GPU memory | about 1.4 GB for the whole process (`nvidia-smi`), 0.69 GB allocated by PyTorch |
+| time | about 5 minutes for the 1,000 test wafers on an RTX 4060 laptop GPU |
 
 ## How to run
 

@@ -46,8 +46,8 @@ The networks are trained on wafers **rendered by our inverse generator** from th
 unlimited supply of competition-style wafers with exact masks and answers. They are then fine-tuned on the 520
 answered competition wafers.
 
-**Visual inference only.** The final system never compares, hashes or matches a test image against WM-811K or any
-other data; it uses WM-811K only to render training wafers.
+**Visual inference only.** The answers come from the networks applied to the test image. WM-811K is used only to render
+training wafers.
 
 ## Results
 
@@ -143,8 +143,7 @@ stage and time: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 ## Fairness
 
-- **Inference is visual only.** The answers come from the networks applied to the test image. There is no lookup,
-  nearest-neighbour search, hashing or matching of test images against any data source.
+- **Inference is visual only.** The answers come from the networks applied to the test image; no other data is read.
 - **External data:** only the public WM-811K dataset, used to render training data (allowed by the rules).
 - **No test labels**, no hand labelling, no self-training or pseudo-labels on test images, no remote API at
   inference.
